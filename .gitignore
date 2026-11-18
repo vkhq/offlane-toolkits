@@ -1,0 +1,54 @@
+# This repository holds scripts only. Built toolkits are published as
+# GitHub Release assets and must never be committed.
+
+# Build trees, downloaded sources and staged output
+build/
+out/
+dist/
+sources/
+stage/
+prefix/
+work/
+
+# Archives and installers
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.tar.xz
+*.tar.bz2
+*.tar.zst
+*.7z
+*.dmg
+*.pkg
+*.msi
+
+# Compiled programs and libraries
+*.exe
+*.dll
+*.dylib
+*.so
+*.so.*
+*.a
+*.lib
+*.o
+*.obj
+
+# Models
+*.gguf
+*.bin
+*.onnx
+*.traineddata
+
+# Signing material: keys and certificates live only in the release Environment
+*.p12
+*.p8
+*.pem
+*.key
+*.cer
+*.b64
+
+# Editor and OS clutter
+.DS_Store
+.vscode/
+.idea/
