@@ -3,11 +3,15 @@
   "name": "whisper.cpp",
   "version": "1.9.6",
   "summary": "Speech to text, for Transcribe and Burn In Subtitles.",
-  "targets": ["mac-arm64", "mac-x64"],
-  "files": ["bin/whisper-cli"],
+  "targets": [
+    "mac-arm64"
+  ],
+  "files": [
+    "bin/whisper-cli"
+  ],
   "notes": [
     "Built as one program with no network features: no server, no model download, no SDL or FFmpeg.",
-    "Apple silicon: Metal and Accelerate. Intel: Accelerate, and needs a processor with AVX2 (2013 or later, except the 2013 Mac Pro)."
+    "For Apple silicon Macs: Metal and Accelerate."
   ],
   "sources": [
     {
@@ -45,16 +49,26 @@
       "license": "Unlicense OR MIT-0",
       "url": "https://github.com/mackron/miniaudio",
       "file": "whisper.cpp/examples/miniaudio.h",
-      "extract": { "from": "^This software is available as a choice", "to": "^\\*/" },
-      "covers": ["whisper.cpp/examples/miniaudio.h"]
+      "extract": {
+        "from": "^This software is available as a choice",
+        "to": "^\\*/"
+      },
+      "covers": [
+        "whisper.cpp/examples/miniaudio.h"
+      ]
     },
     {
       "component": "stb_vorbis",
       "license": "MIT OR Unlicense",
       "url": "https://github.com/nothings/stb",
       "file": "whisper.cpp/examples/stb_vorbis.c",
-      "extract": { "from": "^This software is available under 2 licenses", "to": "^\\*/" },
-      "covers": ["whisper.cpp/examples/stb_vorbis.c"]
+      "extract": {
+        "from": "^This software is available under 2 licenses",
+        "to": "^\\*/"
+      },
+      "covers": [
+        "whisper.cpp/examples/stb_vorbis.c"
+      ]
     }
   ],
   "check": {

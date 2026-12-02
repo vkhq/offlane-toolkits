@@ -4,8 +4,7 @@
   "version": "1.1.0",
   "summary": "Runs a language model on this Mac, for Summarize.",
   "targets": [
-    "mac-arm64",
-    "mac-x64"
+    "mac-arm64"
   ],
   "files": [
     "bin/llama-completion",
@@ -13,7 +12,7 @@
   ],
   "notes": [
     "Only llama-completion and llama-tokenize: no server, no RPC, no web interface. Built without HTTPS, so it can't download a model; Offlane always passes one it has.",
-    "Apple silicon: Metal and Accelerate. Intel: Accelerate, and needs a processor with AVX2 (2013 or later, except the 2013 Mac Pro)."
+    "For Apple silicon Macs: Metal and Accelerate."
   ],
   "sources": [
     {

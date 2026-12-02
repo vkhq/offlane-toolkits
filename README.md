@@ -15,7 +15,7 @@ Build scripts, pinned sources and CI for the toolkits that [Offlane](https://git
 | `onnxruntime` | ONNX Runtime | Remove Background | on hold: its source isn't published at the moment, so the source of the MPL-2.0 code it contains (Eigen) can't be given with it |
 | `media` | FFmpeg and FFprobe | media tools | planned |
 
-Each is built for Apple silicon (`mac-arm64`) and Intel (`mac-x64`) Macs, macOS 12 or later, except `translation`, which is one WebAssembly build for both.
+Each is built for Apple silicon Macs (`mac-arm64`), macOS 12 or later, except `translation`, which is one WebAssembly build. The build scripts also know `mac-x64` (Intel Macs, built on an Intel runner); add it to a toolkit's `targets` to build it.
 
 ## Layout
 

@@ -4,15 +4,15 @@
   "version": "5.5.5",
   "summary": "Reads the text in pictures and scanned pages, for Extract Text.",
   "targets": [
-    "mac-arm64",
-    "mac-x64"
+    "mac-arm64"
   ],
   "files": [
     "bin/tesseract"
   ],
   "notes": [
     "One program, with Leptonica 1.87.0 and libpng 1.6.59 built in, reading PNG pictures. It uses macOS's own zlib.",
-    "No training tools, no network (curl), no archives, no TIFF. Language files are separate downloads."
+    "No training tools, no network (curl), no archives, no TIFF. Language files are separate downloads.",
+    "For Apple silicon Macs."
   ],
   "sources": [
     {
