@@ -62,6 +62,12 @@ if (target === 'source') {
         filter: (file) => path.basename(file) !== '.git',
       });
     }
+    // The dependency downloads its build used, as they were fetched.
+    if (source.deps) {
+      await fs.cp(path.join(sources, source.deps.into), path.join(into, 'sources', source.deps.into), {
+        recursive: true,
+      });
+    }
   }
   for (const part of ['scripts', 'licenses', 'LICENSE', `toolkits/${id}`, `patches/${id}`]) {
     await fs

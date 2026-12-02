@@ -1,0 +1,60 @@
+{
+  "id": "onnxruntime",
+  "name": "ONNX Runtime",
+  "version": "1.31.1",
+  "summary": "Runs an ONNX model on this Mac's processor, for Remove Background.",
+  "targets": [
+    "mac-arm64"
+  ],
+  "files": [
+    "bin/ort-run",
+    "lib/libonnxruntime.1.31.1.dylib"
+  ],
+  "notes": [
+    "ONNX Runtime 1.31.1's library, CPU only: no Python, no telemetry, no XNNPACK, Core ML or WebGPU, no unit tests. Its source comes from Software Heritage's archive of github.com/microsoft/onnxruntime (the repository is no longer there), checked against the tree of the v1.31.1 commit.",
+    "Every library its build downloads is pinned by SHA-1 in its own cmake/deps.txt; they are fetched and checked first, so the build downloads nothing, and the source archive holds them.",
+    "ort-run, written for Offlane Toolkits (MIT), runs a model on one float32 input and writes its first output.",
+    "For Apple silicon Macs."
+  ],
+  "sources": [
+    {
+      "name": "ONNX Runtime",
+      "url": "https://github.com/microsoft/onnxruntime.git",
+      "tag": "v1.31.1",
+      "commit": "6af1a932e2286d5c58166085d24c68783033edee",
+      "dir": "onnxruntime",
+      "swh": {
+        "revision": "swh:1:rev:6af1a932e2286d5c58166085d24c68783033edee",
+        "directory": "swh:1:dir:09cbb8c89aa69e1c8dfbcc1779e36335f9b679fc",
+        "gitlinks": {
+          "cmake/external/emsdk": "c0bb220cb6e6f4e0fabb6f6db9efd53390ef5e56",
+          "cmake/external/libprotobuf-mutator": "7a2ed51a6b682a83e345ff49fc4cfd7ca47550db",
+          "cmake/external/onnx": "2bb50465112feca9003e1ed654d77f01ff1415ca"
+        }
+      },
+      "deps": {
+        "list": "cmake/deps.txt",
+        "into": "onnxruntime-deps",
+        "names": [
+          "abseil_cpp",
+          "date",
+          "eigen",
+          "flatbuffers",
+          "microsoft_gsl",
+          "mp11",
+          "json",
+          "onnx",
+          "protobuf",
+          "protoc_mac_universal",
+          "pytorch_cpuinfo",
+          "re2",
+          "safeint"
+        ]
+      }
+    }
+  ],
+  "licenses": [],
+  "check": {
+    "fixtures": []
+  }
+}

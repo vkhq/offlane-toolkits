@@ -7,6 +7,14 @@
 //
 // A tag that no longer points at its pinned commit stops it: sources are
 // only ever built as they were reviewed.
+//
+// A source can also come from Software Heritage's archive ("swh"), for a
+// project whose own repository is gone: its tree is checked against the
+// archived directory's hash, which is the commit's own Git tree hash. And
+// a source can name the dependency downloads its build would make
+// ("deps"): they are fetched and checked against the SHA-1s its own list
+// pins, so the build makes none and the source archive holds them all.
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -20,8 +28,73 @@ const { sources } = dirs(id, 'any');
 await fs.rm(sources, { recursive: true, force: true });
 await fs.mkdir(sources, { recursive: true });
 
+const SWH = 'https://archive.softwareheritage.org/api/1';
+
+/** Fetches an archived directory into `dir` and checks its tree hash. */
+async function fromArchive(source, dir) {
+  const { directory, gitlinks = {} } = source.swh;
+  const hash = directory.replace(/^swh:1:dir:/, '');
+  const cook = `${SWH}/vault/flat/swh:1:dir:${hash}/`;
+  let state = await (await fetch(cook, { method: 'POST' })).json();
+  for (let i = 0; state.status !== 'done'; i++) {
+    if (state.status === 'failed' || i > 180) {
+      throw new Error(`The archive couldn't make ${source.name}'s source: ${state.progress_message ?? state.status}`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 10_000));
+    state = await (await fetch(cook)).json();
+  }
+  const tarball = `${dir}.tar.gz`;
+  run('curl', ['-fsSL', '--retry', '3', '-o', tarball, state.fetch_url]);
+  const unpacked = `${dir}.unpacked`;
+  await fs.mkdir(unpacked);
+  run('tar', ['-xzf', tarball, '-C', unpacked]);
+  await fs.rename(path.join(unpacked, directory), dir);
+  await fs.rm(unpacked, { recursive: true });
+  await fs.rm(tarball);
+  // The tree as Git would hash it: no line-ending changes, and the
+  // submodules as links, as the archive records them.
+  const git = (...args) => run('git', ['-C', dir, ...args], { stdio: ['ignore', 'ignore', 'inherit'] });
+  git('init', '--quiet');
+  await fs.writeFile(path.join(dir, '.git', 'info', 'attributes'), '* -text -filter -diff\n');
+  git('-c', 'core.autocrlf=false', 'add', '-A', '-f');
+  for (const [where, commit] of Object.entries(gitlinks)) {
+    git('update-index', '--add', '--cacheinfo', `160000,${commit},${where}`);
+  }
+  const tree = read('git', ['-C', dir, 'write-tree']).trim();
+  if (tree !== hash) {
+    throw new Error(`${source.name} from the archive is tree ${tree}, not the pinned ${hash}.`);
+  }
+  console.log(`${source.name} ${source.tag ?? ''} from Software Heritage, tree ${tree}`);
+}
+
+/** Fetches the downloads a build's own list names, into the mirror layout
+ *  it reads (<into>/<host>/<path>), each checked against its SHA-1. */
+async function dependencies(source, dir) {
+  const { list, names, into } = source.deps;
+  const wanted = new Set(names);
+  const mirror = path.join(sources, into);
+  for (const line of readFileSync(path.join(dir, list), 'utf8').split('\n')) {
+    if (!line || line.startsWith('#')) continue;
+    const [name, url, sha1] = line.split(';');
+    if (!wanted.has(name)) continue;
+    wanted.delete(name);
+    const file = path.join(mirror, url.replace(/^https:\/\//, ''));
+    await fs.mkdir(path.dirname(file), { recursive: true });
+    run('curl', ['-fsSL', '--retry', '3', '-o', file, url]);
+    const got = createHash('sha1').update(readFileSync(file)).digest('hex');
+    if (got !== sha1) throw new Error(`${name} isn't the file ${list} pins.`);
+    console.log(`  ${name}: ${url}`);
+  }
+  if (wanted.size > 0) throw new Error(`${list} doesn't list ${[...wanted].join(', ')}.`);
+}
+
 for (const source of toolkit.sources) {
   const dir = path.join(sources, source.dir);
+  if (source.swh) {
+    await fromArchive(source, dir);
+    if (source.deps) await dependencies(source, dir);
+    continue;
+  }
   const git = (...args) => run('git', ['-C', dir, ...args]);
   await fs.mkdir(dir);
   git('init', '--quiet');
@@ -50,6 +123,7 @@ for (const source of toolkit.sources) {
     );
   }
   console.log(`${source.name} ${source.tag ?? ''} at ${tagged}`);
+  if (source.deps) await dependencies(source, dir);
 }
 
 const patches = path.join(ROOT, 'patches', id);

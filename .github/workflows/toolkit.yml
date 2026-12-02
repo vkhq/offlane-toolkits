@@ -77,7 +77,7 @@ jobs:
     if: needs.plan.outputs.builds != '[]'
     name: ${{ matrix.toolkit }} for ${{ matrix.target }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 90
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
@@ -107,6 +107,18 @@ jobs:
           node scripts/licenses.mjs "$TOOLKIT" "$TARGET"
       - name: Check
         run: node scripts/check.mjs "$TOOLKIT" "$TARGET"
+      # When the licences step stops a build, the list of compiled files,
+      # so its licences can be reviewed without building again.
+      - name: Keep the compiled-file list
+        if: failure()
+        run: cp "work/$TOOLKIT/build-$TARGET/deps.txt" "compiled-$TOOLKIT-$TARGET.txt" || true
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: compiled-${{ matrix.toolkit }}-${{ matrix.target }}
+          path: compiled-${{ matrix.toolkit }}-${{ matrix.target }}.txt
+          if-no-files-found: ignore
+          retention-days: 7
       # A tarball, as artifacts would lose the programs' permissions.
       - name: Keep the build
         run: tar -czf "stage-$TOOLKIT-$TARGET.tgz" -C "work/$TOOLKIT" "stage-$TARGET"
