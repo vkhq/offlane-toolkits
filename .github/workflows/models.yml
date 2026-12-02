@@ -76,7 +76,8 @@ jobs:
 
   check:
     needs: plan
-    if: needs.plan.outputs.families != '[]' && github.event_name == 'push'
+    # A push, or a run by hand without publishing: check only.
+    if: needs.plan.outputs.families != '[]' && !(github.event_name == 'workflow_dispatch' && inputs.publish)
     name: ${{ matrix.family }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
