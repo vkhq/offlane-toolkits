@@ -3,10 +3,11 @@
 # them; and, when asked from main, signs, notarizes and publishes one as a
 # release.
 #
-# A push to any branch but main builds and checks every toolkit it could
-# affect, unsigned and unpublished. Publishing is only by hand (Run
-# workflow, with "publish"), only from main, and only in the "release"
-# environment, which holds the signing secrets and asks for approval.
+# A push to any branch but main builds and checks only the toolkits it
+# changes (scripts/plan.mjs says which), unsigned and unpublished.
+# Publishing is only by hand (Run workflow, with "publish"), only from
+# main, and only in the "release" environment, which holds the signing
+# secrets and asks for approval.
 
 name: Toolkit
 
@@ -55,13 +56,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The history, to see what a push changed.
+          fetch-depth: 0
       - id: plan
         env:
           TOOLKIT: ${{ inputs.toolkit }}
-        run: node scripts/plan.mjs "$TOOLKIT" >> "$GITHUB_OUTPUT"
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          # A push builds only the toolkits it changed; a run by hand, the
+          # toolkit asked for.
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            node scripts/plan.mjs --changed "$BEFORE" "$AFTER" >> "$GITHUB_OUTPUT"
+          else
+            node scripts/plan.mjs "$TOOLKIT" >> "$GITHUB_OUTPUT"
+          fi
 
   build:
     needs: plan
+    if: needs.plan.outputs.builds != '[]'
     name: ${{ matrix.toolkit }} for ${{ matrix.target }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
@@ -105,6 +118,7 @@ jobs:
 
   source:
     needs: plan
+    if: needs.plan.outputs.toolkits != '[]'
     name: ${{ matrix.toolkit }} source
     runs-on: ubuntu-24.04
     strategy:

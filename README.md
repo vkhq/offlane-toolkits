@@ -24,7 +24,7 @@ toolkits/<id>/      toolkit.json (sources, licences, checks), build.sh, check.sh
 patches/<id>/       any change made to upstream code, each saying why at its top
 licenses/           licence texts for parts whose project isn't fetched whole
 scripts/            fetch sources, build, check licences, check, sign, pack, notarize, publish
-.github/workflows/  toolkit.yml: builds on every branch push; publishes by hand from main
+.github/workflows/  toolkit.yml: a branch push builds only the toolkits it changes; publishes by hand from main
 ```
 
 ## Building one

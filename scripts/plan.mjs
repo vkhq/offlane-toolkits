@@ -1,13 +1,23 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Which builds a workflow run makes, for GitHub Actions' matrix: one
-// toolkit's targets, or every toolkit's when none is named.
+// Which builds a workflow run makes, for GitHub Actions' matrix.
 //
-//   node scripts/plan.mjs [toolkit]   (prints builds=… and toolkits=…)
-import { readdirSync } from 'node:fs';
+//   node scripts/plan.mjs <toolkit>             that toolkit
+//   node scripts/plan.mjs --changed <base> <head>
+//                                               the toolkits a push changed
+//
+// Prints builds=… and toolkits=… for $GITHUB_OUTPUT. What a change
+// rebuilds:
+//   toolkits/<id>/**, patches/<id>/**   that toolkit;
+//   licenses/<file>                      the toolkits whose toolkit.json
+//                                        names it;
+//   scripts/**, the workflow             every toolkit, as every build
+//                                        runs through them;
+//   anything else (README, …)            nothing.
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { ROOT, readToolkit } from './lib.mjs';
+import { ROOT, read, readToolkit } from './lib.mjs';
 
 /** The runner each target is built and checked on: Intel Macs on an
  *  Intel runner, so their check really runs them. */
@@ -17,10 +27,45 @@ const RUNNERS = {
   wasm: 'ubuntu-24.04',
 };
 
-const named = process.argv[2];
-const ids = named
-  ? [named]
-  : readdirSync(path.join(ROOT, 'toolkits')).sort();
+const all = readdirSync(path.join(ROOT, 'toolkits')).sort();
+
+/** The toolkits a list of changed files affects. */
+export function affected(files) {
+  const ids = new Set();
+  for (const file of files) {
+    const [top, second] = file.split('/');
+    if (top === 'scripts' || file === '.github/workflows/toolkit.yml') {
+      return all;
+    }
+    if ((top === 'toolkits' || top === 'patches') && all.includes(second)) {
+      ids.add(second);
+    }
+    if (top === 'licenses') {
+      for (const id of all) {
+        const text = readFileSync(path.join(ROOT, 'toolkits', id, 'toolkit.json'), 'utf8');
+        if (text.includes(`REPO/${file}`)) ids.add(id);
+      }
+    }
+  }
+  return all.filter((id) => ids.has(id));
+}
+
+let ids;
+if (process.argv[2] === '--changed') {
+  let [base, head] = process.argv.slice(3);
+  // A new branch has no "before": compare with where it left main.
+  if (!base || /^0+$/.test(base)) {
+    base = read('git', ['-C', ROOT, 'merge-base', 'origin/main', head]).trim();
+  }
+  const files = read('git', ['-C', ROOT, 'diff', '--name-only', base, head])
+    .split('\n')
+    .filter(Boolean);
+  ids = affected(files);
+  console.error(`Changed: ${files.join(', ') || 'nothing'}\nBuilding: ${ids.join(', ') || 'nothing'}`);
+} else {
+  ids = [process.argv[2]];
+}
+
 const builds = [];
 for (const id of ids) {
   for (const target of readToolkit(id).targets) {
