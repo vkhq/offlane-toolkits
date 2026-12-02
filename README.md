@@ -17,10 +17,23 @@ Build scripts, pinned sources and CI for the toolkits that [Offlane](https://git
 
 Each is built for Apple silicon Macs (`mac-arm64`), macOS 12 or later, except `translation`, which is one WebAssembly build. The build scripts also know `mac-x64` (Intel Macs, built on an Intel runner); add it to a toolkit's `targets` to build it.
 
+## Models
+
+Models aren't built: they are copied unchanged from their makers. `models/<family>.json` pins each file (where its maker publishes it, at a fixed revision, with its size and hash) with the licence's full text and the makers' cards, written by `scripts/pin-models.mjs`. The **Models** workflow checks every file against its pin and every licence against what its maker says (the model card, the repository's licence, or the maker's own words), and publishes a family as `models-<family>-<version>-r<build>`, with `manifest.json`, `SHA256SUMS` and `SOURCE.md`. A file over GitHub's 2 GiB limit is published in parts, with each part's and the whole file's SHA-256.
+
+| Family | What | Licence |
+| --- | --- | --- |
+| `whisper` | Whisper Base, Small, Large v3 Turbo (5-bit), in ggml | MIT (OpenAI) |
+| `birefnet` | BiRefNet Lite, in ONNX | MIT |
+| `qwen` | Qwen3.5 4B, 4-bit GGUF | Apache-2.0 (Qwen) |
+| `tessdata-fast`, `tessdata-best` | Tesseract's language and script files | Apache-2.0 |
+| `translation-models` | Mozilla's translation models, every direction to and from English | MPL-2.0 |
+
 ## Layout
 
 ```text
 toolkits/<id>/      toolkit.json (sources, licences, checks), build.sh, check.sh, notices.txt
+models/             <family>.json: every model file, pinned, with its licence
 patches/<id>/       any change made to upstream code, each saying why at its top
 licenses/           licence texts for parts whose project isn't fetched whole
 scripts/            fetch sources, build, check licences, check, sign, pack, notarize, publish

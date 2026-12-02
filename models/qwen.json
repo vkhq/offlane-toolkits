@@ -1,0 +1,54 @@
+{
+  "id": "qwen",
+  "name": "Qwen3.5 4B (GGUF, 4-bit)",
+  "version": "e87f176479d0",
+  "summary": "A language model for Summarize, on llama.cpp.",
+  "license": "Apache-2.0",
+  "made": "Alibaba's Qwen team; quantized to GGUF by Unsloth.",
+  "licenseCheck": [
+    {
+      "huggingface": "unsloth/Qwen3.5-4B-GGUF",
+      "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+      "expect": "apache-2.0"
+    },
+    {
+      "huggingface": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "expect": "apache-2.0"
+    }
+  ],
+  "notices": [
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/LICENSE",
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "size": 11544,
+      "as": "LICENSE-Qwen3.5.txt"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/README.md",
+      "sha256": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb",
+      "size": 77661,
+      "as": "CARD-Qwen3.5-4B.md"
+    },
+    {
+      "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/README.md",
+      "sha256": "28546f5fc4f22ee1b3f17b908957f17fcfa66174032136265bdb27f404bc1e6c",
+      "size": 78906,
+      "as": "CARD-Qwen3.5-4B-GGUF.md"
+    }
+  ],
+  "packages": [
+    {
+      "id": "qwen3.5-4b-q4_k_m",
+      "name": "Qwen3.5 4B, 4-bit",
+      "files": [
+        {
+          "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf",
+          "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+          "size": 2740937888,
+          "as": "Qwen3.5-4B-Q4_K_M.gguf"
+        }
+      ]
+    }
+  ]
+}

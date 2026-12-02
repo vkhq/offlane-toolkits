@@ -1,0 +1,53 @@
+{
+  "id": "birefnet",
+  "name": "BiRefNet Lite (ONNX)",
+  "version": "de15b22ba131",
+  "summary": "Finds the subject of a photo, for Remove Background, on ONNX Runtime.",
+  "license": "MIT",
+  "made": "BiRefNet's authors (Zheng Peng and others); converted to ONNX by onnx-community.",
+  "licenseCheck": {
+    "huggingface": "onnx-community/BiRefNet_lite-ONNX",
+    "revision": "de15b22ba131738a16dff04aab8bdf8dc32e3ac1",
+    "expect": "mit"
+  },
+  "notices": [
+    {
+      "url": "https://raw.githubusercontent.com/ZhengPeng7/BiRefNet/847fd9c325820b8b1649306d9f5afe0daf937f39/LICENSE",
+      "sha256": "92a7089e0915fc32bc40067560b398f1e6a7a5958abd7d04eda393629a5acefb",
+      "size": 1066,
+      "as": "LICENSE-BiRefNet.txt"
+    },
+    {
+      "url": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/de15b22ba131738a16dff04aab8bdf8dc32e3ac1/README.md",
+      "sha256": "95be7ac786fc40352e1405c397767af132e3e44f7eb6b924391bb145a2446542",
+      "size": 4286,
+      "as": "CARD-BiRefNet_lite-ONNX.md"
+    },
+    {
+      "url": "https://huggingface.co/ZhengPeng7/BiRefNet_lite/resolve/aa62cd87eafb9cc43056d08ef3615a14628b831d/README.md",
+      "sha256": "22fe432bdd706e8079ee1c53dcd6192962291d023c84d5416df3c983f6e665a2",
+      "size": 8727,
+      "as": "CARD-BiRefNet_lite.md"
+    }
+  ],
+  "packages": [
+    {
+      "id": "birefnet-lite",
+      "name": "BiRefNet Lite",
+      "files": [
+        {
+          "url": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/de15b22ba131738a16dff04aab8bdf8dc32e3ac1/onnx/model.onnx",
+          "sha256": "5600024376f572a557870a5eb0afb1e5961636bef4e1e22132025467d0f03333",
+          "size": 224005088,
+          "as": "birefnet-lite.onnx"
+        },
+        {
+          "url": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/de15b22ba131738a16dff04aab8bdf8dc32e3ac1/preprocessor_config.json",
+          "sha256": "447d9ccb2c4129ab0ca045fc293e7d79dbc45e293ac1e94818d865db77f65a54",
+          "size": 391,
+          "as": "birefnet-lite-preprocessor_config.json"
+        }
+      ]
+    }
+  ]
+}

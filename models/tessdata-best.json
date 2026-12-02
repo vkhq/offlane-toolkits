@@ -1,0 +1,1972 @@
+{
+  "id": "tessdata-best",
+  "name": "Tesseract language files (best)",
+  "version": "e12c65a91594",
+  "summary": "What Tesseract reads each language and script with, for Extract Text: the best set, slower.",
+  "license": "Apache-2.0",
+  "made": "The Tesseract project (tesseract-ocr).",
+  "licenseCheck": {
+    "github": "tesseract-ocr/tessdata_best",
+    "expect": "Apache-2.0"
+  },
+  "notices": [
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/LICENSE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "size": 10173,
+      "as": "LICENSE-tessdata_best.txt"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/README.md",
+      "sha256": "08c87523fb799c5bae6380f6ffa1a823494ab78f63906d7255dddd7671f94a5f",
+      "size": 470,
+      "as": "README-tessdata_best.md"
+    }
+  ],
+  "packages": [
+    {
+      "id": "afr",
+      "name": "afr",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/afr.traineddata",
+          "gitSha1": "40ac7eabfe869e4d48d8410c1b5cdc7b88a7b39a",
+          "size": 12800552,
+          "as": "afr.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "amh",
+      "name": "amh",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/amh.traineddata",
+          "gitSha1": "a25f63e65b0023d95516356d5ab4158feee4fba5",
+          "size": 8389639,
+          "as": "amh.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "ara",
+      "name": "ara",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/ara.traineddata",
+          "gitSha1": "4b687c7d54c86cf6219aebe781b47284fd5d41f0",
+          "size": 12603724,
+          "as": "ara.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "asm",
+      "name": "asm",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/asm.traineddata",
+          "gitSha1": "c2638071e3f0f8f195a59d4c27073da349a9f662",
+          "size": 11315350,
+          "as": "asm.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "aze",
+      "name": "aze",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/aze.traineddata",
+          "gitSha1": "f18d1e9a95b3df16b6229ab99afa010cef718c6e",
+          "size": 6281404,
+          "as": "aze.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "aze_cyrl",
+      "name": "aze_cyrl",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/aze_cyrl.traineddata",
+          "gitSha1": "5c671e0342f24e065096406b48437c226133ff31",
+          "size": 4700277,
+          "as": "aze_cyrl.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "bel",
+      "name": "bel",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/bel.traineddata",
+          "gitSha1": "4421405ac619b62d53bb3a226ed6f1069953566e",
+          "size": 10870278,
+          "as": "bel.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "ben",
+      "name": "ben",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/ben.traineddata",
+          "gitSha1": "b16a79b0bf5a66e70a0f73165ed0eb92c688ee20",
+          "size": 11045427,
+          "as": "ben.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "bod",
+      "name": "bod",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/bod.traineddata",
+          "gitSha1": "e6309bdc3ebfac9d7163a0de4da978c52ca23e38",
+          "size": 8623846,
+          "as": "bod.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "bos",
+      "name": "bos",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/bos.traineddata",
+          "gitSha1": "b217d3c2fda11ac8366104679bba533602c76b70",
+          "size": 5264248,
+          "as": "bos.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "bre",
+      "name": "bre",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/bre.traineddata",
+          "gitSha1": "d92118421479211ddae32474795f257134f72499",
+          "size": 15640760,
+          "as": "bre.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "bul",
+      "name": "bul",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/bul.traineddata",
+          "gitSha1": "72f4f79f886f1ee4af0fb432f1b39e57cc361ee1",
+          "size": 8844613,
+          "as": "bul.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "name": "cat",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/cat.traineddata",
+          "gitSha1": "f68513407b07255f7b3a53215e9bc1fa55686e75",
+          "size": 3802329,
+          "as": "cat.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "ceb",
+      "name": "ceb",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/ceb.traineddata",
+          "gitSha1": "afa487092c3a865ca6090d6097a7adbbdbe80a96",
+          "size": 3452674,
+          "as": "ceb.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "ces",
+      "name": "ces",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/ces.traineddata",
+          "gitSha1": "d762752614325b5b60733804b70b8281ab9c8543",
+          "size": 10918912,
+          "as": "ces.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "chi_sim",
+      "name": "chi_sim",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/chi_sim.traineddata",
+          "gitSha1": "da7fa49ded2895ebe974c6ea3a6cc1af8595f1af",
+          "size": 13077423,
+          "as": "chi_sim.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "chi_sim_vert",
+      "name": "chi_sim_vert",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/chi_sim_vert.traineddata",
+          "gitSha1": "2284498de65d8ba930bc2ff71495dccbb5e69832",
+          "size": 13077507,
+          "as": "chi_sim_vert.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "chi_tra",
+      "name": "chi_tra",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/chi_tra.traineddata",
+          "gitSha1": "c1dd109cd5bbec27381f578e9a425cef88466244",
+          "size": 12985735,
+          "as": "chi_tra.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "chi_tra_vert",
+      "name": "chi_tra_vert",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/chi_tra_vert.traineddata",
+          "gitSha1": "930343b23e1a4fa13fd2c666e0655bfaaeba8ec1",
+          "size": 12985521,
+          "as": "chi_tra_vert.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "chr",
+      "name": "chr",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/chr.traineddata",
+          "gitSha1": "87337066d1f6e85eefe33058d5a69b1988e4fa6d",
+          "size": 2258703,
+          "as": "chr.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "cos",
+      "name": "cos",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/cos.traineddata",
+          "gitSha1": "a9c0fec80af495e94a5d1400beea6fe97b8a0652",
+          "size": 8830216,
+          "as": "cos.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "cym",
+      "name": "cym",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/cym.traineddata",
+          "gitSha1": "ded660f6f9f1917be5c3e97e7a790da055975906",
+          "size": 8750784,
+          "as": "cym.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "dan",
+      "name": "dan",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/dan.traineddata",
+          "gitSha1": "c790ec5c7ae4b0134fce9daa4699334c27bac8fd",
+          "size": 9758142,
+          "as": "dan.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "deu",
+      "name": "deu",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/deu.traineddata",
+          "gitSha1": "6dd654880db617f3edfa00bc2ed9c9e3107b8fd0",
+          "size": 8628461,
+          "as": "deu.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "deu_latf",
+      "name": "deu_latf",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/deu_latf.traineddata",
+          "gitSha1": "cc64c41d469dd0d2791e26d6da8c0fa5d4ef94c0",
+          "size": 12938047,
+          "as": "deu_latf.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "div",
+      "name": "div",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/div.traineddata",
+          "gitSha1": "f1c2794521c8b430f1f29878485b197a6a0d9001",
+          "size": 4574116,
+          "as": "div.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "dzo",
+      "name": "dzo",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/dzo.traineddata",
+          "gitSha1": "b24a17af8b1354e6947b327fcf5a8fc783932d2b",
+          "size": 3243805,
+          "as": "dzo.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "ell",
+      "name": "ell",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/ell.traineddata",
+          "gitSha1": "f6f73870885f4fd6e63371244c7f3d5904e1b276",
+          "size": 8945021,
+          "as": "ell.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "eng",
+      "name": "eng",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/eng.traineddata",
+          "gitSha1": "176dc3220de7db34d3b3aecbfa42043a6038348b",
+          "size": 15400601,
+          "as": "eng.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "enm",
+      "name": "enm",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/enm.traineddata",
+          "gitSha1": "95c4bcce8e0325c81cba03351a322608e0330dff",
+          "size": 13281564,
+          "as": "enm.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "epo",
+      "name": "epo",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/epo.traineddata",
+          "gitSha1": "90aefd6d452e144ba48b5770341be7592cdda76a",
+          "size": 7402169,
+          "as": "epo.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "equ",
+      "name": "equ",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/equ.traineddata",
+          "gitSha1": "27b470378dc8718f1dc5a93931fefa3340336e4d",
+          "size": 2251950,
+          "as": "equ.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "est",
+      "name": "est",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/est.traineddata",
+          "gitSha1": "0a5bc369b103b9486f0fc364262dccf2348d3871",
+          "size": 15833749,
+          "as": "est.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "eus",
+      "name": "eus",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/eus.traineddata",
+          "gitSha1": "1ad03ea7fee8bf4fb144b34568db3cf8cfd57096",
+          "size": 7933869,
+          "as": "eus.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "fao",
+      "name": "fao",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/fao.traineddata",
+          "gitSha1": "53ded67d0be8744a32327a8da92ee7b3b20bdcb4",
+          "size": 10030003,
+          "as": "fao.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "fas",
+      "name": "fas",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/fas.traineddata",
+          "gitSha1": "326a26e8522dce12596fc0de314710c5cc7055d0",
+          "size": 3325955,
+          "as": "fas.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "fil",
+      "name": "fil",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/fil.traineddata",
+          "gitSha1": "7fa2c5af5bdd9c9f308a0429727cb55c0dd41ccf",
+          "size": 8978743,
+          "as": "fil.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "name": "fin",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/fin.traineddata",
+          "gitSha1": "5896d6214ad70a02b8ce4ef969d9d369398324f7",
+          "size": 14369979,
+          "as": "fin.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "fra",
+      "name": "fra",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/fra.traineddata",
+          "gitSha1": "f73e7dec0669dbac6443d8f83054b8b2a3146729",
+          "size": 3972885,
+          "as": "fra.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "frm",
+      "name": "frm",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/frm.traineddata",
+          "gitSha1": "b1cf37686d494bcdacd177417ffc3c8ccee1b3e9",
+          "size": 4043005,
+          "as": "frm.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "fry",
+      "name": "fry",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/fry.traineddata",
+          "gitSha1": "e085d033be5d871d74a9244ae3dc629c5bdb8bf3",
+          "size": 8442509,
+          "as": "fry.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "gla",
+      "name": "gla",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/gla.traineddata",
+          "gitSha1": "cef7956da4065d023625e759ff9e84a21598b9f5",
+          "size": 9599424,
+          "as": "gla.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "gle",
+      "name": "gle",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/gle.traineddata",
+          "gitSha1": "32f0536d856fa407650e819e31c7a16978bf971e",
+          "size": 3942458,
+          "as": "gle.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "glg",
+      "name": "glg",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/glg.traineddata",
+          "gitSha1": "ed95a43108559b215a43ffce9f58108326028d3c",
+          "size": 12709487,
+          "as": "glg.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "grc",
+      "name": "grc",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/grc.traineddata",
+          "gitSha1": "d556abf33b3347f0b7a50c55072fc59619f900aa",
+          "size": 5168122,
+          "as": "grc.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "guj",
+      "name": "guj",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/guj.traineddata",
+          "gitSha1": "2284f7e1c8aeecd01cc1a4c01315b1d739ba762a",
+          "size": 8515761,
+          "as": "guj.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "hat",
+      "name": "hat",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/hat.traineddata",
+          "gitSha1": "0f3d42574c4233a7c67ecda0b0d6329b2271e4f6",
+          "size": 12128251,
+          "as": "hat.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "heb",
+      "name": "heb",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/heb.traineddata",
+          "gitSha1": "0fc27335b628e0e7992c58804c0437662ec54b06",
+          "size": 3704077,
+          "as": "heb.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "hin",
+      "name": "hin",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/hin.traineddata",
+          "gitSha1": "bb1e1c2da68a2b56d74fdf49a9dd53e7198b3302",
+          "size": 11895564,
+          "as": "hin.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "hrv",
+      "name": "hrv",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/hrv.traineddata",
+          "gitSha1": "0c81abc72092231abdd0221279b9f5d963ef649d",
+          "size": 11195424,
+          "as": "hrv.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "hun",
+      "name": "hun",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/hun.traineddata",
+          "gitSha1": "d2cd8ec070f4341f4cf75bdc7da08755c272ffc1",
+          "size": 12350405,
+          "as": "hun.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "hye",
+      "name": "hye",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/hye.traineddata",
+          "gitSha1": "33938b0d9c2e1befec0e485c75a4e2059c022b0b",
+          "size": 6372242,
+          "as": "hye.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "iku",
+      "name": "iku",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/iku.traineddata",
+          "gitSha1": "b964752686f526da8bbac7f10b78ff069539bd5f",
+          "size": 6139484,
+          "as": "iku.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "ind",
+      "name": "ind",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/ind.traineddata",
+          "gitSha1": "8df4926187c806b35607519eee0c5a6e970a630a",
+          "size": 8253606,
+          "as": "ind.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "isl",
+      "name": "isl",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/isl.traineddata",
+          "gitSha1": "bbcd030b8113176ab168f8fcc3df66258a5c4b78",
+          "size": 9486436,
+          "as": "isl.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "ita",
+      "name": "ita",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/ita.traineddata",
+          "gitSha1": "8a09dcab553d22307b8110af0848ed71e5560cc8",
+          "size": 8863635,
+          "as": "ita.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "ita_old",
+      "name": "ita_old",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/ita_old.traineddata",
+          "gitSha1": "25ead0d26f2f0d81b7e7f3864247a75c88820ed3",
+          "size": 9852171,
+          "as": "ita_old.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "jav",
+      "name": "jav",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/jav.traineddata",
+          "gitSha1": "81e409548f90e43f4bf6fd50a32463553f743ffd",
+          "size": 8650382,
+          "as": "jav.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "jpn",
+      "name": "jpn",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/jpn.traineddata",
+          "gitSha1": "d2a8eab80ba3aba7654ac789b82f70b64d1cf051",
+          "size": 14330109,
+          "as": "jpn.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "jpn_vert",
+      "name": "jpn_vert",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/jpn_vert.traineddata",
+          "gitSha1": "ea8e1ab655d629e7865f289f3a8ea6daeb50bb89",
+          "size": 14330809,
+          "as": "jpn_vert.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "kan",
+      "name": "kan",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/kan.traineddata",
+          "gitSha1": "8f2e98e1d36ee516a1638522e569d2c4d11ac86d",
+          "size": 10233763,
+          "as": "kan.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "kat",
+      "name": "kat",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/kat.traineddata",
+          "gitSha1": "8abab366b817b7f39a6330cfb6d90205cd32086e",
+          "size": 4487336,
+          "as": "kat.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "kat_old",
+      "name": "kat_old",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/kat_old.traineddata",
+          "gitSha1": "ec7fe2afe5bca3c257d3a692f606ba0bff4b24f9",
+          "size": 3174400,
+          "as": "kat_old.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "kaz",
+      "name": "kaz",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/kaz.traineddata",
+          "gitSha1": "ef5f6c521b066935bf8a8d5c4d4c7e3436ee3315",
+          "size": 7528853,
+          "as": "kaz.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "khm",
+      "name": "khm",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/khm.traineddata",
+          "gitSha1": "4b5ab11f50df8205657f407f027a2a25edcbe6f1",
+          "size": 8104332,
+          "as": "khm.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "kir",
+      "name": "kir",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/kir.traineddata",
+          "gitSha1": "77c0efe7dfe613507717dad6a26172f7e5bb5733",
+          "size": 11948344,
+          "as": "kir.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "kmr",
+      "name": "kmr",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/kmr.traineddata",
+          "gitSha1": "fa1780bb1b0c31eab4f17de9d3ee23f6a4cb6e42",
+          "size": 10196464,
+          "as": "kmr.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "kor",
+      "name": "kor",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/kor.traineddata",
+          "gitSha1": "c82615b5228c9981c33a0985b32224d97b7fb43a",
+          "size": 12528128,
+          "as": "kor.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "kor_vert",
+      "name": "kor_vert",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/kor_vert.traineddata",
+          "gitSha1": "8d5ee900d7cb7b874cb46d615b7873969e783cd1",
+          "size": 3964469,
+          "as": "kor_vert.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "lao",
+      "name": "lao",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/lao.traineddata",
+          "gitSha1": "bdd2715bd1f76852b9430997eef890495e8637ef",
+          "size": 13532551,
+          "as": "lao.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "lat",
+      "name": "lat",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/lat.traineddata",
+          "gitSha1": "02b4059d9a5e53d110b072729183d63472d47ec9",
+          "size": 9705145,
+          "as": "lat.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "lav",
+      "name": "lav",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/lav.traineddata",
+          "gitSha1": "bb98786317620461b8253ee5c3f498f4ff9da6ef",
+          "size": 5623473,
+          "as": "lav.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "lit",
+      "name": "lit",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/lit.traineddata",
+          "gitSha1": "1f0b242ee68123ffbfe9eb63e90b2f6e4803c230",
+          "size": 10252680,
+          "as": "lit.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "ltz",
+      "name": "ltz",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/ltz.traineddata",
+          "gitSha1": "8f4b19a1c6e84cae7255cdc74cb2377724816d68",
+          "size": 12721945,
+          "as": "ltz.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "mal",
+      "name": "mal",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/mal.traineddata",
+          "gitSha1": "349b089a477374a6d3bc535f99c0c734b9275a71",
+          "size": 12524967,
+          "as": "mal.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "mar",
+      "name": "mar",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/mar.traineddata",
+          "gitSha1": "93d5e21d8c2eeeff34f7865bdef3c87fe472f26a",
+          "size": 13437670,
+          "as": "mar.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "mkd",
+      "name": "mkd",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/mkd.traineddata",
+          "gitSha1": "24be6b1287c8675b747a512c3f71e6609f813a36",
+          "size": 3453054,
+          "as": "mkd.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "mlt",
+      "name": "mlt",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/mlt.traineddata",
+          "gitSha1": "c53d788d276525896ee79609b97a94da06e33b4a",
+          "size": 5060029,
+          "as": "mlt.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "mon",
+      "name": "mon",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/mon.traineddata",
+          "gitSha1": "d56f13ede00ec99bda944c87cb62e5b6306be7d3",
+          "size": 8646663,
+          "as": "mon.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "mri",
+      "name": "mri",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/mri.traineddata",
+          "gitSha1": "55e52377e078992701d91d36790b21c6731c5514",
+          "size": 3610177,
+          "as": "mri.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "msa",
+      "name": "msa",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/msa.traineddata",
+          "gitSha1": "c4816abcc62dab52fe2bb74518b3927fb664e2c8",
+          "size": 8230552,
+          "as": "msa.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "mya",
+      "name": "mya",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/mya.traineddata",
+          "gitSha1": "4adbb96ab500fb339f988de33eb8bb5717e8e6a6",
+          "size": 14971060,
+          "as": "mya.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "nep",
+      "name": "nep",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/nep.traineddata",
+          "gitSha1": "2e552631af6d03efb9700819c2302481e31f27d3",
+          "size": 12387399,
+          "as": "nep.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "nld",
+      "name": "nld",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/nld.traineddata",
+          "gitSha1": "e4d30d0e558bab61d618b60722764a1a30596a04",
+          "size": 8903736,
+          "as": "nld.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "nor",
+      "name": "nor",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/nor.traineddata",
+          "gitSha1": "8913672c357f44d44b40540dfce7d0469fb7f991",
+          "size": 14312333,
+          "as": "nor.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "oci",
+      "name": "oci",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/oci.traineddata",
+          "gitSha1": "59da8803d1842ac8a2377d70cc47752fc25f0e17",
+          "size": 12917692,
+          "as": "oci.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "ori",
+      "name": "ori",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/ori.traineddata",
+          "gitSha1": "7cf73f62541de3eac181453614983e13d1dea0a6",
+          "size": 8110602,
+          "as": "ori.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "osd",
+      "name": "osd",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/osd.traineddata",
+          "gitSha1": "527457ca8f8fe1fda7c2f88bce3c0e4be12be9d0",
+          "size": 10562727,
+          "as": "osd.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "pan",
+      "name": "pan",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/pan.traineddata",
+          "gitSha1": "bb8e64abf7cb56938dce621c149bdc20a9bbee03",
+          "size": 11893154,
+          "as": "pan.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "pol",
+      "name": "pol",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/pol.traineddata",
+          "gitSha1": "6c149bd1f9bc6da3948ebc81be1a0d9de0a597f4",
+          "size": 11978867,
+          "as": "pol.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "por",
+      "name": "por",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/por.traineddata",
+          "gitSha1": "01743fdba931e706f79d86620ce18424036220f2",
+          "size": 8159939,
+          "as": "por.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "pus",
+      "name": "pus",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/pus.traineddata",
+          "gitSha1": "18c502919b3c031cca8cc219ac54cbea90a12bdf",
+          "size": 11987930,
+          "as": "pus.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "que",
+      "name": "que",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/que.traineddata",
+          "gitSha1": "8f10669b361bdfc1924938c361ba7b6db90f9e51",
+          "size": 10774587,
+          "as": "que.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "ron",
+      "name": "ron",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/ron.traineddata",
+          "gitSha1": "cafc0e00a05a68175c46c56f6ef3d717231878c2",
+          "size": 9595755,
+          "as": "ron.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "rus",
+      "name": "rus",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/rus.traineddata",
+          "gitSha1": "702e3c43c863cf3325002c9d2cc38045e01314a9",
+          "size": 15301764,
+          "as": "rus.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "san",
+      "name": "san",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/san.traineddata",
+          "gitSha1": "41a7c21605b0b8e2fd636a38e2969cb606162f06",
+          "size": 15136202,
+          "as": "san.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Arabic",
+      "name": "script-Arabic",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Arabic.traineddata",
+          "gitSha1": "54a6fd7e612bf839169eca536c7680bd5069331a",
+          "size": 17095279,
+          "as": "script-Arabic.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Armenian",
+      "name": "script-Armenian",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Armenian.traineddata",
+          "gitSha1": "fbc3aa2e54701a7f5d096cdd85c4ede5c955d4c6",
+          "size": 18908681,
+          "as": "script-Armenian.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Bengali",
+      "name": "script-Bengali",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Bengali.traineddata",
+          "gitSha1": "8b0d80bd54d57bf4b762f9706e33cc50de0ce81d",
+          "size": 16711376,
+          "as": "script-Bengali.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Canadian_Aboriginal",
+      "name": "script-Canadian_Aboriginal",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Canadian_Aboriginal.traineddata",
+          "gitSha1": "283e8f8f8a15e7a19a92e31113a4b2a534f7ad88",
+          "size": 15184388,
+          "as": "script-Canadian_Aboriginal.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Cherokee",
+      "name": "script-Cherokee",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Cherokee.traineddata",
+          "gitSha1": "aa926b34c60bfd65947369c10280d15563612c2c",
+          "size": 7126553,
+          "as": "script-Cherokee.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Cyrillic",
+      "name": "script-Cyrillic",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Cyrillic.traineddata",
+          "gitSha1": "e59e62b1cfe708339004436d8af2a965684e5250",
+          "size": 36730735,
+          "as": "script-Cyrillic.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Devanagari",
+      "name": "script-Devanagari",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Devanagari.traineddata",
+          "gitSha1": "ccc9f09fee2bfa35fd0c0a781c02e1f185d24af5",
+          "size": 28561664,
+          "as": "script-Devanagari.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Ethiopic",
+      "name": "script-Ethiopic",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Ethiopic.traineddata",
+          "gitSha1": "36183266417bd95eaa790d4fe443fd49d95d1ff9",
+          "size": 11211460,
+          "as": "script-Ethiopic.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Fraktur",
+      "name": "script-Fraktur",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Fraktur.traineddata",
+          "gitSha1": "9b477389c81768dc95f82bbb6de2e5ff39be278e",
+          "size": 17613343,
+          "as": "script-Fraktur.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Georgian",
+      "name": "script-Georgian",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Georgian.traineddata",
+          "gitSha1": "f08c67da97d487d583a5df8e81ee2f63577acc20",
+          "size": 13806109,
+          "as": "script-Georgian.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Greek",
+      "name": "script-Greek",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Greek.traineddata",
+          "gitSha1": "618ca5f0528510996a4e5c3711253299ad1938d3",
+          "size": 10634749,
+          "as": "script-Greek.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Gujarati",
+      "name": "script-Gujarati",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Gujarati.traineddata",
+          "gitSha1": "071dbf3233ee9dd58b1daf725123b41e3c268903",
+          "size": 7074537,
+          "as": "script-Gujarati.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Gurmukhi",
+      "name": "script-Gurmukhi",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Gurmukhi.traineddata",
+          "gitSha1": "9e9a6dc8823e4c09b414a196e2284af712031183",
+          "size": 11642032,
+          "as": "script-Gurmukhi.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-HanS",
+      "name": "script-HanS",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/HanS.traineddata",
+          "gitSha1": "06ae4a541a1547848967be63c1db53f342437bb5",
+          "size": 16633038,
+          "as": "script-HanS.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-HanS_vert",
+      "name": "script-HanS_vert",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/HanS_vert.traineddata",
+          "gitSha1": "efe174f4800b5d5e9c40cb98938bec754283176c",
+          "size": 12320913,
+          "as": "script-HanS_vert.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-HanT",
+      "name": "script-HanT",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/HanT.traineddata",
+          "gitSha1": "2f777647f54355c1c6168ea78de9e272f7674cb4",
+          "size": 12344619,
+          "as": "script-HanT.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-HanT_vert",
+      "name": "script-HanT_vert",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/HanT_vert.traineddata",
+          "gitSha1": "428a4dd7a1f27771aeedbed2f843572d33d8dece",
+          "size": 12344866,
+          "as": "script-HanT_vert.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Hangul",
+      "name": "script-Hangul",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Hangul.traineddata",
+          "gitSha1": "bc2e54a701d482acb5629da4691fc28f7da2d2f2",
+          "size": 12225308,
+          "as": "script-Hangul.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Hangul_vert",
+      "name": "script-Hangul_vert",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Hangul_vert.traineddata",
+          "gitSha1": "e61781f030e54166d2a5c27e539aa8ac3376268f",
+          "size": 16522140,
+          "as": "script-Hangul_vert.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Hebrew",
+      "name": "script-Hebrew",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Hebrew.traineddata",
+          "gitSha1": "b4af29b97663460cac508f7fc6d7264813eba0ed",
+          "size": 12218204,
+          "as": "script-Hebrew.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Japanese",
+      "name": "script-Japanese",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Japanese.traineddata",
+          "gitSha1": "d4822548f0751c1da02ebe84d783c309f90fc059",
+          "size": 17789735,
+          "as": "script-Japanese.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Japanese_vert",
+      "name": "script-Japanese_vert",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Japanese_vert.traineddata",
+          "gitSha1": "54935e8b44752cc14e3d794a035bf315e1e33164",
+          "size": 17789844,
+          "as": "script-Japanese_vert.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Kannada",
+      "name": "script-Kannada",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Kannada.traineddata",
+          "gitSha1": "19ffb69e077e2d4a218c60c05f5a5ee0efa28706",
+          "size": 14163058,
+          "as": "script-Kannada.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Khmer",
+      "name": "script-Khmer",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Khmer.traineddata",
+          "gitSha1": "91c99f923b45f457dc78e0625e6d11ef7a3508fd",
+          "size": 12025463,
+          "as": "script-Khmer.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Lao",
+      "name": "script-Lao",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Lao.traineddata",
+          "gitSha1": "188c92ef8a421d4d30f327ecb4db6e1c251155e7",
+          "size": 17479398,
+          "as": "script-Lao.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Latin",
+      "name": "script-Latin",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Latin.traineddata",
+          "gitSha1": "e78c193f637e0bcbeeb9ed2919f2e4ac68cb972d",
+          "size": 101402885,
+          "as": "script-Latin.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Malayalam",
+      "name": "script-Malayalam",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Malayalam.traineddata",
+          "gitSha1": "640dbe320c0112ed90ab383230e002bceefa398b",
+          "size": 11073689,
+          "as": "script-Malayalam.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Myanmar",
+      "name": "script-Myanmar",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Myanmar.traineddata",
+          "gitSha1": "f438c67ea6f1a400459110c2d054ca3dcf823387",
+          "size": 14664489,
+          "as": "script-Myanmar.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Oriya",
+      "name": "script-Oriya",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Oriya.traineddata",
+          "gitSha1": "55de12dfbb17aa3803722a6668189791ab74430d",
+          "size": 16265327,
+          "as": "script-Oriya.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Sinhala",
+      "name": "script-Sinhala",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Sinhala.traineddata",
+          "gitSha1": "58df92b859ba35716a829520d4393a3d03607906",
+          "size": 6842699,
+          "as": "script-Sinhala.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Syriac",
+      "name": "script-Syriac",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Syriac.traineddata",
+          "gitSha1": "aadc879f6dadcb3efcf784e27e969db7d90ffa01",
+          "size": 15352617,
+          "as": "script-Syriac.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Tamil",
+      "name": "script-Tamil",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Tamil.traineddata",
+          "gitSha1": "a6af841d13248d50058158090daa143960b054be",
+          "size": 18607472,
+          "as": "script-Tamil.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Telugu",
+      "name": "script-Telugu",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Telugu.traineddata",
+          "gitSha1": "3dc34024e5b5d55e85e0239bad20c4b7a3e93bdb",
+          "size": 13981001,
+          "as": "script-Telugu.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Thaana",
+      "name": "script-Thaana",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Thaana.traineddata",
+          "gitSha1": "2f94712918af7bc8788c91b6a3a323a9ea590c9f",
+          "size": 12783652,
+          "as": "script-Thaana.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Thai",
+      "name": "script-Thai",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Thai.traineddata",
+          "gitSha1": "b412c35a60e3f3f3a1b494abc26586019b4a6967",
+          "size": 11544984,
+          "as": "script-Thai.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Tibetan",
+      "name": "script-Tibetan",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Tibetan.traineddata",
+          "gitSha1": "e54acf72efbb8003f74a6b4b66026c96cd294ba7",
+          "size": 12523531,
+          "as": "script-Tibetan.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "script-Vietnamese",
+      "name": "script-Vietnamese",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Vietnamese.traineddata",
+          "gitSha1": "de1e001a41da77311765715ab38c4f9bf9661890",
+          "size": 12435419,
+          "as": "script-Vietnamese.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "sin",
+      "name": "sin",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/sin.traineddata",
+          "gitSha1": "96c1864bea3a622997887f041761e3a3a84f6490",
+          "size": 8282713,
+          "as": "sin.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "slk",
+      "name": "slk",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/slk.traineddata",
+          "gitSha1": "09b2dbe22141bd9973d91507f6ed261392527a29",
+          "size": 11542252,
+          "as": "slk.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "slv",
+      "name": "slv",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/slv.traineddata",
+          "gitSha1": "28da1ff38ea817481cb38616c9afd26dcafbf6d6",
+          "size": 5879151,
+          "as": "slv.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "snd",
+      "name": "snd",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/snd.traineddata",
+          "gitSha1": "66c2b387b4b0596d9869d88ea68d146950b0d4d2",
+          "size": 11981538,
+          "as": "snd.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "spa",
+      "name": "spa",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/spa.traineddata",
+          "gitSha1": "18ceb5679049d25f9e5486a1571359829530e7e0",
+          "size": 13570187,
+          "as": "spa.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "spa_old",
+      "name": "spa_old",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/spa_old.traineddata",
+          "gitSha1": "344d09416d0344be4709f7b5b330a5874dfd28b4",
+          "size": 9476925,
+          "as": "spa_old.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "sqi",
+      "name": "sqi",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/sqi.traineddata",
+          "gitSha1": "45c642b46a964c3b69348bca741978ac2bb998ce",
+          "size": 4631498,
+          "as": "sqi.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "srp",
+      "name": "srp",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/srp.traineddata",
+          "gitSha1": "f353b2ec90eb6ffc1343a469c04b967bfa440b40",
+          "size": 9345851,
+          "as": "srp.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "srp_latn",
+      "name": "srp_latn",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/srp_latn.traineddata",
+          "gitSha1": "76c5c17f14fa9b73cf9a9db6f5961492ce74f72d",
+          "size": 9831713,
+          "as": "srp_latn.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "sun",
+      "name": "sun",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/sun.traineddata",
+          "gitSha1": "d8551203bc8b87163e5862b6d40bef14c4d73bd0",
+          "size": 4132820,
+          "as": "sun.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "swa",
+      "name": "swa",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/swa.traineddata",
+          "gitSha1": "af6272eaa471eb63ee69c86ab66083f648c9622d",
+          "size": 4914855,
+          "as": "swa.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "swe",
+      "name": "swe",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/swe.traineddata",
+          "gitSha1": "3d8beb8153194cda278c055a45cf4d808bc37469",
+          "size": 14325549,
+          "as": "swe.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "syr",
+      "name": "syr",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/syr.traineddata",
+          "gitSha1": "e53e8855703092fae154376c6fe90427c3d2db91",
+          "size": 12498294,
+          "as": "syr.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "tam",
+      "name": "tam",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/tam.traineddata",
+          "gitSha1": "8fbaab122ac77d816de3cc8b58ec314db64ca96e",
+          "size": 6023201,
+          "as": "tam.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "tat",
+      "name": "tat",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/tat.traineddata",
+          "gitSha1": "ac08e8f9bf5b0ee999ec6e379146e738942c7529",
+          "size": 7585204,
+          "as": "tat.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "tel",
+      "name": "tel",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/tel.traineddata",
+          "gitSha1": "1c413574a26db896ba3baa4e33f4d17e55f290bd",
+          "size": 9098795,
+          "as": "tel.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "tgk",
+      "name": "tgk",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/tgk.traineddata",
+          "gitSha1": "f2fe50409726f24eec78653f54da85e7e13af263",
+          "size": 4602842,
+          "as": "tgk.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "tha",
+      "name": "tha",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/tha.traineddata",
+          "gitSha1": "b975c85f60f82febe6f8c5a52a3eb74f3ceb01b9",
+          "size": 7614571,
+          "as": "tha.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "tir",
+      "name": "tir",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/tir.traineddata",
+          "gitSha1": "1001e49c7aa955aa868cdbf13270d4ae36010d64",
+          "size": 2410256,
+          "as": "tir.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "ton",
+      "name": "ton",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/ton.traineddata",
+          "gitSha1": "234fef71961a2f354c98f1ddfd35b648f30aaad8",
+          "size": 3729371,
+          "as": "ton.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "tur",
+      "name": "tur",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/tur.traineddata",
+          "gitSha1": "297ecddbccd5e597037d2be34043bb0a0c53f3be",
+          "size": 7456265,
+          "as": "tur.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "uig",
+      "name": "uig",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/uig.traineddata",
+          "gitSha1": "9a6b9bf3fd0642c19b8918d93d0c20761ffe7ce3",
+          "size": 13074609,
+          "as": "uig.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "ukr",
+      "name": "ukr",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/ukr.traineddata",
+          "gitSha1": "be88f63252a3d9e81cdac161e11e4e8498129cfa",
+          "size": 10859081,
+          "as": "ukr.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "urd",
+      "name": "urd",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/urd.traineddata",
+          "gitSha1": "3815f0640b06255391f69e5b184052c442ee3d34",
+          "size": 7994323,
+          "as": "urd.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "uzb",
+      "name": "uzb",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/uzb.traineddata",
+          "gitSha1": "5b240340e79802aed87f57cdff0a35ad6a7c10f7",
+          "size": 12953454,
+          "as": "uzb.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "uzb_cyrl",
+      "name": "uzb_cyrl",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/uzb_cyrl.traineddata",
+          "gitSha1": "6826c8a36371683d0b29cf2d5b6a717b92f46e7e",
+          "size": 4325478,
+          "as": "uzb_cyrl.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "vie",
+      "name": "vie",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/vie.traineddata",
+          "gitSha1": "28bc301dc848861eb6ba734b866152b2a04732fc",
+          "size": 12435550,
+          "as": "vie.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "yid",
+      "name": "yid",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/yid.traineddata",
+          "gitSha1": "875531660a3b205f3a01519e0aae82186ec8c6ce",
+          "size": 3278995,
+          "as": "yid.traineddata"
+        }
+      ]
+    },
+    {
+      "id": "yor",
+      "name": "yor",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/yor.traineddata",
+          "gitSha1": "d3c5893d8ca442a6a1e2e05c012f34d9419068d8",
+          "size": 3736121,
+          "as": "yor.traineddata"
+        }
+      ]
+    }
+  ]
+}

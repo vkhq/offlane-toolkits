@@ -1,0 +1,117 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copies the models Offlane offers from their makers, checks every file
+# against its pinned hash and every licence against what its maker says,
+# and, when asked from main, publishes a family as a release.
+#
+# A push to any branch but main checks only the families it changes.
+# Publishing is only by hand (Run workflow, with "publish"), only from
+# main, and only in the "release" environment, which asks for approval.
+
+name: Models
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "models/**"
+      - "scripts/models.mjs"
+      - "scripts/licenses.mjs"
+      - ".github/workflows/models.yml"
+  workflow_dispatch:
+    inputs:
+      family:
+        description: Family
+        type: choice
+        required: true
+        options: [whisper, birefnet, qwen, tessdata-fast, tessdata-best, translation-models]
+      build:
+        description: Build number (1 for a new version; one more than the last to publish it again)
+        type: number
+        default: 1
+      publish:
+        description: Publish it as a release (from main only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: models-${{ github.ref }}-${{ inputs.family || 'all' }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+env:
+  BUILD_NUMBER: ${{ inputs.build || 1 }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      families: ${{ steps.plan.outputs.families }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: plan
+        env:
+          FAMILY: ${{ inputs.family }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          all=$(find models -name '*.json' | sed 's|models/||;s|\.json$||' | sort | jq -R . | jq -sc .)
+          if [ "$GITHUB_EVENT_NAME" != push ]; then
+            echo "families=$(jq -nc --arg f "$FAMILY" '[$f]')" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = 0000000000000000000000000000000000000000 ]; then
+            BEFORE=$(git merge-base origin/main "$AFTER")
+          fi
+          changed=$(git diff --name-only "$BEFORE" "$AFTER")
+          if grep -qE '^(scripts/(models|licenses)\.mjs|\.github/workflows/models\.yml)$' <<<"$changed"; then
+            echo "families=$all" >> "$GITHUB_OUTPUT"
+          else
+            echo "families=$(grep -oE '^models/[a-z0-9-]+\.json$' <<<"$changed" | sed 's|models/||;s|\.json||' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+          fi
+
+  check:
+    needs: plan
+    if: needs.plan.outputs.families != '[]' && github.event_name == 'push'
+    name: ${{ matrix.family }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        family: ${{ fromJSON(needs.plan.outputs.families) }}
+    env:
+      FAMILY: ${{ matrix.family }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch, check and pack
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/models.mjs fetch "$FAMILY" "$BUILD_NUMBER"
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    environment: release
+    permissions:
+      contents: write
+    env:
+      FAMILY: ${{ inputs.family }}
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch, check and pack
+        run: node scripts/models.mjs fetch "$FAMILY" "$BUILD_NUMBER"
+      - name: Publish
+        run: node scripts/models.mjs release "$FAMILY" "$BUILD_NUMBER"
