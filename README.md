@@ -12,7 +12,7 @@ Build scripts, pinned sources and CI for the toolkits that [Offlane](https://git
 | `llama` | llama.cpp 1.1.0 (`llama-completion`, `llama-tokenize`) | Summarize | builds |
 | `tesseract` | Tesseract 5.5.5 with Leptonica 1.87.0 and libpng 1.6.59 | Extract Text | builds |
 | `translation` | Mozilla's translation engine (Bergamot 0.6.0, with Marian), as WebAssembly | Translate | builds |
-| `onnxruntime` | ONNX Runtime | Remove Background | on hold: its source isn't published at the moment, so the source of the MPL-2.0 code it contains (Eigen) can't be given with it |
+| `onnxruntime` | ONNX Runtime 1.31.1 (library, CPU only) and `ort-run` | Remove Background | builds; its source comes from Software Heritage's archive, as Microsoft's repository is gone |
 | `media` | FFmpeg and FFprobe | media tools | planned |
 
 Each is built for Apple silicon Macs (`mac-arm64`), macOS 12 or later, except `translation`, which is one WebAssembly build. The build scripts also know `mac-x64` (Intel Macs, built on an Intel runner); add it to a toolkit's `targets` to build it.
@@ -52,7 +52,7 @@ Each toolkit release carries its own licences: every zip includes a `licenses/` 
 
 What a toolkit may contain, and how that is kept true:
 
-- **Only these licences:** MIT, MIT-0, Apache-2.0 (with or without the LLVM exception), BSD-2-Clause, BSD-3-Clause, MPL-2.0, Zlib, libpng-2.0, Unlicense, CC0-1.0 and NCSA. Never GPL or LGPL code, never a custom licence. `scripts/licenses.mjs` refuses any other.
+- **Only these licences:** MIT, MIT-0, Apache-2.0 (with or without the LLVM exception), BSD-2-Clause, BSD-3-Clause, MPL-2.0, Zlib, libpng-2.0, BSL-1.0, Unlicense, CC0-1.0 and NCSA; and a few older permissions, each read and named in `scripts/licenses.mjs`, that ask nothing, or only that their notice go with every copy (it does, word for word). Never GPL or LGPL code. `scripts/licenses.mjs` refuses any other.
 - **Every compiled file is accounted for.** The build keeps the list of every file the compiler read; each must be covered by a licence in the toolkit's `toolkit.json`, or the build stops.
 - **Every notice has been read.** Every copyright or licence line in those files must be in the toolkit's `notices.txt`, so a new upstream version that brings in someone else's code stops the build until a person has read the new lines and listed the licence they need.
 - **Apache-2.0's NOTICE files** above any compiled file must be listed, so they are shipped.

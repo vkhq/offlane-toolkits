@@ -37,9 +37,18 @@ export const ALLOWED = new Set([
   'Unlicense',
   'CC0-1.0',
   'NCSA',
+  // Boost (mp11, in ONNX Runtime): asks nothing of a binary.
+  'BSL-1.0',
   // "Redistribution and use … are permitted", with no conditions at all
   // (Fabian Giesen's half-precision code, in Eigen): looser than MIT.
   'LicenseRef-Permission-Without-Conditions',
+  // Permission to use, copy, modify and distribute, whose only condition is
+  // that the notice itself goes with every copy: read one by one, and each
+  // shipped word for word. Intel's 2001 matrix inverse (in Eigen), Xerox's
+  // SuperLU and the University of Florida's COLAMD (in Eigen), Lucent's
+  // rune.c (in RE2), and Stephen Moshier's Cephes, by his permission (in
+  // Eigen).
+  'LicenseRef-Keep-Notice',
 ]);
 
 /** True when an SPDX expression ("A OR B", "A AND B") is allowed. */
@@ -109,6 +118,8 @@ async function main() {
     if (toolchain && file.startsWith(`${toolchain}/`)) {
       return `TOOLCHAIN/${path.relative(toolchain, file)}`;
     }
+    // Code of this repository's own, such as ort-run.
+    if (file.startsWith(`${ROOT}/toolkits/`)) return `REPO/${path.relative(ROOT, file)}`;
     return null;
   };
   // Where toolkit.json's file is on this computer.
@@ -119,10 +130,15 @@ async function main() {
       ? path.join(toolchain ?? '/nonexistent', name.slice('TOOLCHAIN/'.length))
       : name.startsWith('REPO/')
         ? path.join(ROOT, name.slice('REPO/'.length))
-        : path.join(sources, name);
+        : name.startsWith('BUILD/')
+          ? path.join(build, name.slice('BUILD/'.length))
+          : path.join(sources, name);
 
   const problems = [];
   for (const entry of toolkit.licenses) {
+    // A notices file as a project ships it (its own list of the code it
+    // took from others), copied whole: its parts are each checked above.
+    if (entry.notices) continue;
     if (!allowed(entry.license)) {
       problems.push(`${entry.component}: ${entry.license} isn’t a licence Offlane allows.`);
     }
@@ -165,6 +181,10 @@ async function main() {
   // 3. Every notice reviewed.
   const seen = new Map();
   for (const { file, name } of compiled) {
+    if (!existsSync(file)) {
+      problems.push(`${name} was compiled but isn't there to read.`);
+      continue;
+    }
     for (const line of noticeLines(readFileSync(file, 'utf8'))) {
       if (!seen.has(line)) seen.set(line, name);
     }
@@ -197,11 +217,17 @@ async function main() {
   // 4. NOTICE files above compiled files.
   const declared = new Set(toolkit.licenses.map((entry) => entry.file));
   const notices = new Set();
+  // In the sources, or in libraries the build unpacked into its folder.
   for (const { file } of compiled) {
-    if (!file.startsWith(`${sources}/`)) continue;
-    for (let dir = path.dirname(file); dir.startsWith(sources) && dir !== sources; dir = path.dirname(dir)) {
+    const root = [sources, build].find((r) => file.startsWith(`${r}/`));
+    if (!root) continue;
+    for (let dir = path.dirname(file); dir.startsWith(root) && dir !== root; dir = path.dirname(dir)) {
+      if (!existsSync(dir)) continue;
       for (const f of readdirSync(dir)) {
-        if (/^NOTICE(\.[a-z]+)?$/i.test(f)) notices.add(path.relative(sources, path.join(dir, f)));
+        if (/^NOTICE(\.[a-z]+)?$/i.test(f)) {
+          const where = path.relative(root, path.join(dir, f));
+          notices.add(root === build ? `BUILD/${where}` : where);
+        }
       }
     }
   }

@@ -41,7 +41,15 @@ cmake --build "$BUILD/ort-run"
 
 mkdir -p "$STAGE/bin" "$STAGE/lib"
 cp "$BUILD/ort-run/ort-run" "$STAGE/bin/"
-# The library under the name it records for itself (its install name).
-library="$(otool -D "$BUILD/ort/libonnxruntime.dylib" | tail -1)"
-cp -L "$BUILD/ort/libonnxruntime.dylib" "$STAGE/lib/$(basename "$library")"
-strip -x "$STAGE/bin/ort-run" "$STAGE/lib/$(basename "$library")"
+# One library file, named with its version, which is also the name it
+# records for itself and the name ort-run looks for.
+library=libonnxruntime.1.31.1.dylib
+cp -L "$BUILD/ort/libonnxruntime.dylib" "$STAGE/lib/$library"
+chmod u+w "$STAGE/lib/$library"
+install_name_tool -id "@rpath/$library" "$STAGE/lib/$library"
+linked="$(otool -L "$STAGE/bin/ort-run" | awk '/libonnxruntime/ {print $1}')"
+install_name_tool -change "$linked" "@rpath/$library" "$STAGE/bin/ort-run"
+strip -x "$STAGE/bin/ort-run" "$STAGE/lib/$library"
+# Renaming and stripping undo the linker's ad hoc signature, without which
+# Apple silicon won't run them; publishing signs them with the Developer ID.
+codesign --force --sign - "$STAGE/lib/$library" "$STAGE/bin/ort-run"

@@ -53,7 +53,273 @@
       }
     }
   ],
-  "licenses": [],
+  "licenses": [
+    {
+      "component": "ONNX Runtime",
+      "license": "MIT",
+      "url": "https://github.com/microsoft/onnxruntime (archived: https://archive.softwareheritage.org/swh:1:rev:6af1a932e2286d5c58166085d24c68783033edee)",
+      "file": "onnxruntime/LICENSE",
+      "covers": [
+        "onnxruntime/onnxruntime/**",
+        "onnxruntime/model_package/**",
+        "onnxruntime/include/**",
+        "BUILD/ort/*",
+        "BUILD/ort/onnxruntime/**",
+        "BUILD/ort/CMakeFiles/**",
+        "BUILD/ort/**/*.inc",
+        "BUILD/ort/**/*.h"
+      ]
+    },
+    {
+      "component": "ONNX Runtime's third-party notices (Microsoft's own list, as it ships it)",
+      "license": "MIT",
+      "url": "https://github.com/microsoft/onnxruntime",
+      "file": "onnxruntime/ThirdPartyNotices.txt",
+      "notices": true,
+      "as": "onnxruntime-ThirdPartyNotices.txt"
+    },
+    {
+      "component": "Half-precision conversion (Fabian Giesen), in ONNX Runtime",
+      "license": "LicenseRef-Permission-Without-Conditions",
+      "url": "https://github.com/microsoft/onnxruntime",
+      "file": "onnxruntime/include/onnxruntime/core/session/onnxruntime_float16.h",
+      "extract": {
+        "from": "Copyright \\(c\\) Fabian Giesen, 2016",
+        "to": "SOFTWARE, EVEN IF ADVISED"
+      },
+      "as": "onnxruntime-half-giesen.txt"
+    },
+    {
+      "component": "ort-run (Offlane Toolkits)",
+      "license": "MIT",
+      "url": "https://github.com/vkhq/offlane-toolkits",
+      "file": "REPO/toolkits/onnxruntime/ort-run/LICENSE",
+      "covers": [
+        "REPO/toolkits/onnxruntime/ort-run/**",
+        "BUILD/ort-run/**"
+      ]
+    },
+    {
+      "component": "Abseil",
+      "license": "Apache-2.0",
+      "url": "https://github.com/abseil/abseil-cpp",
+      "file": "BUILD/ort/_deps/abseil_cpp-src/LICENSE",
+      "covers": [
+        "BUILD/ort/_deps/abseil_cpp-src/**",
+        "BUILD/ort/_deps/abseil_cpp-build/**"
+      ]
+    },
+    {
+      "component": "date (Howard Hinnant)",
+      "license": "MIT",
+      "url": "https://github.com/HowardHinnant/date",
+      "file": "BUILD/ort/_deps/date-src/LICENSE.txt",
+      "covers": [
+        "BUILD/ort/_deps/date-src/**"
+      ]
+    },
+    {
+      "component": "Eigen",
+      "license": "MPL-2.0",
+      "url": "https://gitlab.com/libeigen/eigen (mirror: https://github.com/eigen-mirror/eigen)",
+      "file": "BUILD/ort/_deps/eigen3-src/COPYING.MPL2",
+      "covers": [
+        "BUILD/ort/_deps/eigen3-src/**"
+      ],
+      "as": "eigen-MPL-2.0.txt"
+    },
+    {
+      "component": "Eigen's parts under Apache-2.0",
+      "license": "Apache-2.0",
+      "url": "https://gitlab.com/libeigen/eigen",
+      "file": "BUILD/ort/_deps/eigen3-src/COPYING.APACHE",
+      "as": "eigen-Apache-2.0.txt"
+    },
+    {
+      "component": "Eigen's parts under BSD-3-Clause",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.com/libeigen/eigen",
+      "file": "BUILD/ort/_deps/eigen3-src/COPYING.BSD",
+      "as": "eigen-BSD-3-Clause.txt"
+    },
+    {
+      "component": "Intel's 4x4 matrix inverse, in Eigen",
+      "license": "LicenseRef-Keep-Notice",
+      "url": "https://gitlab.com/libeigen/eigen",
+      "file": "BUILD/ort/_deps/eigen3-src/Eigen/src/LU/arch/InverseSize4.h",
+      "extract": {
+        "from": "Here is the respective copyright and license statement",
+        "to": "See LEGAL.TXT"
+      },
+      "as": "eigen-intel-inverse.txt"
+    },
+    {
+      "component": "SuperLU (Xerox, UC Berkeley, LBNL), in Eigen's SparseLU",
+      "license": "LicenseRef-Keep-Notice",
+      "url": "https://gitlab.com/libeigen/eigen",
+      "file": "BUILD/ort/_deps/eigen3-src/Eigen/src/SparseLU/SparseLU_Memory.h",
+      "extract": {
+        "from": "-- SuperLU routine",
+        "to": "included with the above copyright notice"
+      },
+      "as": "eigen-superlu.txt"
+    },
+    {
+      "component": "COLAMD (University of Florida), in Eigen",
+      "license": "LicenseRef-Keep-Notice",
+      "url": "https://gitlab.com/libeigen/eigen",
+      "file": "BUILD/ort/_deps/eigen3-src/Eigen/src/OrderingMethods/Eigen_Colamd.h",
+      "extract": {
+        "from": "This file is modified from the colamd",
+        "to": "suitesparse.com"
+      },
+      "as": "eigen-colamd.txt"
+    },
+    {
+      "component": "Cephes Math Library (Stephen Moshier), in Eigen, by permission",
+      "license": "LicenseRef-Keep-Notice",
+      "url": "https://gitlab.com/libeigen/eigen",
+      "file": "BUILD/ort/_deps/eigen3-src/unsupported/Eigen/src/SpecialFunctions/SpecialFunctionsImpl.h",
+      "extract": {
+        "from": "Parts of this code are based on the Cephes",
+        "to": "^\\s*$"
+      },
+      "as": "eigen-cephes.txt"
+    },
+    {
+      "component": "Willow Garage and Open Source Robotics Foundation's AlignedBox, in Eigen",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.com/libeigen/eigen",
+      "file": "BUILD/ort/_deps/eigen3-src/Eigen/src/Geometry/AlignedBox.h",
+      "extract": {
+        "from": "Copyright \\(c\\) 2011-2014, Willow Garage",
+        "to": "POSSIBILITY OF SUCH DAMAGE"
+      },
+      "as": "eigen-alignedbox.txt"
+    },
+    {
+      "component": "FlatBuffers",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google/flatbuffers",
+      "file": "BUILD/ort/_deps/flatbuffers-src/LICENSE",
+      "covers": [
+        "BUILD/ort/_deps/flatbuffers-src/**",
+        "BUILD/ort/_deps/flatbuffers-build/**"
+      ]
+    },
+    {
+      "component": "Microsoft GSL",
+      "license": "MIT",
+      "url": "https://github.com/microsoft/GSL",
+      "file": "BUILD/ort/_deps/gsl-src/LICENSE",
+      "covers": [
+        "BUILD/ort/_deps/gsl-src/**"
+      ]
+    },
+    {
+      "component": "Boost.Mp11",
+      "license": "BSL-1.0",
+      "url": "https://github.com/boostorg/mp11",
+      "file": "REPO/licenses/boost-LICENSE_1_0.txt",
+      "covers": [
+        "BUILD/ort/_deps/mp11-src/**"
+      ]
+    },
+    {
+      "component": "nlohmann json",
+      "license": "MIT",
+      "url": "https://github.com/nlohmann/json",
+      "file": "BUILD/ort/_deps/nlohmann_json-src/LICENSE.MIT",
+      "covers": [
+        "BUILD/ort/_deps/nlohmann_json-src/**"
+      ]
+    },
+    {
+      "component": "Parts of nlohmann json: UTF-8 decoder, Grisu2, Hedley, Abseil's integer_sequence",
+      "license": "MIT AND Apache-2.0 AND CC0-1.0",
+      "url": "https://github.com/nlohmann/json/tree/9cca280a4d0ccf0c08f47a99aa71d1b0e52f8d03/LICENSES",
+      "file": "REPO/licenses/nlohmann-json-3.11.3-parts.txt",
+      "as": "nlohmann-json-parts.txt"
+    },
+    {
+      "component": "ONNX",
+      "license": "Apache-2.0",
+      "url": "https://github.com/onnx/onnx",
+      "file": "BUILD/ort/_deps/onnx-src/LICENSE",
+      "covers": [
+        "BUILD/ort/_deps/onnx-src/**",
+        "BUILD/ort/_deps/onnx-build/**"
+      ]
+    },
+    {
+      "component": "ONNX's NOTICE",
+      "license": "Apache-2.0",
+      "url": "https://github.com/onnx/onnx",
+      "file": "BUILD/ort/_deps/onnx-src/NOTICE",
+      "as": "onnx-NOTICE.txt"
+    },
+    {
+      "component": "Protocol Buffers",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/protocolbuffers/protobuf",
+      "file": "BUILD/ort/_deps/protobuf-src/LICENSE",
+      "covers": [
+        "BUILD/ort/_deps/protobuf-src/**",
+        "!BUILD/ort/_deps/protobuf-src/third_party/**",
+        "BUILD/ort/_deps/protobuf-build/**"
+      ]
+    },
+    {
+      "component": "utf8_range, in Protocol Buffers",
+      "license": "MIT",
+      "url": "https://github.com/protocolbuffers/protobuf/tree/main/third_party/utf8_range",
+      "file": "BUILD/ort/_deps/protobuf-src/third_party/utf8_range/LICENSE",
+      "covers": [
+        "BUILD/ort/_deps/protobuf-src/third_party/utf8_range/**"
+      ],
+      "as": "utf8-range.txt"
+    },
+    {
+      "component": "cpuinfo",
+      "license": "BSD-2-Clause",
+      "url": "https://github.com/pytorch/cpuinfo",
+      "file": "BUILD/ort/_deps/pytorch_cpuinfo-src/LICENSE",
+      "covers": [
+        "BUILD/ort/_deps/pytorch_cpuinfo-src/**",
+        "BUILD/ort/_deps/pytorch_cpuinfo-build/**"
+      ]
+    },
+    {
+      "component": "RE2",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/google/re2",
+      "file": "BUILD/ort/_deps/re2-src/LICENSE",
+      "covers": [
+        "BUILD/ort/_deps/re2-src/**",
+        "BUILD/ort/_deps/re2-build/**"
+      ]
+    },
+    {
+      "component": "rune.c (Rob Pike, Ken Thompson; Lucent Technologies), in RE2",
+      "license": "LicenseRef-Keep-Notice",
+      "url": "https://github.com/google/re2",
+      "file": "BUILD/ort/_deps/re2-src/util/rune.cc",
+      "extract": {
+        "from": "The authors of this software are Rob Pike",
+        "to": "FITNESS FOR ANY PARTICULAR PURPOSE"
+      },
+      "as": "re2-rune.txt"
+    },
+    {
+      "component": "SafeInt",
+      "license": "MIT",
+      "url": "https://github.com/dcleblanc/SafeInt",
+      "file": "BUILD/ort/_deps/safeint-src/LICENSE",
+      "covers": [
+        "BUILD/ort/_deps/safeint-src/**"
+      ]
+    }
+  ],
   "check": {
     "fixtures": []
   }
