@@ -26,7 +26,7 @@ on:
         description: Toolkit
         type: choice
         required: true
-        options: [whisper, llama, tesseract, translation]
+        options: [whisper, llama, tesseract, translation, onnxruntime]
       build:
         description: Build number (1 for a new version; one more than the last to rebuild it)
         type: number
