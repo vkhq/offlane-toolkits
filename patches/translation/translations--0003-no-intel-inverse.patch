@@ -1,0 +1,21 @@
+# Leaves out Eigen's SSE matrix inverse (src/LU/arch/Inverse_SSE.h), which
+# carries Intel's own licence rather than Eigen's MPL-2.0, so Eigen's generic
+# inverse is used. The engine never inverts a matrix, so nothing changes.
+# apply-in: inference/marian-fork/src/3rd_party/onnxjs/deps/eigen
+
+diff --git a/Eigen/LU b/Eigen/LU
+index 6418a86..9c14720 100644
+--- a/Eigen/LU
++++ b/Eigen/LU
+@@ -38,11 +38,6 @@
+ #include "src/LU/Determinant.h"
+ #include "src/LU/InverseImpl.h"
+ 
+-// Use the SSE optimized version whenever possible. At the moment the
+-// SSE version doesn't compile when AVX is enabled
+-#if defined EIGEN_VECTORIZE_SSE && !defined EIGEN_VECTORIZE_AVX
+-  #include "src/LU/arch/Inverse_SSE.h"
+-#endif
+ 
+ #include "src/Core/util/ReenableStupidWarnings.h"
+ 

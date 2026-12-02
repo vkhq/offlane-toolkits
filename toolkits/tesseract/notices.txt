@@ -1,0 +1,104 @@
+# Every copyright and licence line in the files compiled into this toolkit,
+# each read and matched to a licence in toolkit.json. Rewritten by
+# scripts/licenses.mjs --update-notices; review every new line.
+"Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc." \
+"Copyright (c) 1996-1997 Andreas Dilger" PNG_STRING_NEWLINE \
+"Copyright (c) 1998-2002,2004,2006-2018 Glenn Randers-Pehrson" \
+"Copyright (c) 2018-2026 Cosmin Truta" PNG_STRING_NEWLINE \
+(C) Copyright 1989, Hewlett-Packard Ltd.
+(C) Copyright 1990, Hewlett-Packard Ltd.
+(C) Copyright 1991, Hewlett-Packard Ltd.
+(C) Copyright 1992, Hewlett-Packard Ltd.
+(C) Copyright 1993, Hewlett-Packard Ltd.
+(C) Copyright 1994, Hewlett-Packard Ltd.
+(C) Copyright 1995, Hewlett-Packard Ltd.
+(C) Copyright 1996, Hewlett-Packard Co.
+(C) Copyright 2006, Google Inc.
+(C) Copyright 2007, Google Inc.
+(C) Copyright 2008, Google Inc.
+(C) Copyright 2009, Google Inc.
+(C) Copyright 2010, Google Inc.
+(C) Copyright 2011, Google Inc.
+(C) Copyright 2012, Google Inc.
+(C) Copyright 2012, Google, Inc.
+(C) Copyright 2013, Google Inc.
+(C) Copyright 2014, Google Inc.
+(C) Copyright 2015, Google Inc.
+(C) Copyright 2016, Google Inc.
+(C) Copyright 2017, Google Inc.
+(C) Copyright 2018
+(C) Copyright 2018, Google Inc.
+(C) Copyright 2019, Google Inc.
+(C) Copyright 2020, Artifex Software Inc.
+(C) Copyright 2020, Google Inc.
+(C) Copyright 2024
+(c) Copyright 1987, Hewlett-Packard Company.
+(c) Copyright 1989, Hewlett-Packard Company.
+(c) Copyright 1990, Hewlett-Packard Company.
+(c) Copyright 1991, Hewlett-Packard Company.
+(c) Copyright 2009, Google Inc.
+(c) Copyright Hewlett-Packard Company, 1988-1996.
+(c) Copyright Hewlett-Packard Company, 1988.
+1. Redistributions of source code must retain the above copyright
+3. This Copyright notice may not be removed or altered from any
+A "png_get_copyright" function is available, for convenient use in "about"
+COPYRIGHT NOTICE, DISCLAIMER, and LICENSE
+Copyright (C) 2001 Leptonica. All rights reserved.
+Copyright (C) 2001-2016 Leptonica. All rights reserved.
+Copyright (C) 2017 Milner Technologies, Inc.
+Copyright (C) 2017 Milner Technologies, Inc. This content is a
+Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.
+Copyright (c) 1995-2026 The PNG Reference Library Authors.
+Copyright (c) 1996-1997 Andreas Dilger
+Copyright (c) 1996-1997 Andreas Dilger, are derived from libpng-0.88,
+Copyright (c) 1996-1997 Andreas Dilger.
+Copyright (c) 1998-2000 Glenn Randers-Pehrson, are derived from
+Copyright (c) 1998-2002,2004,2006-2013 Glenn Randers-Pehrson
+Copyright (c) 1998-2002,2004,2006-2013,2018 Glenn Randers-Pehrson
+Copyright (c) 1998-2002,2004,2006-2014,2016 Glenn Randers-Pehrson
+Copyright (c) 1998-2002,2004,2006-2014,2016,2018 Glenn Randers-Pehrson
+Copyright (c) 1998-2002,2004,2006-2016,2018 Glenn Randers-Pehrson
+Copyright (c) 1998-2002,2004,2006-2017 Glenn Randers-Pehrson
+Copyright (c) 1998-2002,2004,2006-2018 Glenn Randers-Pehrson
+Copyright (c) 1998-2018 Glenn Randers-Pehrson
+Copyright (c) 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson, are
+Copyright (c) 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson.
+Copyright (c) 2014,2016 Glenn Randers-Pehrson
+Copyright (c) 2017-2018 Arm Holdings. All rights reserved.
+Copyright (c) 2018 Cosmin Truta
+Copyright (c) 2018-2022 Cosmin Truta
+Copyright (c) 2018-2025 Cosmin Truta
+Copyright (c) 2018-2026 Cosmin Truta
+Copyright (c) 2018-2026 Cosmin Truta.
+Copyright 2006 Google Inc.
+Copyright 2008 Google Inc. All Rights Reserved.
+Copyright 2010 Google Inc. All Rights Reserved.
+Copyright 2011 Google Inc. All Rights Reserved.
+Copyright 2012 Google Inc. All Rights Reserved.
+Copyright notice
+Copyright notice and info header
+END OF COPYRIGHT NOTICE, DISCLAIMER, and LICENSE.
+For the purposes of this copyright and license, "Contributing Authors"
+Licensed under the Apache License, Version 2.0 (the "License");
+Licensed under the Apache License, Version 2.0 (the "License"); you may not
+Licensed under the Apache License, Version 2.0(the "License");
+PNG_EXPORT(180, png_const_charp, png_get_copyright,
+SPDX-License-Identifier: Apache-2.0
+Some files in the "scripts" directory have other copyright owners,
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+The name "libpng" has not been registered by the Copyright owners
+copyright notice, this list of conditions and the following
+files that are distributed with libpng have other copyright owners, and
+ifdef PNG_STRING_COPYRIGHT
+most ancillary chunks. If you need to write text chunks (e.g. for copyright
+non-infringement. In no event shall the Copyright owners, or
+part->CopyRightTab(*col_part, false);
+part->CopyRightTab(*col_part, true);
+png_get_copyright(png_const_structrp png_ptr)
+printf("%s", png_get_copyright(NULL));
+return PNG_STRING_COPYRIGHT
+single_column_part->CopyRightTab(*part, false);
+single_column_part->CopyRightTab(*single_column_part, false);
+the Copyright owners claim "common-law trademark protection" in any
+void ColPartition::CopyRightTab(const ColPartition &src, bool take_box) {
+void CopyRightTab(const ColPartition &src, bool take_box);

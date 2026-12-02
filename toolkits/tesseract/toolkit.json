@@ -1,0 +1,95 @@
+{
+  "id": "tesseract",
+  "name": "Tesseract",
+  "version": "5.5.5",
+  "summary": "Reads the text in pictures and scanned pages, for Extract Text.",
+  "targets": [
+    "mac-arm64",
+    "mac-x64"
+  ],
+  "files": [
+    "bin/tesseract"
+  ],
+  "notes": [
+    "One program, with Leptonica 1.87.0 and libpng 1.6.59 built in, reading PNG pictures. It uses macOS's own zlib.",
+    "No training tools, no network (curl), no archives, no TIFF. Language files are separate downloads."
+  ],
+  "sources": [
+    {
+      "name": "Tesseract",
+      "url": "https://github.com/tesseract-ocr/tesseract.git",
+      "tag": "5.5.5",
+      "commit": "4292f6890aa86ef64eba32090358f40f69dd6d28",
+      "dir": "tesseract"
+    },
+    {
+      "name": "Leptonica",
+      "url": "https://github.com/DanBloomberg/leptonica.git",
+      "tag": "1.87.0",
+      "commit": "13275a278eb55b5746e33f95fbf5a2c8f604b3ab",
+      "dir": "leptonica"
+    },
+    {
+      "name": "libpng",
+      "url": "https://github.com/pnggroup/libpng.git",
+      "tag": "v1.6.59",
+      "commit": "cd952f49f95bb27154ae77dbb103032d95f6e580",
+      "dir": "libpng"
+    }
+  ],
+  "licenses": [
+    {
+      "component": "Tesseract",
+      "license": "Apache-2.0",
+      "url": "https://github.com/tesseract-ocr/tesseract",
+      "file": "tesseract/LICENSE",
+      "covers": [
+        "tesseract/**",
+        "BUILD/tesseract/**"
+      ]
+    },
+    {
+      "component": "Leptonica",
+      "license": "BSD-2-Clause",
+      "url": "https://github.com/DanBloomberg/leptonica",
+      "file": "leptonica/leptonica-license.txt",
+      "covers": [
+        "leptonica/**",
+        "BUILD/leptonica/**",
+        "BUILD/prefix/include/leptonica/**"
+      ]
+    },
+    {
+      "component": "Leptonica's PNG reading (pngio.c), with Milner Technologies",
+      "license": "BSD-2-Clause",
+      "url": "https://github.com/DanBloomberg/leptonica/blob/1.87.0/src/pngio.c",
+      "file": "leptonica/src/pngio.c",
+      "extract": {
+        "from": "^/\\*=+\\*$",
+        "to": "^ \\*=+\\*/$"
+      },
+      "as": "leptonica-pngio.txt"
+    },
+    {
+      "component": "libpng",
+      "license": "libpng-2.0",
+      "url": "https://github.com/pnggroup/libpng",
+      "file": "libpng/LICENSE",
+      "covers": [
+        "libpng/**",
+        "BUILD/libpng/**",
+        "BUILD/prefix/include/png*",
+        "BUILD/prefix/include/libpng*/**"
+      ]
+    }
+  ],
+  "check": {
+    "fixtures": [
+      {
+        "name": "eng.traineddata",
+        "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata",
+        "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+      }
+    ]
+  }
+}

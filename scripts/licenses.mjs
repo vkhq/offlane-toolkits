@@ -1,0 +1,263 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Puts every licence a build owes into its licenses/ folder, and refuses a
+// build whose licences aren't all known and allowed.
+//
+//   node scripts/licenses.mjs <toolkit> <target> [--update-notices]
+//
+// What it checks, from the list of every file the compiler read (build.sh
+// saves it as deps.txt):
+//   1. every compiled file is covered by one of toolkit.json's licences;
+//   2. every licence is one Offlane allows (ALLOWED below);
+//   3. every copyright or licence line in a compiled file is in the
+//      toolkit's notices.txt, so a new version that brings in someone
+//      else's code stops here until a person has read it and listed its
+//      licence (--update-notices rewrites the file, for that review);
+//   4. every NOTICE file above a compiled file is listed, as Apache-2.0
+//      asks.
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+import { ROOT, dirs, readToolkit } from './lib.mjs';
+
+/** The licences Offlane accepts in what it downloads: permissive ones and
+ *  MPL-2.0, which the app (GPL-3.0-or-later) may sit beside. Never a
+ *  custom licence, never GPL or LGPL code in these toolkits. */
+export const ALLOWED = new Set([
+  'MIT',
+  'MIT-0',
+  'Apache-2.0',
+  'Apache-2.0 WITH LLVM-exception',
+  'BSD-2-Clause',
+  'BSD-3-Clause',
+  'MPL-2.0',
+  'Zlib',
+  'libpng-2.0',
+  'Unlicense',
+  'CC0-1.0',
+  'NCSA',
+  // "Redistribution and use … are permitted", with no conditions at all
+  // (Fabian Giesen's half-precision code, in Eigen): looser than MIT.
+  'LicenseRef-Permission-Without-Conditions',
+]);
+
+/** True when an SPDX expression ("A OR B", "A AND B") is allowed. */
+export function allowed(expression) {
+  if (expression.includes(' OR ')) {
+    return expression.split(' OR ').some((part) => allowed(part.trim()));
+  }
+  if (expression.includes(' AND ')) {
+    return expression.split(' AND ').every((part) => allowed(part.trim()));
+  }
+  return ALLOWED.has(expression.replace(/^\(|\)$/g, '').trim());
+}
+
+/** A glob ("a/**", "a/*.h") as a regular expression. */
+export function globToRegExp(glob) {
+  let pattern = '';
+  for (let i = 0; i < glob.length; i++) {
+    const c = glob[i];
+    if (c === '*' && glob[i + 1] === '*') {
+      pattern += '.*';
+      i++;
+    } else if (c === '*') pattern += '[^/]*';
+    else if (c === '?') pattern += '[^/]';
+    else pattern += c.replace(/[.+^${}()|[\]\\]/g, '\\$&');
+  }
+  return new RegExp(`^${pattern}$`);
+}
+
+/** Every file the compiler read, from `ninja -t deps`. */
+export function depsFiles(text) {
+  const files = new Set();
+  for (const line of text.split('\n')) {
+    if (/^\s+\//.test(line)) files.add(line.trim());
+  }
+  return [...files];
+}
+
+/** A copyright or licence line, as it is compared: no comment marks, no
+ *  runs of spaces. */
+export function noticeLines(text) {
+  const found = new Set();
+  for (const raw of text.split('\n')) {
+    if (!/copyright|\(c\) *[0-9]|spdx-license-identifier|licen[cs]ed under|public license|\blgpl|\bgpl\b/i.test(raw)) continue;
+    const line = raw
+      .replace(/^[\s/*#;!-]+/, '')
+      .replace(/[\s*/]+$/, '')
+      .replace(/\s+/g, ' ')
+      .slice(0, 160);
+    if (line) found.add(line);
+  }
+  return found;
+}
+
+const slug = (text) =>
+  text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+async function main() {
+  const [id, target, flag] = process.argv.slice(2);
+  const toolkit = readToolkit(id);
+  const { sources, build, stage } = dirs(id, target);
+  const toolchain = process.env.TOOLCHAIN_ROOT;
+
+  // Where a file the compiler read is, as toolkit.json names it.
+  const named = (file) => {
+    if (file.startsWith(`${sources}/`)) return path.relative(sources, file);
+    if (file.startsWith(`${build}/`)) return `BUILD/${path.relative(build, file)}`;
+    if (toolchain && file.startsWith(`${toolchain}/`)) {
+      return `TOOLCHAIN/${path.relative(toolchain, file)}`;
+    }
+    return null;
+  };
+  // Where toolkit.json's file is on this computer.
+  // REPO/ is this repository: a licence text copied from a project that
+  // isn't fetched whole, with where it came from in its entry's url.
+  const located = (name) =>
+    name.startsWith('TOOLCHAIN/')
+      ? path.join(toolchain ?? '/nonexistent', name.slice('TOOLCHAIN/'.length))
+      : name.startsWith('REPO/')
+        ? path.join(ROOT, name.slice('REPO/'.length))
+        : path.join(sources, name);
+
+  const problems = [];
+  for (const entry of toolkit.licenses) {
+    if (!allowed(entry.license)) {
+      problems.push(`${entry.component}: ${entry.license} isn’t a licence Offlane allows.`);
+    }
+  }
+
+  // 1. Every compiled file covered.
+  const deps = depsFiles(readFileSync(path.join(build, 'deps.txt'), 'utf8'));
+  const compiled = [];
+  for (const file of deps) {
+    const name = named(file);
+    if (name === null) {
+      // Apple's SDK: part of macOS, never shipped.
+      if (/\/(Xcode[^/]*\.app|CommandLineTools)\//.test(file)) continue;
+      problems.push(`${file} is outside the sources, the build and the toolchain.`);
+      continue;
+    }
+    compiled.push({ file, name });
+  }
+  // A pattern starting with ! takes files back out of an entry: a
+  // project's licence never covers the code it bundles from others.
+  const covers = toolkit.licenses.map((entry) => {
+    const globs = entry.covers ?? [];
+    return {
+      entry,
+      take: globs.filter((g) => !g.startsWith('!')).map(globToRegExp),
+      leave: globs.filter((g) => g.startsWith('!')).map((g) => globToRegExp(g.slice(1))),
+    };
+  });
+  const isCovered = (name) =>
+    covers.some(
+      ({ take, leave }) =>
+        take.some((p) => p.test(name)) && !leave.some((p) => p.test(name)),
+    );
+  for (const { name } of compiled) {
+    if (!isCovered(name)) {
+      problems.push(`${name} isn’t covered by any licence in toolkit.json.`);
+    }
+  }
+
+  // 3. Every notice reviewed.
+  const seen = new Map();
+  for (const { file, name } of compiled) {
+    for (const line of noticeLines(readFileSync(file, 'utf8'))) {
+      if (!seen.has(line)) seen.set(line, name);
+    }
+  }
+  const noticesFile = path.join(ROOT, 'toolkits', id, 'notices.txt');
+  if (flag === '--update-notices') {
+    const kept = existsSync(noticesFile)
+      ? readFileSync(noticesFile, 'utf8').split('\n').filter((l) => l && !l.startsWith('#'))
+      : [];
+    const all = [...new Set([...kept, ...seen.keys()])].sort();
+    await fs.writeFile(
+      noticesFile,
+      `# Every copyright and licence line in the files compiled into this toolkit,\n` +
+        `# each read and matched to a licence in toolkit.json. Rewritten by\n` +
+        `# scripts/licenses.mjs --update-notices; review every new line.\n` +
+        all.join('\n') +
+        '\n',
+    );
+  } else {
+    const reviewed = existsSync(noticesFile)
+      ? new Set(readFileSync(noticesFile, 'utf8').split('\n'))
+      : new Set();
+    for (const [line, name] of seen) {
+      if (!reviewed.has(line)) {
+        problems.push(`A notice no one has reviewed, in ${name}: “${line}”`);
+      }
+    }
+  }
+
+  // 4. NOTICE files above compiled files.
+  const declared = new Set(toolkit.licenses.map((entry) => entry.file));
+  const notices = new Set();
+  for (const { file } of compiled) {
+    if (!file.startsWith(`${sources}/`)) continue;
+    for (let dir = path.dirname(file); dir.startsWith(sources) && dir !== sources; dir = path.dirname(dir)) {
+      for (const f of readdirSync(dir)) {
+        if (/^NOTICE(\.[a-z]+)?$/i.test(f)) notices.add(path.relative(sources, path.join(dir, f)));
+      }
+    }
+  }
+  for (const notice of notices) {
+    if (!declared.has(notice)) problems.push(`${notice} must be listed in toolkit.json.`);
+  }
+
+  if (problems.length > 0) {
+    console.error(problems.map((p) => `✗ ${p}`).join('\n'));
+    process.exit(1);
+  }
+
+  // 2. The texts, and an index.
+  const out = path.join(stage, 'licenses');
+  await fs.rm(out, { recursive: true, force: true });
+  await fs.mkdir(out, { recursive: true });
+  const rows = [];
+  for (const entry of toolkit.licenses) {
+    let text = readFileSync(located(entry.file), 'utf8');
+    if (entry.extract) {
+      const lines = text.split('\n');
+      const from = lines.findIndex((l) => new RegExp(entry.extract.from).test(l));
+      const to = lines.findIndex((l, i) => i > from && new RegExp(entry.extract.to).test(l));
+      if (from < 0 || to < 0) throw new Error(`The licence in ${entry.file} wasn’t found.`);
+      text = lines.slice(from, to + 1).join('\n');
+    }
+    const name = entry.as ?? `${slug(entry.component)}.txt`;
+    if (rows.some((row) => row.endsWith(`| ${name} |`))) {
+      throw new Error(`Two licences are named ${name}.`);
+    }
+    await fs.writeFile(path.join(out, name), `${entry.component}\n${entry.url}\n\n${text.trim()}\n`);
+    rows.push(`| ${entry.component} | ${entry.license} | ${entry.url} | ${name} |`);
+  }
+  // Every copyright line in the compiled code, as it is written there: a
+  // binary carries its holders' notices, whatever the licence asks.
+  const holders = [...seen.keys()]
+    .filter((line) => /^(\(c\)|copyright\b|spdx-filecopyrighttext)/i.test(line))
+    .sort();
+  await fs.writeFile(
+    path.join(out, 'NOTICES.txt'),
+    `Copyright notices in the source files compiled into ${toolkit.name} ${toolkit.version}.\n\n${holders.join('\n')}\n`,
+  );
+  await fs.writeFile(
+    path.join(out, 'README.md'),
+    `# Licences\n\n` +
+      `Everything in ${toolkit.name} ${toolkit.version}, as built by Offlane Toolkits, ` +
+      `and the licence each part is used under. Each file here is the licence's ` +
+      `full text, as its authors ship it. SOURCE.md says where the source of every part is.\n\n` +
+      `| Part | Licence | From | Text |\n| --- | --- | --- | --- |\n${rows.join('\n')}\n`,
+  );
+  console.log(`${toolkit.licenses.length} licences, ${compiled.length} compiled files covered.`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((error) => {
+    console.error(error.message);
+    process.exit(1);
+  });
+}

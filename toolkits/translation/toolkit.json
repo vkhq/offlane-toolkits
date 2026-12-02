@@ -1,0 +1,380 @@
+{
+  "id": "translation",
+  "name": "Mozilla's translation engine (Bergamot)",
+  "version": "0.6.0",
+  "summary": "Translates text on this Mac, for Translate. WebAssembly, run in a worker: one build for every Mac.",
+  "targets": [
+    "wasm"
+  ],
+  "files": [
+    "bergamot-translator.js",
+    "bergamot-translator.wasm"
+  ],
+  "notes": [
+    "Built from mozilla/translations' inference engine (Bergamot 0.6.0, with Marian) as Firefox's is, with Emscripten 3.1.8.",
+    "Two patches: it may also run in Node.js (Offlane's worker), and Marian's any_type.h is replaced by one written for this build, because the original's licence couldn't be confirmed.",
+    "No network features. Translation models are separate downloads."
+  ],
+  "sources": [
+    {
+      "name": "mozilla/translations",
+      "url": "https://github.com/mozilla/translations.git",
+      "tag": null,
+      "commit": "69c16b73f5e907466799d79e14b8df2241479c41",
+      "dir": "translations",
+      "archive": [
+        "inference",
+        "LICENSE"
+      ],
+      "submodules": [
+        "inference/3rd_party/ssplit-cpp",
+        "inference/marian-fork/src/3rd_party/sentencepiece",
+        "inference/marian-fork/src/3rd_party/intgemm",
+        "inference/marian-fork/src/3rd_party/ruy",
+        "inference/marian-fork/src/3rd_party/simd_utils",
+        "inference/marian-fork/src/3rd_party/onnxjs"
+      ]
+    }
+  ],
+  "licenses": [
+    {
+      "component": "Bergamot translator",
+      "license": "MPL-2.0",
+      "url": "https://github.com/mozilla/translations/tree/main/inference",
+      "file": "translations/LICENSE",
+      "covers": [
+        "translations/inference/src/**",
+        "translations/inference/wasm/**",
+        "BUILD/**"
+      ],
+      "as": "bergamot-translator-MPL-2.0.txt"
+    },
+    {
+      "component": "Marian",
+      "license": "MIT",
+      "url": "https://github.com/marian-nmt/marian-dev",
+      "file": "translations/inference/marian-fork/LICENSE.md",
+      "covers": [
+        "translations/inference/marian-fork/src/*.h",
+        "translations/inference/marian-fork/src/*.cpp",
+        "translations/inference/marian-fork/src/common/**",
+        "translations/inference/marian-fork/src/data/**",
+        "translations/inference/marian-fork/src/embedder/**",
+        "translations/inference/marian-fork/src/functional/**",
+        "translations/inference/marian-fork/src/graph/**",
+        "translations/inference/marian-fork/src/layers/**",
+        "translations/inference/marian-fork/src/models/**",
+        "translations/inference/marian-fork/src/onnx/**",
+        "translations/inference/marian-fork/src/optimizers/**",
+        "translations/inference/marian-fork/src/rescorer/**",
+        "translations/inference/marian-fork/src/rnn/**",
+        "translations/inference/marian-fork/src/tensors/**",
+        "translations/inference/marian-fork/src/training/**",
+        "translations/inference/marian-fork/src/translator/**",
+        "translations/inference/marian-fork/src/command/**",
+        "translations/inference/marian-fork/src/3rd_party/any_type.h",
+        "translations/inference/marian-fork/src/3rd_party/onnx/**",
+        "translations/inference/marian-fork/src/3rd_party/*.h"
+      ]
+    },
+    {
+      "component": "CLI11",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/CLIUtils/CLI11",
+      "file": "translations/inference/marian-fork/src/3rd_party/CLI/LICENSE",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/CLI/**"
+      ]
+    },
+    {
+      "component": "cnpy",
+      "license": "MIT",
+      "url": "https://github.com/rogersce/cnpy",
+      "file": "translations/inference/marian-fork/src/3rd_party/cnpy/LICENSE",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/cnpy/**"
+      ]
+    },
+    {
+      "component": "intgemm",
+      "license": "MIT",
+      "url": "https://github.com/kpu/intgemm",
+      "file": "translations/inference/marian-fork/src/3rd_party/intgemm/LICENSE",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/intgemm/**",
+        "BUILD/marian-fork/src/3rd_party/intgemm/**"
+      ]
+    },
+    {
+      "component": "mio",
+      "license": "MIT",
+      "url": "https://github.com/mandreyel/mio",
+      "file": "translations/inference/marian-fork/src/3rd_party/mio/LICENSE",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/mio/**"
+      ]
+    },
+    {
+      "component": "ONNX.js (its WebAssembly matrix code)",
+      "license": "MIT",
+      "url": "https://github.com/browsermt/onnxjs",
+      "file": "translations/inference/marian-fork/src/3rd_party/onnxjs/LICENSE",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/onnxjs/**",
+        "!translations/inference/marian-fork/src/3rd_party/onnxjs/deps/**"
+      ]
+    },
+    {
+      "component": "Eigen",
+      "license": "MPL-2.0",
+      "url": "https://gitlab.com/libeigen/eigen",
+      "file": "translations/inference/marian-fork/src/3rd_party/onnxjs/deps/eigen/COPYING.MPL2",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/onnxjs/deps/eigen/**"
+      ],
+      "as": "eigen-MPL-2.0.txt"
+    },
+    {
+      "component": "Eigen's parts from Intel (MKL support)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.com/libeigen/eigen",
+      "file": "translations/inference/marian-fork/src/3rd_party/onnxjs/deps/eigen/COPYING.BSD",
+      "as": "eigen-BSD-3-Clause.txt"
+    },
+    {
+      "component": "Half-precision conversion (Fabian Giesen), in Eigen",
+      "license": "LicenseRef-Permission-Without-Conditions",
+      "url": "https://gitlab.com/libeigen/eigen",
+      "file": "translations/inference/marian-fork/src/3rd_party/onnxjs/deps/eigen/Eigen/src/Core/arch/CUDA/Half.h",
+      "extract": {
+        "from": "^// Copyright \\(c\\) Fabian Giesen, 2016",
+        "to": "SOFTWARE, EVEN IF ADVISED"
+      },
+      "as": "eigen-half-giesen.txt"
+    },
+    {
+      "component": "pathie-cpp",
+      "license": "BSD-2-Clause",
+      "url": "https://github.com/Quintus/pathie-cpp",
+      "file": "translations/inference/marian-fork/src/3rd_party/pathie-cpp/LICENSE",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/pathie-cpp/**"
+      ]
+    },
+    {
+      "component": "phf",
+      "license": "MIT",
+      "url": "https://github.com/wahern/phf",
+      "file": "translations/inference/marian-fork/src/3rd_party/phf/LICENSE",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/phf/**"
+      ]
+    },
+    {
+      "component": "SentencePiece",
+      "license": "Apache-2.0",
+      "url": "https://github.com/browsermt/sentencepiece",
+      "file": "translations/inference/marian-fork/src/3rd_party/sentencepiece/LICENSE",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/sentencepiece/**",
+        "!translations/inference/marian-fork/src/3rd_party/sentencepiece/third_party/**",
+        "BUILD/marian-fork/src/3rd_party/sentencepiece/**"
+      ]
+    },
+    {
+      "component": "Abseil, in SentencePiece",
+      "license": "Apache-2.0",
+      "url": "https://github.com/abseil/abseil-cpp",
+      "file": "translations/inference/marian-fork/src/3rd_party/sentencepiece/third_party/absl/LICENSE",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/sentencepiece/third_party/absl/**"
+      ]
+    },
+    {
+      "component": "Darts-clone, in SentencePiece",
+      "license": "BSD-2-Clause",
+      "url": "https://github.com/s-yata/darts-clone",
+      "file": "translations/inference/marian-fork/src/3rd_party/sentencepiece/third_party/darts_clone/LICENSE",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/sentencepiece/third_party/darts_clone/**"
+      ]
+    },
+    {
+      "component": "esaxx, in SentencePiece",
+      "license": "MIT",
+      "url": "https://github.com/hillbig/esaxx",
+      "file": "translations/inference/marian-fork/src/3rd_party/sentencepiece/third_party/esaxx/LICENSE",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/sentencepiece/third_party/esaxx/**"
+      ]
+    },
+    {
+      "component": "sais-lite (Yuta Mori), in SentencePiece's esaxx",
+      "license": "MIT",
+      "url": "https://sites.google.com/site/yuta256/sais",
+      "file": "translations/inference/marian-fork/src/3rd_party/sentencepiece/third_party/esaxx/sais.hxx",
+      "extract": {
+        "from": "sais.hxx for sais-lite",
+        "to": "OTHER DEALINGS IN THE SOFTWARE"
+      },
+      "as": "sais-lite.txt"
+    },
+    {
+      "component": "Protocol Buffers (lite), in SentencePiece",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/protocolbuffers/protobuf",
+      "file": "translations/inference/marian-fork/src/3rd_party/sentencepiece/third_party/protobuf-lite/LICENSE",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/sentencepiece/third_party/protobuf-lite/**"
+      ]
+    },
+    {
+      "component": "spdlog",
+      "license": "MIT",
+      "url": "https://github.com/gabime/spdlog",
+      "file": "translations/inference/marian-fork/src/3rd_party/spdlog/LICENSE",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/spdlog/**"
+      ]
+    },
+    {
+      "component": "fmt, in spdlog",
+      "license": "BSD-2-Clause",
+      "url": "https://github.com/fmtlib/fmt",
+      "file": "translations/inference/marian-fork/src/3rd_party/spdlog/details/format.h",
+      "extract": {
+        "from": "^Formatting library for C\\+\\+",
+        "to": "SOFTWARE, EVEN IF ADVISED"
+      },
+      "as": "fmt.txt"
+    },
+    {
+      "component": "Bounded MPMC queue (Dmitry Vyukov), in spdlog",
+      "license": "BSD-2-Clause",
+      "url": "https://www.1024cores.net/home/lock-free-algorithms/queues/bounded-mpmc-queue",
+      "file": "translations/inference/marian-fork/src/3rd_party/spdlog/details/mpmc_bounded_q.h",
+      "extract": {
+        "from": "^Simplified BSD license",
+        "to": "^should not be interpreted"
+      },
+      "as": "vyukov-mpmc-queue.txt"
+    },
+    {
+      "component": "yaml-cpp",
+      "license": "MIT",
+      "url": "https://github.com/jbeder/yaml-cpp",
+      "file": "translations/inference/marian-fork/src/3rd_party/yaml-cpp/LICENSE",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/yaml-cpp/**"
+      ]
+    },
+    {
+      "component": "half_float (umHalf)",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/marian-nmt/marian-dev",
+      "file": "translations/inference/marian-fork/src/3rd_party/half_float/umHalf.h",
+      "extract": {
+        "from": "^Copyright \\(c\\) 2006-2008",
+        "to": "^\\*/"
+      },
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/half_float/**"
+      ]
+    },
+    {
+      "component": "ExceptionWithCallStack (from CNTK)",
+      "license": "MIT",
+      "url": "https://github.com/microsoft/CNTK/blob/10a8ffcf50d7b9225f3236ffcfdc422b2014fb92/LICENSE.md",
+      "file": "REPO/licenses/cntk-LICENSE.md",
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/ExceptionWithCallStack.h"
+      ]
+    },
+    {
+      "component": "sse_mathfun",
+      "license": "Zlib",
+      "url": "http://gruntthepeon.free.fr/ssemath/",
+      "file": "translations/inference/marian-fork/src/3rd_party/sse_mathfun.h",
+      "extract": {
+        "from": "Copyright \\(C\\) 2007  Julien Pommier",
+        "to": "this is the zlib license"
+      },
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/sse_mathfun.h"
+      ]
+    },
+    {
+      "component": "ThreadPool",
+      "license": "Zlib",
+      "url": "https://github.com/progschj/ThreadPool",
+      "file": "translations/inference/marian-fork/src/3rd_party/threadpool.h",
+      "extract": {
+        "from": "^Copyright \\(c\\) 2012 Jakob Progsch",
+        "to": "distribution\\.$"
+      },
+      "covers": [
+        "translations/inference/marian-fork/src/3rd_party/threadpool.h"
+      ]
+    },
+    {
+      "component": "Emscripten (its runtime, JavaScript glue and embind)",
+      "license": "MIT OR NCSA",
+      "url": "https://github.com/emscripten-core/emscripten",
+      "file": "TOOLCHAIN/upstream/emscripten/LICENSE",
+      "covers": [
+        "TOOLCHAIN/upstream/emscripten/cache/sysroot/include/**",
+        "!TOOLCHAIN/upstream/emscripten/cache/sysroot/include/c++/**"
+      ]
+    },
+    {
+      "component": "musl libc, in Emscripten",
+      "license": "MIT",
+      "url": "https://musl.libc.org",
+      "file": "TOOLCHAIN/upstream/emscripten/system/lib/libc/musl/COPYRIGHT"
+    },
+    {
+      "component": "LLVM libc++, in Emscripten",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "url": "https://github.com/llvm/llvm-project",
+      "file": "TOOLCHAIN/upstream/emscripten/system/lib/libcxx/LICENSE.TXT",
+      "covers": [
+        "TOOLCHAIN/upstream/emscripten/cache/sysroot/include/c++/**"
+      ]
+    },
+    {
+      "component": "LLVM libc++abi, in Emscripten",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "url": "https://github.com/llvm/llvm-project",
+      "file": "TOOLCHAIN/upstream/emscripten/system/lib/libcxxabi/LICENSE.TXT"
+    },
+    {
+      "component": "LLVM compiler-rt, in Emscripten",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "url": "https://github.com/llvm/llvm-project",
+      "file": "TOOLCHAIN/upstream/emscripten/system/lib/compiler-rt/LICENSE.TXT"
+    },
+    {
+      "component": "Clang's built-in headers, in Emscripten",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "url": "https://github.com/llvm/llvm-project",
+      "file": "TOOLCHAIN/upstream/emscripten/system/lib/compiler-rt/LICENSE.TXT",
+      "covers": [
+        "TOOLCHAIN/upstream/lib/clang/**"
+      ],
+      "as": "clang-headers.txt"
+    },
+    {
+      "component": "dlmalloc, in Emscripten",
+      "license": "CC0-1.0",
+      "url": "https://gee.cs.oswego.edu/dl/html/malloc.html",
+      "file": "TOOLCHAIN/upstream/emscripten/system/lib/dlmalloc.c",
+      "extract": {
+        "from": "This is a version \\(aka dlmalloc\\)",
+        "to": "\\* Version"
+      }
+    }
+  ],
+  "check": {
+    "fixtures": []
+  }
+}

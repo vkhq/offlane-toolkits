@@ -1,0 +1,197 @@
+# Replaces Marian's any_type.h, whose comment says it is based on code
+# from a Stack Exchange answer (licensed CC BY-SA), with one written for
+# Offlane Toolkits under Marian's own licence (MIT), with the same interface.
+
+diff --git a/inference/marian-fork/src/3rd_party/any_type.h b/inference/marian-fork/src/3rd_party/any_type.h
+index b397e053..06ef367f 100644
+--- a/inference/marian-fork/src/3rd_party/any_type.h
++++ b/inference/marian-fork/src/3rd_party/any_type.h
+@@ -1,136 +1,113 @@
++// SPDX-License-Identifier: MIT
++// Holds one value of any copyable type, for Marian's options. Written for
++// Offlane Toolkits in place of an earlier any_type whose licence couldn't be
++// confirmed; it keeps that one's interface. MIT, as Marian is.
+ #pragma once
+ 
++#include <type_traits>
++#include <typeinfo>
+ #include <utility>
+ 
+-/**
+- * The container for single values of any type.
+- *
+- * Loosely inspired by boost::any.
+- *
+- * Based on https://codereview.stackexchange.com/questions/48344
+- * and http://coliru.stacked-crooked.com/a/a5eab9499d50e829
+- */
+ class any_type {
+-  using id = size_t;
+-
+-  template <typename T>
+-  struct type {
+-    static void id() {}
++  struct holder {
++    virtual ~holder() {}
++    virtual const std::type_info &type() const = 0;
++    virtual holder *clone() const = 0;
+   };
+ 
+   template <typename T>
+-  static id type_id() {
+-    return reinterpret_cast<id>(&type<T>::id);
+-  }
+-
+-  template <typename T>
+-  using decay = typename std::decay<T>::type;
+-
+-  template <typename T>
+-  using none = typename std::enable_if<!std::is_same<any_type, T>::value>::type;
++  struct value_holder : holder {
++    T value;
++    template <typename U>
++    explicit value_holder(U &&v) : value(std::forward<U>(v)) {}
++    const std::type_info &type() const override { return typeid(T); }
++    holder *clone() const override { return new value_holder<T>(value); }
++  };
+ 
+-  struct base {
+-    virtual ~base() {}
+-    virtual bool is(id) const = 0;
+-    virtual base *copy() const = 0;
+-  } *p = nullptr;
++  holder *held_ = nullptr;
+ 
+   template <typename T>
+-  struct data : base, std::tuple<T> {
+-    using std::tuple<T>::tuple;
+-
+-    T &get() & { return std::get<0>(*this); }
+-    T const &get() const & { return std::get<0>(*this); }
+-
+-    bool is(id i) const override { return i == type_id<T>(); }
+-    base *copy() const override { return new data{get()}; }
+-  };
+-
++  using decayed = typename std::decay<T>::type;
+   template <typename T>
+-  T &stat() {
+-    return static_cast<data<T> &>(*p).get();
+-  }
++  using not_any = typename std::enable_if<!std::is_same<decayed<T>, any_type>::value>::type;
+ 
+   template <typename T>
+-  T const &stat() const {
+-    return static_cast<data<T> const &>(*p).get();
++  T &unchecked() {
++    return static_cast<value_holder<T> *>(held_)->value;
+   }
+-
+   template <typename T>
+-  T &dyn() {
+-    return dynamic_cast<data<T> &>(*p).get();
++  const T &unchecked() const {
++    return static_cast<const value_holder<T> *>(held_)->value;
+   }
+-
+   template <typename T>
+-  T const &dyn() const {
+-    return dynamic_cast<data<T> const &>(*p).get();
++  void require() const {
++    if (!is<T>()) throw std::bad_cast();
+   }
+ 
+ public:
+   any_type() {}
+-  ~any_type() { delete p; }
+-
+-  any_type(any_type &&s) : p{s.p} { s.p = nullptr; }
+-  any_type(any_type const &s) : p{s.p->copy()} {}
+-
+-  template <typename T, typename U = decay<T>, typename = none<U>>
+-  any_type(T &&x) : p{new data<U>{std::forward<T>(x)}} {}
+-
+-  any_type &operator=(any_type s) {
+-    swap(*this, s);
++  any_type(const any_type &other) : held_(other.held_ ? other.held_->clone() : nullptr) {}
++  any_type(any_type &&other) : held_(other.held_) { other.held_ = nullptr; }
++  template <typename T, typename = not_any<T>>
++  any_type(T &&value) : held_(new value_holder<decayed<T>>(std::forward<T>(value))) {}
++  ~any_type() { delete held_; }
++
++  any_type &operator=(any_type other) {
++    swap(*this, other);
+     return *this;
+   }
+-
+-  friend void swap(any_type &s, any_type &r) { std::swap(s.p, r.p); }
++  friend void swap(any_type &a, any_type &b) { std::swap(a.held_, b.held_); }
+ 
+   void clear() {
+-    delete p;
+-    p = nullptr;
++    delete held_;
++    held_ = nullptr;
+   }
+-
+-  bool empty() const { return !!p; }
++  bool empty() const { return held_ == nullptr; }
+ 
+   template <typename T>
+   bool is() const {
+-    return p ? p->is(type_id<T>()) : false;
++    return held_ != nullptr && held_->type() == typeid(T);
+   }
+ 
+   template <typename T>
+   T &&as() && {
+-    return std::move(stat<T>());
++    require<T>();
++    return std::move(unchecked<T>());
+   }
+   template <typename T>
+   T &as() & {
+-    return stat<T>();
++    require<T>();
++    return unchecked<T>();
+   }
+   template <typename T>
+-  T const &as() const & {
+-    return stat<T>();
++  const T &as() const & {
++    require<T>();
++    return unchecked<T>();
+   }
+ 
+   template <typename T>
+   T &&cast() && {
+-    return std::move(dyn<T>());
++    return std::move(unchecked<T>());
+   }
+   template <typename T>
+   T &cast() & {
+-    return dyn<T>();
++    return unchecked<T>();
+   }
+   template <typename T>
+-  T const &cast() const & {
+-    return dyn<T>();
++  const T &cast() const & {
++    return unchecked<T>();
+   }
+ 
+   template <typename T>
+   operator T &&() && {
+-    return std::move(as<T>());
++    return std::move(*this).template as<T>();
+   }
+   template <typename T>
+   operator T &() & {
+     return as<T>();
+   }
+   template <typename T>
+-  operator T const &() const & {
++  operator const T &() const & {
+     return as<T>();
+   }
+ };

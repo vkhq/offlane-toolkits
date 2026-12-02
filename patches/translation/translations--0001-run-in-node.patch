@@ -1,0 +1,16 @@
+# Lets the engine also run in Node.js, where Offlane runs it (a worker),
+# not only in a web page or web worker.
+
+diff --git a/inference/CMakeLists.txt b/inference/CMakeLists.txt
+index f4251adc..c9486f7f 100644
+--- a/inference/CMakeLists.txt
++++ b/inference/CMakeLists.txt
+@@ -159,7 +159,7 @@ if(COMPILE_WASM)
+     -sSTRICT=1
+     # You know we need it
+     -sALLOW_MEMORY_GROWTH=1
+-    -sENVIRONMENT=web,worker
++    -sENVIRONMENT=web,worker,node
+     # No need to call main(), there's nothing there.
+     -sINVOKE_RUN=0
+     # No need for filesystem code in the generated Javascript

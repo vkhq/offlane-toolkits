@@ -1,0 +1,97 @@
+{
+  "id": "llama",
+  "name": "llama.cpp",
+  "version": "1.1.0",
+  "summary": "Runs a language model on this Mac, for Summarize.",
+  "targets": [
+    "mac-arm64",
+    "mac-x64"
+  ],
+  "files": [
+    "bin/llama-completion",
+    "bin/llama-tokenize"
+  ],
+  "notes": [
+    "Only llama-completion and llama-tokenize: no server, no RPC, no web interface. Built without HTTPS, so it can't download a model; Offlane always passes one it has.",
+    "Apple silicon: Metal and Accelerate. Intel: Accelerate, and needs a processor with AVX2 (2013 or later, except the 2013 Mac Pro)."
+  ],
+  "sources": [
+    {
+      "name": "llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp.git",
+      "tag": "v1.1.0",
+      "commit": "171527522610996f5f0acf12334e185156ca8f44",
+      "dir": "llama.cpp"
+    }
+  ],
+  "licenses": [
+    {
+      "component": "llama.cpp and ggml",
+      "license": "MIT",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "file": "llama.cpp/LICENSE",
+      "covers": [
+        "llama.cpp/src/**",
+        "llama.cpp/include/**",
+        "llama.cpp/ggml/**",
+        "llama.cpp/common/**",
+        "llama.cpp/tools/completion/**",
+        "llama.cpp/tools/tokenize/**",
+        "BUILD/**"
+      ]
+    },
+    {
+      "component": "llamafile sgemm, in ggml",
+      "license": "MIT",
+      "url": "https://github.com/Mozilla-Ocho/llamafile",
+      "file": "llama.cpp/ggml/src/ggml-cpu/llamafile/sgemm.cpp",
+      "extract": {
+        "from": "^// Copyright 2024 Mozilla Foundation",
+        "to": "^//\\s+_"
+      },
+      "covers": [
+        "llama.cpp/ggml/src/ggml-cpu/llamafile/**"
+      ]
+    },
+    {
+      "component": "YaRN rotary embedding, in ggml",
+      "license": "MIT",
+      "url": "https://github.com/jquesnelle/yarn/blob/995db5b575e75230b3384d658f8b944c9662f775/LICENSE",
+      "file": "REPO/licenses/yarn-LICENSE"
+    },
+    {
+      "component": "nlohmann json",
+      "license": "MIT",
+      "url": "https://github.com/nlohmann/json",
+      "file": "llama.cpp/licenses/LICENSE-jsonhpp",
+      "covers": [
+        "llama.cpp/vendor/nlohmann/**"
+      ]
+    },
+    {
+      "component": "Parts of nlohmann json: UTF-8 decoder, Grisu2, Hedley, Abseil's integer_sequence",
+      "license": "MIT AND Apache-2.0 AND CC0-1.0",
+      "url": "https://github.com/nlohmann/json/tree/65ee68451d8eb2b5f3a30b410476ab83deb3289b/LICENSES",
+      "file": "REPO/licenses/nlohmann-json-3.12.0-parts.txt",
+      "as": "nlohmann-json-parts.txt"
+    },
+    {
+      "component": "cpp-httplib",
+      "license": "MIT",
+      "url": "https://github.com/yhirose/cpp-httplib",
+      "file": "llama.cpp/vendor/cpp-httplib/LICENSE",
+      "covers": [
+        "llama.cpp/vendor/cpp-httplib/**"
+      ]
+    }
+  ],
+  "check": {
+    "fixtures": [
+      {
+        "name": "stories260K-f32.gguf",
+        "url": "https://huggingface.co/ggml-org/test-model-stories260K/resolve/479896ec924af6d40fd419ab8f4d1eb2101de00d/stories260K-f32.gguf",
+        "sha256": "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d"
+      }
+    ]
+  }
+}

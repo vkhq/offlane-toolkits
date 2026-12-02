@@ -1,0 +1,69 @@
+{
+  "id": "whisper",
+  "name": "whisper.cpp",
+  "version": "1.9.6",
+  "summary": "Speech to text, for Transcribe and Burn In Subtitles.",
+  "targets": ["mac-arm64", "mac-x64"],
+  "files": ["bin/whisper-cli"],
+  "notes": [
+    "Built as one program with no network features: no server, no model download, no SDL or FFmpeg.",
+    "Apple silicon: Metal and Accelerate. Intel: Accelerate, and needs a processor with AVX2 (2013 or later, except the 2013 Mac Pro)."
+  ],
+  "sources": [
+    {
+      "name": "whisper.cpp",
+      "url": "https://github.com/ggml-org/whisper.cpp.git",
+      "tag": "v1.9.6",
+      "commit": "96ec4d9823e9d0211944172da35f9f29134af990",
+      "dir": "whisper.cpp"
+    }
+  ],
+  "licenses": [
+    {
+      "component": "whisper.cpp and ggml",
+      "license": "MIT",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "file": "whisper.cpp/LICENSE",
+      "covers": [
+        "whisper.cpp/src/**",
+        "whisper.cpp/include/**",
+        "whisper.cpp/ggml/**",
+        "whisper.cpp/examples/cli/**",
+        "whisper.cpp/examples/common*",
+        "whisper.cpp/examples/grammar-parser.*",
+        "BUILD/**"
+      ]
+    },
+    {
+      "component": "YaRN rotary embedding, in ggml",
+      "license": "MIT",
+      "url": "https://github.com/jquesnelle/yarn/blob/995db5b575e75230b3384d658f8b944c9662f775/LICENSE",
+      "file": "REPO/licenses/yarn-LICENSE"
+    },
+    {
+      "component": "miniaudio",
+      "license": "Unlicense OR MIT-0",
+      "url": "https://github.com/mackron/miniaudio",
+      "file": "whisper.cpp/examples/miniaudio.h",
+      "extract": { "from": "^This software is available as a choice", "to": "^\\*/" },
+      "covers": ["whisper.cpp/examples/miniaudio.h"]
+    },
+    {
+      "component": "stb_vorbis",
+      "license": "MIT OR Unlicense",
+      "url": "https://github.com/nothings/stb",
+      "file": "whisper.cpp/examples/stb_vorbis.c",
+      "extract": { "from": "^This software is available under 2 licenses", "to": "^\\*/" },
+      "covers": ["whisper.cpp/examples/stb_vorbis.c"]
+    }
+  ],
+  "check": {
+    "fixtures": [
+      {
+        "name": "ggml-tiny.en-q5_1.bin",
+        "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.en-q5_1.bin",
+        "sha256": "c77c5766f1cef09b6b7d47f21b546cbddd4157886b3b5d6d4f709e91e66c7c2b"
+      }
+    ]
+  }
+}

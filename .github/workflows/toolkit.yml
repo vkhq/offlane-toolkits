@@ -1,0 +1,207 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Builds toolkits from their pinned sources, checks their licences and runs
+# them; and, when asked from main, signs, notarizes and publishes one as a
+# release.
+#
+# A push to any branch but main builds and checks every toolkit it could
+# affect, unsigned and unpublished. Publishing is only by hand (Run
+# workflow, with "publish"), only from main, and only in the "release"
+# environment, which holds the signing secrets and asks for approval.
+
+name: Toolkit
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "toolkits/**"
+      - "scripts/**"
+      - "patches/**"
+      - "licenses/**"
+      - ".github/workflows/toolkit.yml"
+  workflow_dispatch:
+    inputs:
+      toolkit:
+        description: Toolkit
+        type: choice
+        required: true
+        options: [whisper, llama, tesseract, translation]
+      build:
+        description: Build number (1 for a new version; one more than the last to rebuild it)
+        type: number
+        default: 1
+      publish:
+        description: Sign, notarize and publish it as a release (from main only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toolkit-${{ github.ref }}-${{ inputs.toolkit || 'all' }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+env:
+  BUILD_NUMBER: ${{ inputs.build || 1 }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      builds: ${{ steps.plan.outputs.builds }}
+      toolkits: ${{ steps.plan.outputs.toolkits }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: plan
+        env:
+          TOOLKIT: ${{ inputs.toolkit }}
+        run: node scripts/plan.mjs "$TOOLKIT" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    name: ${{ matrix.toolkit }} for ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.builds) }}
+    env:
+      TOOLKIT: ${{ matrix.toolkit }}
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build tools
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then
+            brew install ninja
+          else
+            sudo apt-get update -q && sudo apt-get install -yq ninja-build
+          fi
+          cmake --version | head -1
+      - name: Fetch sources
+        run: node scripts/fetch-sources.mjs "$TOOLKIT"
+      - name: Build
+        run: node scripts/build.mjs "$TOOLKIT" "$TARGET"
+      - name: Licences
+        run: |
+          [ "$TARGET" = wasm ] && export TOOLCHAIN_ROOT="$PWD/work/emsdk"
+          node scripts/licenses.mjs "$TOOLKIT" "$TARGET"
+      - name: Check
+        run: node scripts/check.mjs "$TOOLKIT" "$TARGET"
+      # A tarball, as artifacts would lose the programs' permissions.
+      - name: Keep the build
+        run: tar -czf "stage-$TOOLKIT-$TARGET.tgz" -C "work/$TOOLKIT" "stage-$TARGET"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stage-${{ matrix.toolkit }}-${{ matrix.target }}
+          path: stage-${{ matrix.toolkit }}-${{ matrix.target }}.tgz
+          retention-days: 7
+
+  source:
+    needs: plan
+    name: ${{ matrix.toolkit }} source
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        toolkit: ${{ fromJSON(needs.plan.outputs.toolkits) }}
+    env:
+      TOOLKIT: ${{ matrix.toolkit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node scripts/fetch-sources.mjs "$TOOLKIT"
+      - run: node scripts/package.mjs "$TOOLKIT" source "$BUILD_NUMBER"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: source-${{ matrix.toolkit }}
+          path: out/*-source.tar.gz
+          retention-days: 7
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: [build, source]
+    runs-on: macos-15
+    timeout-minutes: 90
+    environment: release
+    permissions:
+      contents: write
+    env:
+      TOOLKIT: ${{ inputs.toolkit }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: "*-${{ inputs.toolkit }}*"
+          path: artifacts
+          merge-multiple: true
+      - name: Unpack the builds
+        run: |
+          mkdir -p "work/$TOOLKIT" out
+          for f in artifacts/stage-*.tgz; do tar -xzf "$f" -C "work/$TOOLKIT"; done
+          mv artifacts/*-source.tar.gz out/
+      - name: Signing certificate
+        env:
+          MAC_CERT_P12: ${{ secrets.APPLE_DEVELOPER_ID_P12 }}
+          MAC_CERT_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_P12_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password="$(openssl rand -hex 24)"
+          echo "$MAC_CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          security import "$RUNNER_TEMP/cert.p12" -k "$keychain" -P "$MAC_CERT_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" >/dev/null
+          # Searched first, before the keychains already there (one word each).
+          read -r -a existing <<<"$(security list-keychains -d user | tr -d '"' | xargs)"
+          security list-keychains -d user -s "$keychain" "${existing[@]}"
+          rm "$RUNNER_TEMP/cert.p12"
+          identity="$(security find-identity -v -p codesigning "$keychain" | grep 'Developer ID Application' | head -1 | awk '{print $2}')"
+          [ -n "$identity" ] || { echo "No Developer ID Application identity in the certificate." >&2; exit 1; }
+          echo "APPLE_SIGNING_IDENTITY=$identity" >> "$GITHUB_ENV"
+      - name: Notary key
+        env:
+          NOTARY_KEY: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          # The key as Apple gives it, or base64 of it.
+          if grep -q -- "-----BEGIN PRIVATE KEY-----" <<<"$NOTARY_KEY"; then
+            printf '%s\n' "$NOTARY_KEY" > "$RUNNER_TEMP/notary.p8"
+          else
+            echo "$NOTARY_KEY" | base64 --decode > "$RUNNER_TEMP/notary.p8"
+          fi
+          echo "NOTARY_KEY_PATH=$RUNNER_TEMP/notary.p8" >> "$GITHUB_ENV"
+      - name: Sign, check, pack and notarize
+        env:
+          NOTARY_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          NOTARY_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          node scripts/fetch-sources.mjs "$TOOLKIT"
+          for target in $(node -e "console.log(require('./toolkits/$TOOLKIT/toolkit.json').targets.join(' '))"); do
+            if [ "$target" != wasm ]; then
+              node scripts/sign.mjs "$TOOLKIT" "$target"
+              # Intel programs can't run here; their check ran on Intel.
+              [ "$target" = mac-arm64 ] && node scripts/check.mjs "$TOOLKIT" "$target"
+            fi
+            node scripts/package.mjs "$TOOLKIT" "$target" "$BUILD_NUMBER"
+            if [ "$target" != wasm ]; then
+              node scripts/notarize.mjs "out/$TOOLKIT-$(node -e "console.log(require('./toolkits/$TOOLKIT/toolkit.json').version)")-r$BUILD_NUMBER-$target.zip"
+            fi
+          done
+      - name: Publish
+        run: node scripts/release.mjs "$TOOLKIT" "$BUILD_NUMBER"
+      - name: Remove the signing material
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2>/dev/null || true
+          rm -f "$RUNNER_TEMP/notary.p8" "$RUNNER_TEMP/cert.p12"

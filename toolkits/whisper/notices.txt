@@ -1,0 +1,16 @@
+# Every copyright and licence line in the files compiled into this toolkit,
+# each read and matched to a licence in toolkit.json. Rewritten by
+# scripts/licenses.mjs --update-notices; review every new line.
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+Copyright (c) 2017 Sean Barrett
+Copyright 2025 David Reid
+In jurisdictions that recognize copyright laws, the author or authors of this
+MIT licensed. Copyright (c) 2023 Jeffrey Quesnelle and Bowen Peng.
+The above copyright notice and this permission notice shall be included in all
+case ma_dr_wav_metadata_type_list_info_copyright: pID = "ICOP"; break;
+ma_dr_wav_metadata_type_list_info_copyright = 1 << 10,
+software dedicate any and all copyright interest in the software to the public
+subchunkBytesRead = ma_dr_wav__metadata_process_info_text_chunk(pParser, subchunkDataSize, ma_dr_wav_metadata_type_list_info_copyright);
+this software under copyright law.
+| ma_dr_wav_metadata_type_list_info_copyright
+} else if (ma_dr_wav__chunk_matches(allowedMetadataTypes, subchunkId, ma_dr_wav_metadata_type_list_info_copyright, "ICOP")) {

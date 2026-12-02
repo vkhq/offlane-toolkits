@@ -1,32 +1,63 @@
 # Offlane Toolkits
 
-Build scripts, pinned sources and CI for the toolkits that [Offlane](https://github.com/vkhq/offlane-app) downloads on demand: the programs and libraries behind its media, PDF, OCR and AI tools.
+Build scripts, pinned sources and CI for the toolkits that [Offlane](https://github.com/vkhq/offlane-app) downloads on demand: the programs and libraries behind its media, text and speech tools when a person chooses them over macOS's own.
 
 **This repository never contains binaries.** Every built toolkit is published only as an asset of a [GitHub Release](https://github.com/vkhq/offlane-toolkits/releases), next to a source archive of everything that went into it. Releases are immutable: once published, their files and tags can't change.
 
 ## Toolkits
 
-| Toolkit | Contents | Status |
-| --- | --- | --- |
-| `media` | FFmpeg and FFprobe | planned |
-| `pdf` | MuPDF | planned |
-| `ocr` | Tesseract | planned |
-| `ai` | whisper.cpp, llama.cpp and models | planned |
+| Toolkit | Contents | For | Status |
+| --- | --- | --- | --- |
+| `whisper` | whisper.cpp 1.9.6 (`whisper-cli`) | Transcribe | builds |
+| `llama` | llama.cpp 1.1.0 (`llama-completion`, `llama-tokenize`) | Summarize | builds |
+| `tesseract` | Tesseract 5.5.5 with Leptonica 1.87.0 and libpng 1.6.59 | Extract Text | builds |
+| `translation` | Mozilla's translation engine (Bergamot 0.6.0, with Marian), as WebAssembly | Translate | builds |
+| `onnxruntime` | ONNX Runtime | Remove Background | on hold: its source isn't published at the moment, so the source of the MPL-2.0 code it contains (Eigen) can't be given with it |
+| `media` | FFmpeg and FFprobe | media tools | planned |
+
+Each is built for Apple silicon (`mac-arm64`) and Intel (`mac-x64`) Macs, macOS 12 or later, except `translation`, which is one WebAssembly build for both.
 
 ## Layout
 
 ```text
-toolkits/<id>/      pins.json, build scripts, configure flags, checks and licence map
-patches/<id>/       any change made to upstream code
-scripts/            fetch sources, package, sign, make the source bundle
-.github/workflows/  the reusable build and the release workflow
+toolkits/<id>/      toolkit.json (sources, licences, checks), build.sh, check.sh, notices.txt
+patches/<id>/       any change made to upstream code, each saying why at its top
+licenses/           licence texts for parts whose project isn't fetched whole
+scripts/            fetch sources, build, check licences, check, sign, pack, notarize, publish
+.github/workflows/  toolkit.yml: builds on every branch push; publishes by hand from main
 ```
+
+## Building one
+
+Needs CMake, Ninja and Node.js (and Xcode for the Mac toolkits):
+
+```sh
+node scripts/fetch-sources.mjs whisper
+node scripts/build.mjs whisper mac-arm64
+node scripts/licenses.mjs whisper mac-arm64
+node scripts/check.mjs whisper mac-arm64
+```
+
+## Publishing
+
+Run the **Toolkit** workflow from `main` with *publish* on. It builds every target, checks it, then, in the `release` environment (which needs approval), signs each Mac program with the Developer ID and the hardened runtime, notarizes it, and publishes `<toolkit>-<version>-r<build>` with a zip per target, the source archive, `manifest.json` and `SHA256SUMS`. A published build is never replaced: a rebuild gets the next build number.
+
+The `release` environment's secrets: `APPLE_DEVELOPER_ID_P12` (the Developer ID Application certificate and its key, base64) and `APPLE_DEVELOPER_ID_P12_PASSWORD`; `APPLE_API_KEY_P8`, `APPLE_API_KEY_ID` and `APPLE_API_ISSUER` (an App Store Connect API key, for notarizing).
 
 ## Licences
 
 The scripts in this repository are licensed under the [GNU General Public License v3.0 or later](LICENSE).
 
 Each toolkit release carries its own licences: every zip includes a `licenses/` folder and a `SOURCE.md` naming the exact upstream versions, patches and configure flags used, and the release includes the matching source archive.
+
+What a toolkit may contain, and how that is kept true:
+
+- **Only these licences:** MIT, MIT-0, Apache-2.0 (with or without the LLVM exception), BSD-2-Clause, BSD-3-Clause, MPL-2.0, Zlib, libpng-2.0, Unlicense, CC0-1.0 and NCSA. Never GPL or LGPL code, never a custom licence. `scripts/licenses.mjs` refuses any other.
+- **Every compiled file is accounted for.** The build keeps the list of every file the compiler read; each must be covered by a licence in the toolkit's `toolkit.json`, or the build stops.
+- **Every notice has been read.** Every copyright or licence line in those files must be in the toolkit's `notices.txt`, so a new upstream version that brings in someone else's code stops the build until a person has read the new lines and listed the licence they need.
+- **Apache-2.0's NOTICE files** above any compiled file must be listed, so they are shipped.
+- **Each zip carries** every licence's full text, `licenses/NOTICES.txt` (every copyright line in the compiled code) and `SOURCE.md`; **each release carries** the complete source as built, so the source of MPL-2.0 code (Bergamot, Eigen) is always beside the binary.
+- **Patches** in `patches/` are under the licence of the file they change.
 
 ## Contributing
 
