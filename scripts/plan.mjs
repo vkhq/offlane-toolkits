@@ -34,6 +34,8 @@ export function affected(files) {
   const ids = new Set();
   for (const file of files) {
     const [top, second] = file.split('/');
+    // The model scripts build no toolkit.
+    if (/^scripts\/(models|pin-models)\.mjs$/.test(file)) continue;
     if (top === 'scripts' || file === '.github/workflows/toolkit.yml') {
       return all;
     }
