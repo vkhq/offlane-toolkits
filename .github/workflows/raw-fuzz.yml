@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Fuzzes offlane-raw for ten minutes with Clang's sanitizers whenever it
+# changes: camera RAW files come from anyone, so it is checked for reading
+# or writing out of bounds before a build of it is published.
+
+name: Fuzz the camera RAW reader
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "toolkits/raw/**"
+      - "patches/raw/**"
+      - ".github/workflows/raw-fuzz.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build tools
+        run: sudo apt-get update -q && sudo apt-get install -yq ninja-build zlib1g-dev clang
+      - name: Fetch sources and real files
+        run: |
+          node scripts/fetch-sources.mjs raw
+          node toolkits/raw/check-files.mjs --fetch
+      - name: Fuzz
+        run: toolkits/raw/fuzz.sh 600
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-found
+          path: |
+            work/raw/stage-fuzz/found/
+            work/raw/stage-fuzz/fuzz-*.log
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,0 +1,18 @@
+offlane-raw and LibRaw
+
+offlane-raw is Offlane's own program, under the MIT License. It contains
+LibRaw, used under the GNU Lesser General Public License, version 2.1, and
+libjpeg-turbo, under its own licences in this folder. Neither is changed.
+
+To use it with a LibRaw of your own, on a Mac with Apple silicon, with
+CMake, Ninja, Node.js and Xcode's command line tools:
+
+1. Unpack the source archive published beside this zip (SOURCE.md names it).
+   It holds offlane-raw, LibRaw, libjpeg-turbo and the scripts that built
+   them.
+2. Move its sources folder to work/raw/sources, and put your LibRaw there
+   as work/raw/sources/LibRaw.
+3. Run: node scripts/build.mjs raw mac-arm64
+4. Put work/raw/stage-mac-arm64/bin/offlane-raw in place of the one in the
+   Media toolkit's folder, in
+   ~/Library/Application Support/Offlane/toolkits/media.

@@ -1,0 +1,150 @@
+# Every copyright and licence line in the files compiled into this toolkit,
+# each read and matched to a licence in toolkit.json. Rewritten by
+# scripts/licenses.mjs --update-notices; review every new line.
+"Copyright (C) 1991-2026 The libjpeg-turbo Project and many others"
+"How to Optimize for the Pentium Processors", Copyright (c) 1996, 1997 by
+(See file LICENSE.LGPL provided in LibRaw distribution archive for
+(See file LICENSE.LGPL provided in LibRaw distribution archive for details).
+(See the file LICENSE.LGPL provided in LibRaw distribution archive for details).
+1. GNU LESSER GENERAL PUBLIC LICENSE version 2.1
+Copyright (C) 1991-1994, Thomas G. Lane.
+Copyright (C) 1991-1995, Thomas G. Lane.
+Copyright (C) 1991-1996, Thomas G. Lane.
+Copyright (C) 1991-1997, Thomas G. Lane.
+Copyright (C) 1991-1998, Thomas G. Lane.
+Copyright (C) 1991-2020, Thomas G. Lane, Guido Vollbeding.
+Copyright (C) 1992-1996, Thomas G. Lane.
+Copyright (C) 1992-1997, Thomas G. Lane.
+Copyright (C) 1994-1996, Thomas G. Lane.
+Copyright (C) 1994-1997, Thomas G. Lane.
+Copyright (C) 1994-1998, Thomas G. Lane.
+Copyright (C) 1995-1997, Thomas G. Lane.
+Copyright (C) 1995-1998, Thomas G. Lane.
+Copyright (C) 1997-1998, Thomas G. Lane, Todd Newman.
+Copyright (C) 1998, Thomas G. Lane.
+Copyright (C) 1999, Ken Murchison.
+Copyright (C) 1999-2006, MIYASAKA Masaru.
+Copyright (C) 2009, 2011, 2014-2015, 2018, 2020, 2022, 2026,
+Copyright (C) 2009, 2011, 2014-2015, 2020, 2022, 2025, D. R. Commander.
+Copyright (C) 2009, 2011, 2015, 2022-2023, 2025, D. R. Commander.
+Copyright (C) 2009, 2011-2012, 2014-2015, 2022, 2024-2025, D. R. Commander.
+Copyright (C) 2009, 2014-2015, 2020, 2022-2023, D. R. Commander.
+Copyright (C) 2009, 2015, 2022-2023, 2026, D. R. Commander.
+Copyright (C) 2009, 2018, 2021, 2025-2026, D. R. Commander.
+Copyright (C) 2009-2011, 2013-2014, 2016, 2018, 2020, 2022-2026,
+Copyright (C) 2009-2011, 2013-2014, 2016-2017, 2020, 2022-2024,
+Copyright (C) 2009-2011, 2014-2016, 2018-2026, D. R. Commander.
+Copyright (C) 2009-2011, 2016, 2018-2019, 2022, D. R. Commander.
+Copyright (C) 2009-2011, 2016, 2019, 2022-2024, 2026, D. R. Commander.
+Copyright (C) 2009-2011, 2018, 2023-2024, D. R. Commander.
+Copyright (C) 2009-2012, 2015, 2022, 2024-2025, D. R. Commander.
+Copyright (C) 2009-2012, 2015, 2022, 2025, D. R. Commander.
+Copyright (C) 2010, 2012-2026, D. R. Commander.
+Copyright (C) 2010, 2015, 2022, 2025-2026, D. R. Commander.
+Copyright (C) 2010, 2015-2016, 2019-2020, 2022-2026, D. R. Commander.
+Copyright (C) 2010, 2015-2016, 2022, 2024-2026, D. R. Commander.
+Copyright (C) 2010, 2015-2020, 2022-2026, D. R. Commander.
+Copyright (C) 2010, 2016, 2018, 2022, 2024, D. R. Commander.
+Copyright (C) 2010, 2016, 2018, 2022-2024, 2026, D. R. Commander.
+Copyright (C) 2010, 2016, 2022, 2024, 2026, D. R. Commander.
+Copyright (C) 2010, 2020, D. R. Commander.
+Copyright (C) 2010, 2022, D. R. Commander.
+Copyright (C) 2010, Jacek Gozdz (cuniek@kft.umcs.lublin.pl)
+Copyright (C) 2010-2011, 2015-2016, 2021, D. R. Commander.
+Copyright (C) 2011, 2014, 2016, 2018, 2025-2026, D. R. Commander.
+Copyright (C) 2011, 2014, 2022, 2025, D. R. Commander.
+Copyright (C) 2011, 2014-2015, 2022, 2024-2026, D. R. Commander.
+Copyright (C) 2011, 2014-2016, 2018, 2020, 2022, 2025, D. R. Commander.
+Copyright (C) 2011, 2015, 2018, 2021-2022, 2024-2025, D. R. Commander.
+Copyright (C) 2011, 2015, 2020, 2022-2023, 2025, D. R. Commander.
+Copyright (C) 2011, Nokia Corporation and/or its subsidiary(-ies).
+Copyright (C) 2012, 2015, 2022, 2024, 2026, D. R. Commander.
+Copyright (C) 2013, 2016, 2022, 2026, D. R. Commander.
+Copyright (C) 2013, 2016, 2022, D. R. Commander.
+Copyright (C) 2013, 2022, 2024, D. R. Commander.
+Copyright (C) 2013, Linaro Limited.
+Copyright (C) 2014, 2017, 2021-2023, 2026, D. R. Commander.
+Copyright (C) 2014, 2021, 2024-2025, D. R. Commander.
+Copyright (C) 2014, 2022, 2026, D. R. Commander.
+Copyright (C) 2014, Linaro Limited.
+Copyright (C) 2014, Olle Liljenzin.
+Copyright (C) 2014-2015, 2018, 2020, 2022, D. R. Commander.
+Copyright (C) 2014-2015, 2022, 2026, D. R. Commander.
+Copyright (C) 2015, 2018, 2021-2022, D. R. Commander.
+Copyright (C) 2015, 2018, D. R. Commander.
+Copyright (C) 2015, 2019, 2022, 2024-2026, D. R. Commander.
+Copyright (C) 2015, 2020, 2022, 2026, D. R. Commander.
+Copyright (C) 2015, 2020, 2022, D. R. Commander.
+Copyright (C) 2015, 2020, Google, Inc.
+Copyright (C) 2015, 2022, 2025, D. R. Commander.
+Copyright (C) 2015, 2022, 2026, D. R. Commander.
+Copyright (C) 2015, D. R. Commander.
+Copyright (C) 2015, Google, Inc.
+Copyright (C) 2015, Matthieu Darbois.
+Copyright (C) 2015-2016, 2018, 2022, Matthieu Darbois.
+Copyright (C) 2015-2016, 2018-2022, D. R. Commander.
+Copyright (C) 2015-2017, 2019, 2021-2022, 2024-2026, D. R. Commander.
+Copyright (C) 2015-2020, 2022, D. R. Commander.
+Copyright (C) 2016, 2018, 2022, Matthieu Darbois.
+Copyright (C) 2016, 2021-2022, 2024, 2026, D. R. Commander.
+Copyright (C) 2016, 2022, 2024-2026, D. R. Commander.
+Copyright (C) 2016, D. R. Commander.
+Copyright (C) 2016-2017, Loongson Technology Corporation Limited, BeiJing.
+Copyright (C) 2016-2018, Loongson Technology Corporation Limited, BeiJing.
+Copyright (C) 2016-2019 Alexey Danilchenko
+Copyright (C) 2017, D. R. Commander.
+Copyright (C) 2017-2018, 2024, D. R. Commander.
+Copyright (C) 2018, Matthias Räncker.
+Copyright (C) 2018-2019 Alexey Danilchenko
+Copyright (C) 2019 Alex Tutubalin, LibRaw LLC
+Copyright (C) 2019, Google LLC.
+Copyright (C) 2019-2020, Arm Limited.
+Copyright (C) 2020, 2022, 2024, 2026, D. R. Commander.
+Copyright (C) 2020, 2022, 2024-2025, D. R. Commander.
+Copyright (C) 2020, 2022, D. R. Commander.
+Copyright (C) 2020, 2024-2025, D. R. Commander.
+Copyright (C) 2020, 2024-2026, D. R. Commander.
+Copyright (C) 2020, 2025, D. R. Commander.
+Copyright (C) 2020, Arm Limited.
+Copyright (C) 2020, Google, Inc.
+Copyright (C) 2020-2021, Arm Limited.
+Copyright (C) 2021, Alex Richardson.
+Copyright (C) 2022 Alex Tutubalin, LibRaw LLC
+Copyright (C) 2022, 2024, 2026, D. R. Commander.
+Copyright (C) 2022, 2024, D. R. Commander.
+Copyright (C) 2022, 2024-2025, D. R. Commander.
+Copyright (C) 2022, 2024-2026, D. R. Commander.
+Copyright (C) 2022, 2025, D. R. Commander.
+Copyright (C) 2022, 2026, D. R. Commander.
+Copyright (C) 2022, D. R. Commander.
+Copyright (C) 2022, Felix Hanau.
+Copyright (C) 2022, Institute of Software, Chinese Academy of Sciences.
+Copyright (C) 2022, Matthieu Darbois.
+Copyright (C) 2022-2023, D. R. Commander.
+Copyright (C) 2022-2024, D. R. Commander.
+Copyright (C) 2024-2025 Alex Tutubalin, LibRaw LLC
+Copyright (C) 2024-2025, D. R. Commander.
+Copyright (C) 2024-2026, D. R. Commander.
+Copyright (C) 2025, D. R. Commander.
+Copyright (C) 2025, Samsung Electronics Co., Ltd.
+Copyright (C) 2025-2026, D. R. Commander.
+Copyright (c) 2010, Roland Karlsson (roland@proxel.se)
+Copyright 1997-2010 by Dave Coffin, dcoffin a cybercom o net
+Copyright 2008-2025 LibRaw LLC (info@libraw.org)
+Copyright 2009 Pierre Ossman <ossman@cendio.se> for Cendio AB
+Copyright 2013 Anton Petrusevich
+Copyright 2019-2022 LibRaw LLC (info@libraw.org)
+Copyright 2019-2025 LibRaw LLC (info@libraw.org)
+JMESSAGE(JMSG_COPYRIGHT, JCOPYRIGHT)
+Redistributions in binary form must reproduce the above copyright
+Redistributions of source code must retain the above copyright
+SPDX-License-Identifier: MIT
+THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+This code is licensed under a (3-clause) BSD license as follows :
+This code is licensed under one of two licenses as you choose:
+copyright notice, this list of conditions and the following
+dcraw.c is copyright 1997-2018 by Dave Coffin, dcoffin a cybercom o net.
+define JCOPYRIGHT \
+in "How to Optimize for the Pentium Processors", Copyright (c) 1996,
+{"cprt", words("No copyright, use freely")},

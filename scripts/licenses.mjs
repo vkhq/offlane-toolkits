@@ -14,7 +14,8 @@
 //      else's code stops here until a person has read it and listed its
 //      licence (--update-notices rewrites the file, for that review);
 //   4. every NOTICE file above a compiled file is listed, as Apache-2.0
-//      asks.
+//      asks;
+//   5. LGPL code is only in a toolkit made for it (see RELINKABLE).
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -23,7 +24,7 @@ import { ROOT, dirs, readToolkit } from './lib.mjs';
 
 /** The licences Offlane accepts in what it downloads: permissive ones and
  *  MPL-2.0, which the app (GPL-3.0-or-later) may sit beside. Never a
- *  custom licence, never GPL or LGPL code in these toolkits. */
+ *  custom licence, never GPL code; LGPL code only as RELINKABLE says. */
 export const ALLOWED = new Set([
   'MIT',
   'MIT-0',
@@ -49,17 +50,36 @@ export const ALLOWED = new Set([
   // rune.c (in RE2), and Stephen Moshier's Cephes, by his permission (in
   // Eigen).
   'LicenseRef-Keep-Notice',
+  // The Independent JPEG Group's (libjpeg-turbo): its README goes with
+  // every copy, and what is built on it says so.
+  'IJG',
 ]);
 
-/** True when an SPDX expression ("A OR B", "A AND B") is allowed. */
-export function allowed(expression) {
+/**
+ * Licences accepted only in a toolkit that is a program of its own, never a
+ * library the app or another toolkit would link, and that says how to build
+ * it again with another version of the library: toolkit.json's "relink"
+ * names that text, which every zip carries as licenses/REBUILDING.txt. The
+ * source archive beside each release holds all that building it needs.
+ */
+export const RELINKABLE = new Set(['LGPL-2.1-only', 'LGPL-2.1-or-later']);
+
+/** Whether `toolkit` may hold RELINKABLE code. */
+export const mayRelink = (toolkit) =>
+  Boolean(toolkit.relink) &&
+  toolkit.files.every((file) => file.startsWith('bin/'));
+
+/** True when an SPDX expression ("A OR B", "A AND B") is allowed;
+ *  `relink`, in a toolkit that may hold RELINKABLE code. */
+export function allowed(expression, relink = false) {
   if (expression.includes(' OR ')) {
-    return expression.split(' OR ').some((part) => allowed(part.trim()));
+    return expression.split(' OR ').some((part) => allowed(part.trim(), relink));
   }
   if (expression.includes(' AND ')) {
-    return expression.split(' AND ').every((part) => allowed(part.trim()));
+    return expression.split(' AND ').every((part) => allowed(part.trim(), relink));
   }
-  return ALLOWED.has(expression.replace(/^\(|\)$/g, '').trim());
+  const id = expression.replace(/^\(|\)$/g, '').trim();
+  return ALLOWED.has(id) || (relink && RELINKABLE.has(id));
 }
 
 /** A glob ("a/**", "a/*.h") as a regular expression. */
@@ -139,7 +159,7 @@ async function main() {
     // A notices file as a project ships it (its own list of the code it
     // took from others), copied whole: its parts are each checked above.
     if (entry.notices) continue;
-    if (!allowed(entry.license)) {
+    if (!allowed(entry.license, mayRelink(toolkit))) {
       problems.push(`${entry.component}: ${entry.license} isn’t a licence Offlane allows.`);
     }
   }
@@ -260,6 +280,9 @@ async function main() {
     }
     await fs.writeFile(path.join(out, name), `${entry.component}\n${entry.url}\n\n${text.trim()}\n`);
     rows.push(`| ${entry.component} | ${entry.license} | ${entry.url} | ${name} |`);
+  }
+  if (toolkit.relink) {
+    await fs.copyFile(path.join(ROOT, toolkit.relink), path.join(out, 'REBUILDING.txt'));
   }
   // Every copyright line in the compiled code, as it is written there: a
   // binary carries its holders' notices, whatever the licence asks.

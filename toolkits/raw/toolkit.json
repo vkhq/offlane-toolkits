@@ -1,0 +1,141 @@
+{
+  "id": "raw",
+  "name": "LibRaw",
+  "version": "0.22.3",
+  "summary": "Opens camera RAW files macOS can't, and reads their details and the preview the camera saved, for Offlane's image tools. Part of the Media toolkit.",
+  "targets": [
+    "mac-arm64"
+  ],
+  "files": [
+    "bin/offlane-raw"
+  ],
+  "relink": "toolkits/raw/REBUILDING.txt",
+  "notes": [
+    "offlane-raw, written for Offlane Toolkits (MIT), with LibRaw and libjpeg-turbo in it. It runs as a program of its own and gives up the network and starting programs before it opens a file.",
+    "LibRaw is unchanged and used under LGPL-2.1. licenses/REBUILDING.txt says how to build the program with another LibRaw; the source archive holds everything that needs.",
+    "This software is based in part on the work of the Independent JPEG Group.",
+    "No H.265 decoder, colour management library or extra demosaic pack.",
+    "For Apple silicon Macs."
+  ],
+  "sources": [
+    {
+      "name": "LibRaw",
+      "url": "https://github.com/LibRaw/LibRaw.git",
+      "tag": "0.22.3",
+      "commit": "cf02d66eb5c19d4e46df7aee0582e47a4918509a",
+      "dir": "LibRaw"
+    },
+    {
+      "name": "libjpeg-turbo",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo.git",
+      "tag": "3.2.1",
+      "commit": "7b4993786d856cbccabfc0ed2f923ba000e326cc",
+      "dir": "libjpeg-turbo"
+    }
+  ],
+  "licenses": [
+    {
+      "component": "LibRaw",
+      "license": "LGPL-2.1-only OR CDDL-1.0",
+      "url": "https://github.com/LibRaw/LibRaw",
+      "file": "LibRaw/LICENSE.LGPL",
+      "covers": [
+        "LibRaw/src/**",
+        "LibRaw/internal/**",
+        "LibRaw/libraw/**",
+        "!LibRaw/src/x3f/x3f_utils_patched.cpp",
+        "!LibRaw/src/demosaic/dcb_demosaic.cpp"
+      ],
+      "as": "LibRaw-LGPL-2.1.txt"
+    },
+    {
+      "component": "LibRaw's copyright notices, and those of the code it took from others",
+      "license": "LGPL-2.1-only OR CDDL-1.0",
+      "url": "https://github.com/LibRaw/LibRaw",
+      "file": "LibRaw/COPYRIGHT",
+      "notices": true,
+      "as": "LibRaw-COPYRIGHT.txt"
+    },
+    {
+      "component": "X3F library (Roland Karlsson), in LibRaw",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/LibRaw/LibRaw",
+      "file": "LibRaw/src/x3f/x3f_utils_patched.cpp",
+      "extract": {
+        "from": "Copyright \\(c\\) 2010, Roland Karlsson",
+        "to": "POSSIBILITY OF SUCH DAMAGE"
+      },
+      "covers": [
+        "LibRaw/src/x3f/x3f_utils_patched.cpp"
+      ],
+      "as": "LibRaw-x3f.txt"
+    },
+    {
+      "component": "DCB demosaic and FBDD denoise (Jacek Gozdz), in LibRaw",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/LibRaw/LibRaw",
+      "file": "LibRaw/src/demosaic/dcb_demosaic.cpp",
+      "extract": {
+        "from": "Copyright \\(C\\) 2010",
+        "to": "OF SUCH DAMAGE"
+      },
+      "covers": [
+        "LibRaw/src/demosaic/dcb_demosaic.cpp"
+      ],
+      "as": "LibRaw-dcb.txt"
+    },
+    {
+      "component": "Pieces of Adobe's DNG SDK 1.4, in LibRaw",
+      "license": "MIT",
+      "url": "https://github.com/LibRaw/LibRaw (its COPYRIGHT file)",
+      "file": "REPO/licenses/adobe-dng-sdk-LICENSE.txt",
+      "as": "LibRaw-adobe-dng-sdk.txt"
+    },
+    {
+      "component": "libjpeg-turbo",
+      "license": "IJG AND BSD-3-Clause",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo",
+      "file": "libjpeg-turbo/LICENSE.md",
+      "covers": [
+        "libjpeg-turbo/src/**",
+        "BUILD/jpeg/**",
+        "BUILD/jpeg-installed/**"
+      ],
+      "as": "libjpeg-turbo-LICENSE.txt"
+    },
+    {
+      "component": "libjpeg-turbo: the Independent JPEG Group's licence and README",
+      "license": "IJG",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo",
+      "file": "libjpeg-turbo/README.ijg",
+      "as": "libjpeg-turbo-README-ijg.txt"
+    },
+    {
+      "component": "libjpeg-turbo's code for Arm processors",
+      "license": "Zlib",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo",
+      "file": "libjpeg-turbo/simd/jsimd.h",
+      "extract": {
+        "from": "Copyright 2009 Pierre Ossman",
+        "to": "This notice may not be removed"
+      },
+      "covers": [
+        "libjpeg-turbo/simd/**"
+      ],
+      "as": "libjpeg-turbo-simd-zlib.txt"
+    },
+    {
+      "component": "offlane-raw (Offlane Toolkits)",
+      "license": "MIT",
+      "url": "https://github.com/vkhq/offlane-toolkits",
+      "file": "REPO/toolkits/raw/offlane-raw/LICENSE",
+      "covers": [
+        "REPO/toolkits/raw/offlane-raw/**",
+        "BUILD/raw/**"
+      ]
+    }
+  ],
+  "check": {
+    "fixtures": []
+  }
+}
