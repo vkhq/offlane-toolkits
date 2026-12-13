@@ -4,7 +4,7 @@
 //   offlane-raw --version
 //   offlane-raw identify <file>                    its details, as JSON
 //   offlane-raw preview <file> <out.jpg>           the largest JPEG in it
-//   offlane-raw render <file> <out.tiff> [--half]  the picture, 16-bit sRGB
+//   offlane-raw render <file> <out.tiff> [--half]  the picture, 16-bit Display P3
 //
 // Each answer is one line of JSON on standard output. Errors are one line on
 // standard error, never with a path, and an exit code:
@@ -25,6 +25,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include <algorithm>
 #include <atomic>
 #include <cerrno>
 #include <cmath>
@@ -47,7 +48,7 @@ extern "C" void sandbox_free_error(char *error);
 
 namespace {
 
-constexpr const char *kVersion = "offlane-raw 1 (LibRaw 0.22.3)";
+constexpr const char *kVersion = "offlane-raw 2 (LibRaw 0.22.3)";
 constexpr uint64_t kMaxFile = 1ull << 30;
 constexpr uint64_t kMaxPixels = 268402689;  // as Offlane's other decoders
 constexpr unsigned kMaxRawMemoryMb = 4096;
@@ -452,9 +453,10 @@ void put32(std::string &out, uint32_t value, bool big) {
   put16(out, big ? value & 0xffff : value >> 16, big);
 }
 
-/** A small sRGB profile (ICC version 4), made here from the standard's own
- *  numbers, so none has to be shipped. */
-std::string srgbProfile() {
+/** A small Display P3 profile (ICC version 4): the colours macOS itself gives
+ *  a RAW file, wider than sRGB's, with sRGB's curve. Made here from the
+ *  standard's own numbers, so none has to be shipped. */
+std::string p3Profile() {
   const auto words = [](const char *said) {
     std::string tag("mluc\0\0\0\0", 8);
     put32(tag, 1, true);
@@ -476,13 +478,13 @@ std::string srgbProfile() {
     put32(curve, static_cast<uint32_t>(std::lround(v * 65536)), true);
   }
   const std::pair<const char *, std::string> tags[] = {
-      {"desc", words("sRGB")},
+      {"desc", words("Display P3")},
       {"cprt", words("No copyright, use freely")},
       {"wtpt", fixed("XYZ ", {0.9642, 1.0, 0.8249})},
       {"chad", fixed("sf32", {1.0479, 0.0229, -0.0502, 0.0296, 0.9904, -0.0171, -0.0092, 0.0151, 0.7519})},
-      {"rXYZ", fixed("XYZ ", {0.4361, 0.2225, 0.0139})},
-      {"gXYZ", fixed("XYZ ", {0.3851, 0.7169, 0.0971})},
-      {"bXYZ", fixed("XYZ ", {0.1430, 0.0606, 0.7139})},
+      {"rXYZ", fixed("XYZ ", {0.5151, 0.2412, -0.0011})},
+      {"gXYZ", fixed("XYZ ", {0.2920, 0.6922, 0.0419})},
+      {"bXYZ", fixed("XYZ ", {0.1571, 0.0666, 0.7841})},
       {"rTRC", curve},
       {"gTRC", curve},
       {"bTRC", curve},
@@ -515,7 +517,7 @@ std::string srgbProfile() {
 
 /** A TIFF's first bytes, up to where one strip of 16-bit RGB follows. */
 std::string tiffHead(uint32_t width, uint32_t height) {
-  const std::string profile = srgbProfile();
+  const std::string profile = p3Profile();
   struct Field {
     uint16_t tag, type;
     uint32_t count, value;
@@ -559,9 +561,242 @@ struct Picture {
   std::vector<uint8_t> pixels;  // 16-bit RGB in this computer's order
 };
 
+// --- Finishing ----------------------------------------------------------------
+
+/** One channel of a band of rows. */
+using Plane = std::vector<float>;
+
+/** `in` averaged over a square of `r` pixels each way, edges held to what is
+ *  there. `sums` is working room. */
+void boxMean(const Plane &in, Plane &out, int width, int height, int r, std::vector<double> &sums) {
+  Plane across(in.size());
+  for (int y = 0; y < height; y++) {
+    const float *from = &in[static_cast<size_t>(y) * width];
+    float *to = &across[static_cast<size_t>(y) * width];
+    double sum = 0;
+    int count = 0;
+    for (int x = 0; x < r && x < width; x++) sum += from[x], count++;
+    for (int x = 0; x < width; x++) {
+      if (x + r < width) sum += from[x + r], count++;
+      if (x - r - 1 >= 0) sum -= from[x - r - 1], count--;
+      to[x] = static_cast<float>(sum / count);
+    }
+  }
+  sums.assign(width, 0);
+  int count = 0;
+  const auto row = [&](int y, double sign) {
+    const float *from = &across[static_cast<size_t>(y) * width];
+    for (int x = 0; x < width; x++) sums[x] += sign * from[x];
+    count += sign > 0 ? 1 : -1;
+  };
+  out.resize(in.size());
+  for (int y = 0; y < r && y < height; y++) row(y, 1);
+  for (int y = 0; y < height; y++) {
+    if (y + r < height) row(y + r, 1);
+    if (y - r - 1 >= 0) row(y - r - 1, -1);
+    float *to = &out[static_cast<size_t>(y) * width];
+    for (int x = 0; x < width; x++) to[x] = static_cast<float>(sums[x] / count);
+  }
+}
+
+constexpr int kTones = 16;
+
+/** How much the picture's lightness and its two colour channels vary where
+ *  nothing is there to see, from dark to light: its noise, as variances. */
+struct Noise {
+  float light[kTones], blue[kTones], red[kTones];
+};
+
+/** The variance at lightness `y`, between the two nearest tones. */
+float noiseAt(const float *table, float y) {
+  const float at = std::min(std::max(y * kTones - 0.5f, 0.0f), kTones - 1.0f);
+  const int low = std::min(static_cast<int>(at), kTones - 2);
+  return table[low] + (table[low + 1] - table[low]) * (at - low);
+}
+
+void channels(const uint16_t *v, float &y, float &b, float &r) {
+  const float red = v[0] / 65535.0f, green = v[1] / 65535.0f, blue = v[2] / 65535.0f;
+  y = 0.25f * red + 0.65f * green + 0.10f * blue;
+  b = blue - y;
+  r = red - y;
+}
+
+/** The noise, read off the plainest blocks of the picture at each tone. */
+Noise noiseOf(const uint16_t *pixels, int width, int height) {
+  constexpr int side = 8;
+  const int step = std::max(side, static_cast<int>(std::sqrt(static_cast<double>(width) * height / 120000)));
+  std::vector<float> found[3][kTones];
+  for (int y = 0; y + side <= height; y += step) {
+    for (int x = 0; x + side <= width; x += step) {
+      double sum[3] = {}, square[3] = {};
+      bool clipped = false;
+      for (int j = 0; j < side; j++) {
+        for (int i = 0; i < side; i++) {
+          const uint16_t *v = pixels + (static_cast<size_t>(y + j) * width + x + i) * 3;
+          for (int c = 0; c < 3; c++) clipped = clipped || v[c] == 0 || v[c] >= 65000;
+          float of[3];
+          channels(v, of[0], of[1], of[2]);
+          for (int c = 0; c < 3; c++) sum[c] += of[c], square[c] += static_cast<double>(of[c]) * of[c];
+        }
+      }
+      if (clipped) continue;
+      constexpr double n = side * side;
+      const int tone = std::min(kTones - 1, std::max(0, static_cast<int>(sum[0] / n * kTones)));
+      for (int c = 0; c < 3; c++) {
+        found[c][tone].push_back(static_cast<float>(std::max(0.0, square[c] / n - sum[c] / n * (sum[c] / n))));
+      }
+    }
+  }
+  Noise out{};
+  float *tables[3] = {out.light, out.blue, out.red};
+  for (int c = 0; c < 3; c++) {
+    float known[kTones];
+    for (int t = 0; t < kTones; t++) {
+      auto &list = found[c][t];
+      known[t] = -1;
+      if (list.size() < 40) continue;
+      const size_t at = list.size() / 10;
+      std::nth_element(list.begin(), list.begin() + at, list.end());
+      known[t] = list[at];
+    }
+    // A tone with too little to go by takes its nearest neighbour's.
+    for (int t = 0; t < kTones; t++) {
+      tables[c][t] = 0;
+      for (int d = 0; d < kTones; d++) {
+        const int at = t - d >= 0 && known[t - d] >= 0 ? t - d : t + d;
+        if (at < kTones && known[at] >= 0) {
+          tables[c][t] = known[at];
+          break;
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Colour noise taken out and fine detail brought up, as a camera or macOS
+ * does when it develops a RAW file; LibRaw leaves both to its caller.
+ *
+ * The colour is smoothed along the lines of the lightness (a guided filter),
+ * and what that took away is put back wherever it is more than the noise
+ * measured for that tone, so real colour edges stay. The lightness keeps its
+ * grain, and is sharpened only where it varies by more than its noise.
+ *
+ * Works a band of rows at a time, so it needs little memory besides.
+ */
+void finish(uint16_t *pixels, int width, int height, bool colour) {
+  // How far over its noise colour must vary to be left as it is, how far over
+  // its own the lightness must for colour to follow it, and how much of the
+  // fine detail is added again. Chosen on pictures whose true colours were
+  // known, then beside macOS's own pictures of the same files.
+  constexpr float kColour = 3, kLead = 2, kSharpen = 0.5f;
+  constexpr int radius = 4, kBand = 256, margin = 2 * radius + 4;
+  const Noise noise = noiseOf(pixels, width, height);
+  const size_t stride = static_cast<size_t>(width) * 3;
+  std::vector<uint16_t> above;  // the rows over this band, as they were
+  std::vector<double> sums;
+  Plane y, b, r, meanY, meanC, work, a, o, kept, local;
+  for (int from = 0; from < height; from += kBand) {
+    if (cancelled) fail(kCancelled);
+    const int rows = std::min(kBand, height - from);
+    const int top = std::min(margin, from), bottom = std::min(margin, height - from - rows);
+    const int tall = top + rows + bottom;
+    const size_t count = static_cast<size_t>(tall) * width;
+    y.resize(count), b.resize(count), r.resize(count), work.resize(count), a.resize(count), o.resize(count);
+    for (int j = 0; j < tall; j++) {
+      const uint16_t *line = j < top ? above.data() + (above.size() - static_cast<size_t>(top - j) * stride)
+                                     : pixels + static_cast<size_t>(from - top + j) * stride;
+      for (int x = 0; x < width; x++) {
+        const size_t i = static_cast<size_t>(j) * width + x;
+        channels(line + x * 3, y[i], b[i], r[i]);
+      }
+    }
+    above.assign(pixels + static_cast<size_t>(std::max(0, from + rows - margin)) * stride,
+                 pixels + static_cast<size_t>(from + rows) * stride);
+
+    if (colour) {
+      boxMean(y, meanY, width, tall, radius, sums);
+      Plane varY;
+      for (size_t i = 0; i < count; i++) work[i] = y[i] * y[i];
+      boxMean(work, varY, width, tall, radius, sums);
+      for (size_t i = 0; i < count; i++) varY[i] = std::max(0.0f, varY[i] - meanY[i] * meanY[i]);
+      const std::pair<Plane *, const float *> both[] = {{&b, noise.blue}, {&r, noise.red}};
+      for (const auto &[channel, table] : both) {
+        Plane &c = *channel;
+        boxMean(c, meanC, width, tall, radius, sums);
+        for (size_t i = 0; i < count; i++) work[i] = c[i] * y[i];
+        boxMean(work, kept, width, tall, radius, sums);
+        for (size_t i = 0; i < count; i++) {
+          const float room = kLead * noiseAt(noise.light, meanY[i]) + 1e-7f;
+          a[i] = (kept[i] - meanC[i] * meanY[i]) / (varY[i] + room);
+          o[i] = meanC[i] - a[i] * meanY[i];
+        }
+        boxMean(a, kept, width, tall, radius, sums);
+        boxMean(o, local, width, tall, radius, sums);
+        for (size_t i = 0; i < count; i++) {
+          o[i] = kept[i] * y[i] + local[i];
+          a[i] = c[i] - o[i];
+          work[i] = a[i] * a[i];
+        }
+        boxMean(work, local, width, tall, 2, sums);
+        for (size_t i = 0; i < count; i++) {
+          const float bound = kColour * noiseAt(table, y[i]);
+          const float keep = local[i] > bound ? (local[i] - bound) / local[i] : 0;
+          c[i] = o[i] + keep * a[i];
+        }
+      }
+    }
+
+    // A Gaussian of 0.8 pixels taken from the lightness leaves its detail.
+    {
+      constexpr float k[3] = {0.4968f, 0.2274f, 0.0218f};
+      const float norm = 1 / (k[0] + 2 * k[1] + 2 * k[2]);
+      const auto held = [](int v, int most) { return v < 0 ? 0 : v > most ? most : v; };
+      for (int j = 0; j < tall; j++) {
+        const float *line = &y[static_cast<size_t>(j) * width];
+        for (int x = 0; x < width; x++) {
+          a[static_cast<size_t>(j) * width + x] =
+              norm * (k[0] * line[x] + k[1] * (line[held(x - 1, width - 1)] + line[held(x + 1, width - 1)]) +
+                      k[2] * (line[held(x - 2, width - 1)] + line[held(x + 2, width - 1)]));
+        }
+      }
+      for (int j = 0; j < tall; j++) {
+        const auto at = [&](int d) { return &a[static_cast<size_t>(held(j + d, tall - 1)) * width]; };
+        const float *rowsOf[5] = {at(-2), at(-1), at(0), at(1), at(2)};
+        for (int x = 0; x < width; x++) {
+          const size_t i = static_cast<size_t>(j) * width + x;
+          o[i] = y[i] - norm * (k[0] * rowsOf[2][x] + k[1] * (rowsOf[1][x] + rowsOf[3][x]) +
+                                k[2] * (rowsOf[0][x] + rowsOf[4][x]));
+          work[i] = o[i] * o[i];
+        }
+      }
+      boxMean(work, local, width, tall, 2, sums);
+    }
+    for (int j = top; j < top + rows; j++) {
+      uint16_t *line = pixels + static_cast<size_t>(from - top + j) * stride;
+      for (int x = 0; x < width; x++) {
+        const size_t i = static_cast<size_t>(j) * width + x;
+        float light = y[i];
+        const float grain = 0.5f * noiseAt(noise.light, y[i]);
+        const float more = kSharpen * (local[i] > grain ? (local[i] - grain) / local[i] : 0) * o[i];
+        light += std::min(0.08f, std::max(-0.08f, more));
+        const float red = light + r[i], blue = light + b[i];
+        const float green = (light - 0.25f * red - 0.10f * blue) / 0.65f;
+        const auto whole = [](float v) {
+          return static_cast<uint16_t>(std::lround(std::min(1.0f, std::max(0.0f, v)) * 65535));
+        };
+        line[x * 3] = whole(red), line[x * 3 + 1] = whole(green), line[x * 3 + 2] = whole(blue);
+      }
+    }
+  }
+}
+
 /**
  * Decodes the picture: the camera's own white balance (daylight's if it says
- * none), AHD, highlights blended, sRGB, upright, in the maker's frame.
+ * none), DHT, highlights blended, Display P3, upright, in the maker's frame,
+ * then finished (see finish). DHT came nearest the truth of LibRaw's ways on
+ * pictures whose every colour was known, and leaves no purple at bright edges.
  * LibRaw's automatic brightening is off, so the same light always gives the
  * same picture; a camera that underexposes on purpose, or a DNG's baseline
  * exposure, is left as it is, darker than the camera would show it, and the
@@ -575,17 +810,17 @@ Picture render(LibRaw &raw, const uint8_t *data, size_t size, bool half, uint64_
   raw.set_dataerror_handler(onDataError, &shortOfData);
   auto &p = raw.imgdata.params;
   p.use_camera_wb = 1;
-  p.user_qual = 3;
+  p.user_qual = 11;
   p.highlight = 2;
   p.no_auto_bright = 1;
-  p.output_color = 1;
+  p.output_color = 7;
   p.output_bps = 16;
   p.gamm[0] = 1 / 2.4;
   p.gamm[1] = 12.92;
   p.half_size = half ? 1 : 0;
   openRaw(raw, data, size, maxPixels);
-  // Fujifilm's own pattern has a one-pass way, next to as good and several
-  // times as fast as the three passes it would get.
+  // Fujifilm's own pattern has a one-pass way: beside the three passes it would
+  // get, no difference could be seen or measured, in half the time.
   if (raw.imgdata.idata.filters == LIBRAW_XTRANS) p.user_qual = 2;
   check(raw.unpack());
   if (shortOfData) fail(kDamaged);
@@ -607,6 +842,9 @@ Picture render(LibRaw &raw, const uint8_t *data, size_t size, bool half, uint64_
     auto *v = reinterpret_cast<uint16_t *>(out.pixels.data());
     for (size_t i = count; i-- > 0;) v[3 * i] = v[3 * i + 1] = v[3 * i + 2] = v[i];
   }
+  // LibRaw's own copy isn't needed any more, and is larger than this one.
+  raw.recycle();
+  finish(reinterpret_cast<uint16_t *>(out.pixels.data()), width, height, colors == 3);
   return out;
 }
 

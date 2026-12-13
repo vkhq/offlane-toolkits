@@ -309,7 +309,7 @@ async function checkReal() {
       const said = spawnSync('sips', ['-g', 'profile', tiff], {
         encoding: 'utf8',
       }).stdout;
-      ok(/profile: sRGB/.test(said), 'macOS reads its profile', said);
+      ok(/profile: Display P3/.test(said), 'macOS reads its profile', said);
       const mac = macSize(file);
       const wanted = one.mac === undefined ? one.size : one.mac;
       // macOS giving nothing says nothing of this program, whose own size
@@ -403,7 +403,7 @@ function tiff(entries, rest = Buffer.alloc(0)) {
 
 function checkMadeUp() {
   console.log('the program');
-  same(raw('--version').out, 'offlane-raw 1 (LibRaw 0.22.3)\n', 'its version');
+  same(raw('--version').out, 'offlane-raw 2 (LibRaw 0.22.3)\n', 'its version');
   for (const args of [
     [],
     ['what'],
