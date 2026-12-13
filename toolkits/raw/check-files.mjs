@@ -352,7 +352,8 @@ async function checkReal() {
 
   console.log('stopping and other files');
   const file = path.join(FILES, 'raw-panasonic-s5.rw2');
-  for (const wait of [30, 300]) {
+  // While it is read, put together and finished.
+  for (const wait of [30, 300, 800, 1500]) {
     const out = fresh();
     const child = spawn(PROGRAM, ['render', file, out], { stdio: 'ignore' });
     await new Promise((resolve) => setTimeout(resolve, wait));
@@ -366,7 +367,7 @@ async function checkReal() {
     ok(
       (code === 5 || signal === 'SIGTERM') &&
         !fs.existsSync(out) &&
-        took < 2500,
+        took < 1500,
       `stopped after ${wait} ms, leaving nothing`,
       `${code} ${signal} ${Math.round(took)} ms`,
     );

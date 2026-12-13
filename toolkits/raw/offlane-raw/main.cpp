@@ -23,6 +23,7 @@
 #include <sys/mman.h>
 #include <sys/resource.h>
 #include <sys/stat.h>
+#include <sys/time.h>
 #include <unistd.h>
 
 #include <algorithm>
@@ -62,7 +63,25 @@ struct Failure {
 
 std::atomic<bool> cancelled{false};
 static_assert(std::atomic<bool>::is_always_lock_free, "set in a signal handler");
-extern "C" void onStop(int) { cancelled.store(true); }
+/** The output not yet whole, for a stop that can't wait; null when none. */
+std::atomic<const char *> unfinished{nullptr};
+static_assert(std::atomic<const char *>::is_always_lock_free, "read in a signal handler");
+
+/** A stop is noticed between steps. Some of LibRaw's take seconds and never
+ *  look, so half a second later the program ends where it is, leaving
+ *  nothing: only calls allowed in a signal handler are made. */
+extern "C" void onStop(int) {
+  if (cancelled.exchange(true)) return;
+  struct itimerval soon = {};
+  soon.it_value.tv_usec = 500000;
+  setitimer(ITIMER_REAL, &soon, nullptr);
+}
+extern "C" void onLate(int) {
+  if (const char *path = unfinished.load()) unlink(path);
+  constexpr char said[] = "Cancelled.\n";
+  if (write(STDERR_FILENO, said, sizeof said - 1) < 0) _exit(5);
+  _exit(5);
+}
 
 [[noreturn]] void fail(Exit code) {
   static const char *const words[] = {"",
@@ -166,10 +185,12 @@ class Output {
   explicit Output(const char *path) : path_(path) {
     fd_ = open(path, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0600);
     if (fd_ < 0) throw Failure{kOther, "The output couldn't be made."};
+    unfinished = path_.c_str();
   }
   ~Output() {
     if (fd_ >= 0) close(fd_);
     if (!kept_) unlink(path_.c_str());
+    unfinished = nullptr;
   }
   Output(const Output &) = delete;
   Output &operator=(const Output &) = delete;
@@ -189,6 +210,7 @@ class Output {
     const int fd = fd_;
     fd_ = -1;
     if (close(fd) != 0) throw Failure{kOther, "The output couldn't be written."};
+    unfinished = nullptr;
     kept_ = true;
   }
 
@@ -870,6 +892,9 @@ void confine() {
   stop.sa_handler = onStop;
   sigaction(SIGTERM, &stop, nullptr);
   sigaction(SIGINT, &stop, nullptr);
+  struct sigaction late = {};
+  late.sa_handler = onLate;
+  sigaction(SIGALRM, &late, nullptr);
   signal(SIGPIPE, SIG_IGN);
 }
 
