@@ -318,6 +318,13 @@
       "file": "nodejs.tar.xz",
       "size": 34301088,
       "sha256": "1b5e55eaabcdb2de1f94906aa7909110a66e94a37552dbb74f43e86f80c0c393"
+    },
+    {
+      "name": "Node.js 26.10.0 source, which node-static builds the Node.js above from",
+      "url": "https://nodejs.org/dist/v26.10.0/node-v26.10.0.tar.xz",
+      "file": "nodejs-source.tar.xz",
+      "size": 62055788,
+      "sha256": "7b3a546d33cb7e15a43bdd7a57e0be5d5fd5ffc553e6e4c120033e66f0ba20c5"
     }
   ],
   "sources": [
@@ -383,21 +390,22 @@
       ]
     },
     {
-      "name": "haskell-wasm/llvm-project (libc++, libc++abi, compiler-rt)",
+      "name": "haskell-wasm/llvm-project (LLVM, clang and lld, which compiled the C code, and libc++, libc++abi and compiler-rt)",
       "url": "https://gitlab.haskell.org/haskell-wasm/llvm-project.git",
       "tag": null,
       "commit": "abacb164cdfb155c778c9fd197682353415bce5b",
       "dir": "llvm-project",
       "archive": [
         "LICENSE.TXT",
+        "llvm",
+        "clang",
+        "lld",
         "libcxx",
         "libcxxabi",
         "compiler-rt",
         "runtimes",
         "cmake",
-        "llvm/cmake",
-        "llvm/utils/llvm-lit",
-        "llvm/LICENSE.TXT"
+        "third-party"
       ]
     },
     {
@@ -420,6 +428,54 @@
       "tag": null,
       "commit": "ded427a58615ce21597f945af25c778f9107e5f7",
       "dir": "ghc-wasm-meta"
+    },
+    {
+      "name": "haskell-wasm/libffi-wasm (libffi for wasm32-wasi, as installed beside the C library)",
+      "url": "https://github.com/haskell-wasm/libffi-wasm.git",
+      "tag": null,
+      "commit": "e2dbdd8ded953e7a4df42c192da65ab36b9f0345",
+      "dir": "libffi-wasm"
+    },
+    {
+      "name": "haskell-wasm/binaryen (wasm-opt, a build tool)",
+      "url": "https://github.com/haskell-wasm/binaryen.git",
+      "tag": "version_133",
+      "commit": "c974e7ef44952cf8b819ced76cf2ae46c85d6bce",
+      "dir": "binaryen"
+    },
+    {
+      "name": "haskell-wasm/node-static (how its Node.js was built from the source below)",
+      "url": "https://github.com/haskell-wasm/node-static.git",
+      "tag": "v26.10.0",
+      "commit": "9ca15000267d89fc69273c21ed7b16b084285813",
+      "dir": "node-static"
+    },
+    {
+      "name": "cabal-install 3.14.2.0 and its own packages (a build tool)",
+      "url": "https://hackage.haskell.org",
+      "dir": "hackage-tools",
+      "hackage": [
+        {
+          "name": "cabal-install",
+          "version": "3.14.2.0",
+          "sha256": "e8a13d7542040aad321465a576514267a753d02808a98ab17751243c131c7bdb"
+        },
+        {
+          "name": "cabal-install-solver",
+          "version": "3.14.2.0",
+          "sha256": "e11d1717f54f7585245859bb2c8305ab494e3fbb07fb359ac44eda35f366a114"
+        },
+        {
+          "name": "Cabal",
+          "version": "3.14.2.0",
+          "sha256": "a58ca2b17c250472ed4dac0ec0aa2c65173701cbfdfecca104713f73b4429432"
+        },
+        {
+          "name": "Cabal-syntax",
+          "version": "3.14.2.0",
+          "sha256": "9d5f39eadafffc1906558486f612dc21d2921d6a749319accefff982e9ae5985"
+        }
+      ]
     },
     {
       "name": "conduit (conduit-extra)",

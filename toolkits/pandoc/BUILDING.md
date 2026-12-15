@@ -133,7 +133,22 @@ put `sources/` at `work/pandoc/sources/` and run
 node scripts/build.mjs pandoc wasm
 ```
 
-The toolchain's own source is in the archive too (`sources/ghc`,
-`sources/llvm-project`, `sources/wasi-libc`, `sources/wasi-sdk`,
-`sources/ghc-wasm-meta`), to build it rather than use haskell-wasm's
-builds of it.
+The toolchain's own source is in the archive too, to build it rather
+than use haskell-wasm's builds of it:
+
+- GHC (`sources/ghc`), LLVM with clang and lld, libc++, libc++abi and
+  compiler-rt (`sources/llvm-project`), wasi-libc (`sources/wasi-libc`)
+  and wasi-sdk's build scripts (`sources/wasi-sdk`);
+- libffi for wasm32-wasi at the commit its published build was made
+  from (`sources/libffi-wasm`);
+- binaryen at `version_133` (`sources/binaryen`);
+- Node.js 26.10.0's source (`sources/downloads/nodejs-source.tar.xz`)
+  and the scripts that built the static Node.js from it
+  (`sources/node-static`);
+- cabal-install 3.14.2.0 with Cabal, Cabal-syntax and
+  cabal-install-solver (`sources/hackage-tools`); its other libraries
+  are ordinary Hackage packages;
+- which of these ghc-wasm-meta chose (`sources/ghc-wasm-meta`).
+
+Not in it: the Linux GHC that builds alex and happy (the runner's, or
+Ubuntu's `ghc` package), and the systems haskell-wasm built its tools on.
