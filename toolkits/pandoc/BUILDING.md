@@ -40,10 +40,12 @@ for 64-bit Intel Linux, where this build runs:
   `abacb164cdfb155c778c9fd197682353415bce5b`, wasi-libc
   `951e93b336cb0ffac3ab2874640b70ed854fdf27`), as its `VERSION` file
   says. Its C library, libc++, libc++abi and compiler-rt's built-in
-  functions are in `pandoc.wasm`. Its `VERSION` names the build scripts'
-  commit as `a2287c3041a3`, which haskell-wasm no longer publishes; the
-  source archive has their published scripts from the same day,
-  `881f679eed49fad24fe56609c1fea54f97580b37`.
+  functions are in `pandoc.wasm`. Its `VERSION` doesn't name the build
+  scripts' own commit (its `config: a2287c3041a3` is GNU config's, whose
+  `config.guess` and `config.sub` they use); the source archive has
+  haskell-wasm's published scripts from the same day,
+  `881f679eed49fad24fe56609c1fea54f97580b37`, whose submodules are those
+  three commits.
 - libffi for wasm32-wasi, which ghc-wasm-meta's `setup.sh` puts beside
   wasi-sdk's C library.
 - Tools, nothing of which is in `pandoc.wasm`: cabal-install 3.14.2.0,
@@ -152,9 +154,15 @@ node scripts/build.mjs pandoc wasm
 The toolchain's own source is in the archive too, to build it rather
 than use haskell-wasm's builds of it:
 
-- GHC (`sources/ghc`), LLVM with clang and lld, libc++, libc++abi and
-  compiler-rt (`sources/llvm-project`), wasi-libc (`sources/wasi-libc`)
-  and wasi-sdk's build scripts (`sources/wasi-sdk`);
+- GHC (`sources/ghc`), with every submodule its build for wasm32-wasi
+  uses: the libraries built into `pandoc.wasm`, and Cabal, haskeline,
+  hpc, semaphore-compat, terminfo, xhtml, hsc2hs and hpc's tool, which
+  the compiler and its tools are built from;
+- LLVM with clang, clang-tools-extra and lld, libc++, libc++abi and
+  compiler-rt (`sources/llvm-project`), and LLVM's libc, whose shared
+  number-parsing code libc++ compiles in; wasi-libc
+  (`sources/wasi-libc`); and wasi-sdk's build scripts
+  (`sources/wasi-sdk`), with GNU config (`sources/wasi-sdk/src/config`);
 - libffi for wasm32-wasi at the commit its published build was made
   from (`sources/libffi-wasm`);
 - binaryen at `version_133` (`sources/binaryen`);

@@ -415,6 +415,7 @@
         "packages"
       ],
       "submodules": [
+        "libraries/Cabal",
         "libraries/array",
         "libraries/binary",
         "libraries/bytestring",
@@ -425,18 +426,25 @@
         "libraries/file-io",
         "libraries/filepath",
         "libraries/ghc-internal/gmp/gmp-tarballs",
+        "libraries/haskeline",
+        "libraries/hpc",
         "libraries/mtl",
         "libraries/os-string",
         "libraries/parsec",
         "libraries/pretty",
         "libraries/process",
+        "libraries/semaphore-compat",
         "libraries/stm",
         "libraries/template-haskell-lift",
         "libraries/template-haskell-quasiquoter",
+        "libraries/terminfo",
         "libraries/text",
         "libraries/time",
         "libraries/transformers",
-        "libraries/unix"
+        "libraries/unix",
+        "libraries/xhtml",
+        "utils/hpc",
+        "utils/hsc2hs"
       ]
     },
     {
@@ -449,7 +457,9 @@
         "LICENSE.TXT",
         "llvm",
         "clang",
+        "clang-tools-extra",
         "lld",
+        "libc",
         "libcxx",
         "libcxxabi",
         "compiler-rt",
@@ -466,11 +476,14 @@
       "dir": "wasi-libc"
     },
     {
-      "name": "haskell-wasm/wasi-sdk (its build scripts)",
+      "name": "haskell-wasm/wasi-sdk (its build scripts, with GNU config's config.guess and config.sub)",
       "url": "https://gitlab.haskell.org/haskell-wasm/wasi-sdk.git",
       "tag": null,
       "commit": "881f679eed49fad24fe56609c1fea54f97580b37",
-      "dir": "wasi-sdk"
+      "dir": "wasi-sdk",
+      "submodules": [
+        "src/config"
+      ]
     },
     {
       "name": "haskell-wasm/ghc-wasm-meta (which toolchain was used)",
