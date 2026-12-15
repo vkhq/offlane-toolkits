@@ -114,6 +114,15 @@ export const PANDOC = new Set([
   'Unicode-3.0',
 ]);
 
+/**
+ * A syntax definition in pandoc that states no licence, and that no file
+ * of the project it came from grants one to (no REUSE.toml, .reuse/dep5 or
+ * licence note covering it): listed as such, never given a licence it
+ * doesn't have. Only a definition in the pandoc toolkit may be this
+ * (definitionProblems); a licence in toolkit.json never may (licenseProblems).
+ */
+export const NONE_STATED = 'LicenseRef-no-licence-stated';
+
 /** Whether `toolkit` is pandoc, copied as a program of its own, and so may
  *  hold PANDOC's licences. */
 export const isPandoc = (toolkit) =>
@@ -125,16 +134,22 @@ export const isPandoc = (toolkit) =>
 
 /** True when an SPDX expression ("A OR B", "A AND B") is allowed;
  *  `relink`, in a toolkit that may hold RELINKABLE code; `pandoc`, in the
- *  pandoc toolkit (isPandoc). */
-export function allowed(expression, relink = false, pandoc = false) {
+ *  pandoc toolkit (isPandoc); `noneStated`, for a syntax definition in it
+ *  that states no licence (NONE_STATED). */
+export function allowed(expression, relink = false, pandoc = false, noneStated = false) {
   if (expression.includes(' OR ')) {
-    return expression.split(' OR ').some((part) => allowed(part.trim(), relink, pandoc));
+    return expression.split(' OR ').some((part) => allowed(part.trim(), relink, pandoc, noneStated));
   }
   if (expression.includes(' AND ')) {
-    return expression.split(' AND ').every((part) => allowed(part.trim(), relink, pandoc));
+    return expression.split(' AND ').every((part) => allowed(part.trim(), relink, pandoc, noneStated));
   }
   const id = expression.replace(/^\(|\)$/g, '').trim();
-  return ALLOWED.has(id) || (relink && RELINKABLE.has(id)) || (pandoc && PANDOC.has(id));
+  return (
+    ALLOWED.has(id) ||
+    (relink && RELINKABLE.has(id)) ||
+    (pandoc && PANDOC.has(id)) ||
+    (noneStated && pandoc && id === NONE_STATED)
+  );
 }
 
 /** The licence problems of a toolkit's licences, as toolkit.json lists them:
@@ -240,10 +255,15 @@ export function definitionProblems(toolkit, list, texts) {
     for (const line of read.notices) {
       if (!reviewed.has(line)) problems.push(`A notice no one has reviewed, in ${file}: “${line}”`);
     }
-    if (!allowed(d.license, false, pandoc)) {
+    const ids = licenseIds(d.license);
+    if (ids.includes(NONE_STATED)) {
+      if (!pandoc) problems.push(`${file} states no licence, and only pandoc may hold such a syntax definition.`);
+      if (!d.why) problems.push(`${file} states no licence, and doesn't say where that was looked for.`);
+    }
+    if (!allowed(d.license, false, pandoc, true)) {
       problems.push(`${file}: ${d.license} isn’t a licence Offlane allows.`);
     }
-    for (const id of licenseIds(d.license)) {
+    for (const id of ids.filter((id) => id !== NONE_STATED)) {
       used.add(id);
       if (!shipped.has(id)) problems.push(`${file} is ${id}, and no licence text in toolkit.json is for it.`);
     }
@@ -493,7 +513,12 @@ async function main() {
       return [
         `## ${d.file}${read.name ? ` (${read.name})` : ''}`,
         '',
-        `- Licence: ${d.license} (${licenseIds(d.license).map((id) => texts.get(id)).join(', ')})`,
+        d.license === NONE_STATED
+          ? '- Licence: no licence stated anywhere'
+          : `- Licence: ${d.license.replaceAll(NONE_STATED, 'no licence stated anywhere')} (${licenseIds(d.license)
+              .filter((id) => id !== NONE_STATED)
+              .map((id) => texts.get(id))
+              .join(', ')})`,
         `- As it states it: ${d.stated === null ? 'no licence attribute' : d.stated === '' ? 'an empty licence attribute' : `“${d.stated}”`}`,
         ...(read.author ? [`- Author: ${read.author}`] : []),
         `- From: ${d.from}`,

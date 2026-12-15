@@ -9,6 +9,7 @@ import test from 'node:test';
 
 import { ROOT, readToolkit } from './lib.mjs';
 import {
+  NONE_STATED,
   RELINKABLE,
   allowed,
   copiedProblems,
@@ -162,8 +163,10 @@ test("every syntax definition in pandoc is listed under an allowed licence, with
   assert.equal(list.definitions.length, 195);
   const shipped = new Set(pandoc.licenses.flatMap((e) => e.definitions ?? []));
   for (const d of list.definitions) {
-    assert.equal(allowed(d.license, false, true), true, d.file);
-    for (const id of licenseIds(d.license)) assert.ok(shipped.has(id), `${d.file}: ${id}`);
+    assert.equal(allowed(d.license, false, true, true), true, d.file);
+    for (const id of licenseIds(d.license).filter((id) => id !== NONE_STATED)) {
+      assert.ok(shipped.has(id), `${d.file}: ${id}`);
+    }
     // One that states no licence says why it is passed on as listed.
     if (!d.stated) assert.ok(d.why, d.file);
   }
@@ -211,4 +214,43 @@ test('a syntax definition that changes, or is new, stops the build until it is r
   assert.ok(problems((t, l) => { l.definitions[1].license = 'AGPL-3.0-or-later'; }).some((p) => p.includes('AGPL')));
   // GPL in any other toolkit.
   assert.ok(problems((t) => { t.id = 'documents'; }).some((p) => p.includes('GPL-3.0-or-later isn’t')));
+});
+
+test('a syntax definition with no licence stated anywhere is accepted in pandoc only', () => {
+  const text = '<?xml version="1.0"?>\n<language name="X">\n</language>\n';
+  const texts = new Map([['a.xml', text]]);
+  const list = {
+    dir: 'xml',
+    definitions: [
+      { file: 'a.xml', stated: null, license: NONE_STATED, from: 'x', why: 'Looked for in x.', notices: [] },
+    ],
+  };
+  const real = JSON.parse(readFileSync(path.join(ROOT, pandoc.copied.definitions), 'utf8'));
+  assert.equal(real.definitions.filter((d) => d.license === NONE_STATED).length, 30);
+  // pandoc, with no licence texts for definitions, which this list needs none of.
+  const bare = copy(pandoc);
+  bare.licenses = bare.licenses.filter((e) => !e.definitions);
+  // In pandoc, listed as such and saying where it was looked for.
+  assert.deepEqual(definitionProblems(bare, list, texts), []);
+  // Not without saying where it was looked for.
+  const unexplained = copy(list);
+  delete unexplained.definitions[0].why;
+  assert.equal(definitionProblems(bare, unexplained, texts).length, 1);
+  // In every other toolkit, refused.
+  for (const id of others) {
+    const toolkit = readToolkit(id);
+    assert.ok(definitionProblems(toolkit, list, texts).some((p) => p.includes('only pandoc')), id);
+  }
+  // Nor beside a library, or under pandoc's name elsewhere.
+  for (const change of [(t) => t.files.push('lib/libpandoc.dylib'), (t) => { t.id = 'documents'; }]) {
+    const toolkit = copy(bare);
+    change(toolkit);
+    assert.ok(definitionProblems(toolkit, list, texts).some((p) => p.includes('only pandoc')));
+  }
+  // Never as a licence in toolkit.json, pandoc's included.
+  assert.equal(allowed(NONE_STATED, false, true), false);
+  assert.equal(allowed(NONE_STATED, true, false, true), false);
+  const marked = copy(pandoc);
+  marked.licenses.push(gpl(NONE_STATED));
+  assert.equal(licenseProblems(marked).length, 1);
 });
