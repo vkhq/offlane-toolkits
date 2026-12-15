@@ -18,6 +18,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 
 import { ROOT, dirs, read, readToolkit, run } from './lib.mjs';
@@ -138,7 +139,10 @@ async function download(item) {
   const into = path.join(sources, 'downloads');
   await fs.mkdir(into, { recursive: true });
   const file = path.join(into, item.file);
-  run('curl', ['-fsSL', '--retry', '3', '-o', file, item.url]);
+  // Package hosts refuse a burst of requests for a while (429): curl waits
+  // as they ask, or longer each time, before it gives up.
+  const fetchTo = (to, url) => run('curl', ['-fsSL', '--retry', '8', '-o', to, url]);
+  fetchTo(file, item.url);
   const bytes = readFileSync(file);
   const sum = createHash('sha256').update(bytes).digest('hex');
   if (bytes.length !== item.size || sum !== item.sha256) {
@@ -146,19 +150,22 @@ async function download(item) {
   }
   if (item.signature) {
     const { url, key, fingerprint } = item.signature;
-    const home = await fs.mkdtemp(path.join(sources, '.gnupg-'));
+    // A short path of its own: gpg's sockets can't be deep in a folder on a
+    // Mac, and gpgv, which checks the signature, needs none.
+    const home = await fs.mkdtemp(path.join(os.tmpdir(), 'gnupg-'));
     try {
-      const gpg = (...args) => read('gpg', ['--homedir', home, '--batch', '--no-tty', ...args], { stdio: ['ignore', 'pipe', 'pipe'] });
       const keyFile = path.join(home, 'key.asc');
-      run('curl', ['-fsSL', '--retry', '3', '-o', keyFile, key]);
-      gpg('--import', keyFile);
-      const prints = gpg('--with-colons', '--fingerprint').split('\n')
+      fetchTo(keyFile, key);
+      const gpg = ['--homedir', home, '--batch', '--no-tty', '--no-autostart'];
+      const prints = read('gpg', [...gpg, '--with-colons', '--show-keys', keyFile]).split('\n')
         .filter((l) => l.startsWith('fpr:')).map((l) => l.split(':')[9]);
       if (!prints.includes(fingerprint)) throw new Error(`The key for ${item.file} isn't the pinned ${fingerprint}.`);
-      run('curl', ['-fsSL', '--retry', '3', '-o', `${file}.sig`, url]);
+      const keyring = path.join(home, 'key.gpg');
+      run('gpg', [...gpg, '--yes', '-o', keyring, '--dearmor', keyFile]);
+      fetchTo(`${file}.sig`, url);
       // Good only if the signature is valid and made by the pinned key (or
       // one of its subkeys, which --status-fd names by their primary key).
-      const status = spawnSync('gpg', ['--homedir', home, '--batch', '--status-fd', '1', '--verify', `${file}.sig`, file], { encoding: 'utf8' });
+      const status = spawnSync('gpgv', ['--keyring', keyring, '--status-fd', '1', `${file}.sig`, file], { encoding: 'utf8' });
       const valid = status.stdout.split('\n').find((l) => l.startsWith('[GNUPG:] VALIDSIG '));
       if (status.status !== 0 || !valid || valid.split(' ').at(-1) !== fingerprint) {
         throw new Error(`${item.file}'s signature isn't good, or isn't by ${fingerprint}: ${status.stderr}`);
