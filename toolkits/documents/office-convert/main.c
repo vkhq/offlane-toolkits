@@ -4,6 +4,10 @@
 //
 //   office-convert to-pdf <document> <out.pdf>
 //   office-convert from-pdf <in.pdf> <out.docx|.pptx|.xlsx|.odt|.odp|.ods|.rtf|.txt>
+//   office-convert to-pdfa <1a|1b|2a|2b|2u|3a|3b|3u|4> <in.pdf> <out.pdf>
+//                                         an archival PDF/A copy (an a level
+//                                         needs a tagged PDF; without one the
+//                                         b level is made, and said so)
 //   office-convert --version
 //   office-convert sandbox-profile        the confinement Java runs in
 //   office-convert check-network <port>   confines itself as for a
@@ -223,7 +227,9 @@ static int check_lookup(void) {
   return kDone;
 }
 
-static int convert(int to_pdf, const char *in, const char *out) {
+enum { kToPdf, kFromPdf, kToPdfa };
+
+static int convert(int mode, const char *level, const char *in, const char *out) {
   struct stat st;
   if (stat(in, &st) != 0) return fail(kFailed, "can't read", in);
   if (!S_ISREG(st.st_mode)) return fail(kFailed, "not a file", in);
@@ -231,9 +237,10 @@ static int convert(int to_pdf, const char *in, const char *out) {
   if (lstat(out, &st) == 0) return fail(kUsage, "the output exists already", out);
   int pdf = is_pdf(in);
   if (pdf < 0) return fail(kFailed, "can't read", in);
-  if (to_pdf) {
+  if (mode == kToPdf || mode == kToPdfa) {
     if (!ends_with(out, ".pdf")) return fail(kUsage, "the output must end in .pdf", out);
-    if (pdf) return fail(kFailed, "this is a PDF already", in);
+    if (mode == kToPdf && pdf) return fail(kFailed, "this is a PDF already", in);
+    if (mode == kToPdfa && !pdf) return fail(kFailed, "not a PDF", in);
   } else {
     static const char *kinds[] = {".docx", ".pptx", ".xlsx", ".odt", ".odp", ".ods", ".rtf", ".txt"};
     int known = 0;
@@ -265,6 +272,9 @@ static int convert(int to_pdf, const char *in, const char *out) {
   }
   char timeout[16];
   snprintf(timeout, sizeof timeout, "%d", CONVERT_SECONDS);
+  // to-pdfa: the converter's --pdfa and the level, checked against the
+  // list in main(); otherwise nothing.
+  char *pdfa = mode == kToPdfa ? "--pdfa" : NULL;
   char *args[] = {
       java,
       "-Xmx1g",
@@ -283,6 +293,7 @@ static int convert(int to_pdf, const char *in, const char *out) {
       "--no-system-fonts",
       "--font-map", "Calibri=Carlito",
       "--font-map", "Cambria=Caladea",
+      pdfa, (char *)level,
       NULL,
   };
   char *env[] = {"LANG=en_US.UTF-8", "LC_ALL=en_US.UTF-8", NULL};
@@ -355,6 +366,7 @@ int main(int argc, char **argv) {
   const char *usage =
       "Use: office-convert to-pdf <document> <out.pdf>\n"
       "     office-convert from-pdf <in.pdf> <out.docx|.pptx|.xlsx|.odt|.odp|.ods|.rtf|.txt>\n"
+      "     office-convert to-pdfa <1a|1b|2a|2b|2u|3a|3b|3u|4> <in.pdf> <out.pdf>\n"
       "     office-convert --version";
   if (argc == 2 && strcmp(argv[1], "--version") == 0) {
     puts(VERSION);
@@ -370,13 +382,23 @@ int main(int argc, char **argv) {
     int connect = check_network(argv[2]);
     return connect == kDone ? check_lookup() : connect;
   }
-  int to_pdf = argc == 4 && strcmp(argv[1], "to-pdf") == 0;
-  int from_pdf = argc == 4 && strcmp(argv[1], "from-pdf") == 0;
+  int mode = -1;
+  const char *level = NULL;
+  if (argc == 4 && strcmp(argv[1], "to-pdf") == 0) mode = kToPdf;
+  if (argc == 4 && strcmp(argv[1], "from-pdf") == 0) mode = kFromPdf;
+  if (argc == 5 && strcmp(argv[1], "to-pdfa") == 0) {
+    static const char *levels[] = {"1a", "1b", "2a", "2b", "2u", "3a", "3b", "3u", "4"};
+    for (size_t i = 0; i < sizeof levels / sizeof *levels; i++) {
+      if (strcmp(argv[2], levels[i]) == 0) level = levels[i];
+    }
+    if (level) mode = kToPdfa;
+  }
   // A path that looks like an option is a mistake: the converter would
   // read it as one.
-  if (!(to_pdf || from_pdf) || argv[2][0] == '-' || argv[3][0] == '-' || !argv[2][0] || !argv[3][0]) {
+  const char *in = mode < 0 ? "" : argv[argc - 2], *out = mode < 0 ? "" : argv[argc - 1];
+  if (mode < 0 || in[0] == '-' || out[0] == '-' || !in[0] || !out[0]) {
     fprintf(stderr, "%s\n", usage);
     return kUsage;
   }
-  return convert(to_pdf, argv[2], argv[3]);
+  return convert(mode, level, in, out);
 }

@@ -131,7 +131,6 @@ const lines = [
         '',
       ]
     : []),
-  ...(toolkit.jar?.removed ? ['## Changed', '', `\`${toolkit.jar.file}\`: ${toolkit.jar.removed}`, ''] : []),
   '## Patches',
   '',
   ...(patches().length === 0

@@ -6,7 +6,8 @@
 //   1. office-convert refuses mistakes in its arguments (exit 2).
 //   2. Every pinned test file becomes a PDF that macOS's PDFKit opens, with
 //      pages; PDFs become DOCX, PPTX and XLSX files that hold their parts
-//      and become PDFs with pages again.
+//      and become PDFs with pages again. PDFs become PDF/A copies that
+//      say so in their metadata, with pages.
 //   3. A damaged and an empty file fail with exit 1, well within the time
 //      limit: nothing hangs. No temporary files are left.
 //   4. The network is refused: to office-convert as it confines itself
@@ -107,6 +108,8 @@ const port = server.address().port;
     ['an output that exists', ['to-pdf', word, existing]],
     ['an output that isn’t a PDF', ['to-pdf', word, path.join(OUT, 'x.exe')]],
     ['an Office output it doesn’t make', ['from-pdf', word, path.join(OUT, 'x.exe')]],
+    ['a PDF/A level it doesn’t know', ['to-pdfa', '5b', word, path.join(OUT, 'x.pdf')]],
+    ['a PDF/A level like an option', ['to-pdfa', '--overwrite', word, path.join(OUT, 'x.pdf')]],
   ]) {
     const result = await tool(...args);
     record(`refuses ${what} (exit 2)`, result.code === 2, { note: `exit ${result.code}` });
@@ -153,6 +156,29 @@ for (const [from, to, part] of [
   });
 }
 
+// PDF/A copies: the level asked for, written in the copy's metadata
+// (pdfaid:part and pdfaid:conformance), with its pages. 2a needs a tagged
+// PDF, which these aren't: the converter makes 2b and says so.
+for (const [from, level, made] of [
+  ['documents-word.docx', '2b', '2B'],
+  ['documents-slides.pptx', '1b', '1B'],
+  ['documents-sheet.xlsx', '3u', '3U'],
+  ['documents-word97.doc', '2a', '2B'],
+]) {
+  const out = path.join(OUT, `${from}.pdfa-${level}.pdf`);
+  const result = await tool('to-pdfa', level, converted[from], out);
+  const bytes = result.code === 0 ? fs.readFileSync(out, 'latin1') : '';
+  const part = bytes.match(/pdfaid:part(?:>|=["'])(\d)/)?.[1];
+  const conformance = bytes.match(/pdfaid:conformance(?:>|=["'])([ABU])/)?.[1];
+  const count = result.code === 0 ? pages(out) : 0;
+  const ok = result.code === 0 && `${part}${conformance}` === made && count > 0;
+  record(`${from.replace(/^documents-/, '')}’s PDF → PDF/A-${level}`, ok, {
+    seconds: result.seconds,
+    peak: result.peak,
+    note: result.code === 0 ? `PDF/A-${part ?? '?'}${(conformance ?? '?').toLowerCase()}, ${count} page${count === 1 ? '' : 's'}` : `exit ${result.code}: ${result.err.trim().split('\n').at(-1)}`,
+  });
+}
+
 // 3. Damaged and empty files: exit 1, quickly.
 {
   // Made-up noise, the same on every run, after a zip's first bytes.
@@ -176,6 +202,7 @@ for (const [from, to, part] of [
     ['a damaged PDF', ['from-pdf', cut, path.join(OUT, 'damaged.docx')]],
     ['an empty PDF', ['from-pdf', emptyPdf, path.join(OUT, 'empty.docx')]],
     ['a Word file given as a PDF', ['from-pdf', path.join(FIXTURES, 'documents-word.docx'), path.join(OUT, 'wrong.docx')]],
+    ['a damaged PDF made PDF/A', ['to-pdfa', '2b', cut, path.join(OUT, 'damaged-a.pdf')]],
   ]) {
     const result = await tool(...args);
     record(`${what} fails (exit 1)`, result.code === 1 && !result.hung && result.seconds < 120, {

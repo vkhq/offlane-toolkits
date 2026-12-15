@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Puts the documents toolkit together: office-convert (built here), the
-# converter's jar without its PDF/A part, a Java runtime made with jlink
+# converter's jar as its makers published it, a Java runtime made with jlink
 # from Temurin, and the Carlito and Caladea fonts. Run by scripts/build.mjs,
 # which sets SOURCES, BUILD, STAGE and TARGET; fetch-sources.mjs has
 # checked every download against its pinned SHA-256 and signature.
@@ -44,13 +44,10 @@ jdk="$BUILD/jdk/jdk-25.0.5.1+2/Contents/Home"
 rm -f "$STAGE/runtime/bin/keytool"
 "$STAGE/runtime/bin/java" --list-modules
 
-# The converter, as its makers published it, less its PDF/A part (see
-# toolkit.json's "jar"): zip -d leaves every other file as it was.
+# The converter, as its makers published it: toolkit.json's "jar" lists
+# every library in it.
 mkdir -p "$STAGE/lib"
 cp "$downloads/stirling-office-convert-cli.jar" "$STAGE/lib/office-convert.jar"
-remove=()
-while IFS= read -r pattern; do remove+=("$pattern"); done < <(setting 't.jar.remove' '\n')
-zip -q -d "$STAGE/lib/office-convert.jar" "${remove[@]}"
 
 mkdir -p "$STAGE/fonts"
 cp "$downloads"/Carlito-*.ttf "$downloads"/Caladea-*.ttf "$STAGE/fonts/"

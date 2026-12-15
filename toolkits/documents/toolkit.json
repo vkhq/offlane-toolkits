@@ -2,7 +2,7 @@
   "id": "documents",
   "name": "Stirling Office Convert",
   "version": "0.5.0",
-  "summary": "Turns Word, Excel, PowerPoint, OpenDocument, RTF and CSV files into PDFs, and PDFs back into Word, PowerPoint and Excel files, on this Mac, with nothing sent anywhere. For the Documents toolkit.",
+  "summary": "Turns Word, Excel, PowerPoint, OpenDocument, RTF and CSV files into PDFs, PDFs back into Word, PowerPoint and Excel files, and PDFs into archival PDF/A copies, on this Mac, with nothing sent anywhere. For the Documents toolkit.",
   "targets": [
     "mac-arm64"
   ],
@@ -15,8 +15,8 @@
     "fonts/Caladea-Regular.ttf"
   ],
   "notes": [
-    "office-convert, written for Offlane Toolkits (MIT), runs the converter: its commands are fixed, Java's flags are its own (at most 1 GB of memory), and before Java starts it is confined by macOS's sandbox, with no network at all and no other program. Java's temporary files go into a folder beside the output, removed when it ends.",
-    "Stirling Office Convert 0.5.0's own command-line jar, unchanged but for its PDF/A part, which is taken out: it needed JAXB and JavaBeans Activation, which are under CDDL-1.1 or GPL-2.0 with the Classpath exception, neither allowed here. Without it the toolkit can't make PDF/A copies; every other conversion is as its makers built it.",
+    "office-convert, written for Offlane Toolkits (MIT), runs the converter: its commands are fixed (to PDF, from PDF, and to PDF/A at a level from a fixed list), Java's flags are its own (at most 1 GB of memory), and before Java starts it is confined by macOS's sandbox, with no network at all and no other program. Java's temporary files go into a folder beside the output, removed when it ends.",
+    "Stirling Office Convert 0.5.0's own command-line jar, unchanged. Besides its Apache-2.0, MIT and BSD parts it holds Saxon-HE, Rhino and veraPDF (MPL-2.0) and, for its PDF/A part, JAXB, JavaBeans Activation and istack-commons (CDDL-1.1); each is listed with its licence, and their source is in the source archive.",
     "A Java 25 runtime made with jlink from Eclipse Temurin 25.0.5.1 (GPL-2.0 with the Classpath exception): java.base, java.desktop, java.xml, java.management, java.logging, jdk.charsets and jdk.localedata only, without debug information, manuals or headers. It is a program of its own: nothing links to it. Its source is in the source archive.",
     "Carlito and Caladea (SIL Open Font License 1.1), with the same letter widths as Calibri and Cambria, drawn in their place. The converter reads only these fonts and the Liberation Sans it carries, never the Mac's own.",
     "For Apple silicon Macs."
@@ -175,6 +175,135 @@
       "file": "Caladea-OFL.txt",
       "size": 4393,
       "sha256": "ccdab61d371d8c8683a128a92cd7d498dbdb1d37689f7cb21f1bf6b16658d213"
+    },
+    {
+      "name": "veraPDF 1.30.2, its licence (MPL-2.0)",
+      "url": "https://raw.githubusercontent.com/veraPDF/veraPDF-library/c8f0d17ce5b9ad4680dda40c7c8dc8461f7d9102/LICENSE.MPL",
+      "file": "veraPDF-LICENSE.MPL",
+      "size": 15921,
+      "sha256": "af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e"
+    },
+    {
+      "name": "veraPDF XMP Core 1.30.2, its licence",
+      "url": "https://raw.githubusercontent.com/veraPDF/veraPDF-library/c8f0d17ce5b9ad4680dda40c7c8dc8461f7d9102/xmp-core/LICENSE.txt",
+      "file": "veraPDF-xmp-core-LICENSE.txt",
+      "size": 1499,
+      "sha256": "d0439747694d37583e49e8754c2262fa0710e7c44cbe4c0db8adce2e64b0f895"
+    },
+    {
+      "name": "Adobe's CMap resources, their licence",
+      "url": "https://raw.githubusercontent.com/adobe-type-tools/cmap-resources/f5cf3bca7fdfeaceb77aa82847e974f2306c20b4/LICENSE.md",
+      "file": "adobe-cmap-resources-LICENSE.md",
+      "size": 1453,
+      "sha256": "742665db9c8e1bc72603c6d319ca3e90b83bd6d95202f0cd4ef11068a07a9c29"
+    },
+    {
+      "name": "Adobe Glyph List, its licence",
+      "url": "https://raw.githubusercontent.com/adobe-type-tools/agl-aglfn/4036a9ca80a62f64f9de4f7321a9a045ad0ecfd6/LICENSE.md",
+      "file": "adobe-agl-aglfn-LICENSE.md",
+      "size": 1404,
+      "sha256": "58147d341e7a34aa2196862395a34d2fd95716c41d5ed26efb59ab0e12f92089"
+    },
+    {
+      "name": "veraPDF core 1.30.2, its source",
+      "url": "https://repo1.maven.org/maven2/org/verapdf/core/1.30.2/core-1.30.2-sources.jar",
+      "file": "verapdf-core-1.30.2-sources.jar",
+      "size": 807393,
+      "sha256": "f7f44a9886e9d5c78489db02f1dac2776832326c088253e19f56268cfd294582"
+    },
+    {
+      "name": "veraPDF validation-model 1.30.2, its source",
+      "url": "https://repo1.maven.org/maven2/org/verapdf/validation-model/1.30.2/validation-model-1.30.2-sources.jar",
+      "file": "verapdf-validation-model-1.30.2-sources.jar",
+      "size": 384492,
+      "sha256": "ee110fae5bbc8719260f286eb824d01821d34a275100bc1747a688d4b08f26c3"
+    },
+    {
+      "name": "veraPDF feature-reporting 1.30.2, its source",
+      "url": "https://repo1.maven.org/maven2/org/verapdf/feature-reporting/1.30.2/feature-reporting-1.30.2-sources.jar",
+      "file": "verapdf-feature-reporting-1.30.2-sources.jar",
+      "size": 48826,
+      "sha256": "45301d09989bb363aae733b09809500d3fd22305955f1b724e859ed63c0ea6ed"
+    },
+    {
+      "name": "veraPDF metadata-fixer 1.30.2, its source",
+      "url": "https://repo1.maven.org/maven2/org/verapdf/metadata-fixer/1.30.2/metadata-fixer-1.30.2-sources.jar",
+      "file": "verapdf-metadata-fixer-1.30.2-sources.jar",
+      "size": 21667,
+      "sha256": "0d2688693ac54667511a6d15cb581178ca7ff7505eb61ac05a1f51dfbeeb7691"
+    },
+    {
+      "name": "veraPDF parser 1.30.2, its source",
+      "url": "https://repo1.maven.org/maven2/org/verapdf/parser/1.30.2/parser-1.30.2-sources.jar",
+      "file": "verapdf-parser-1.30.2-sources.jar",
+      "size": 2212053,
+      "sha256": "99fb4d37bad0e27b470912dcd7553657ff0c6b78e13241628ecd683491210ec3"
+    },
+    {
+      "name": "veraPDF pdf-model 1.30.2, its source",
+      "url": "https://repo1.maven.org/maven2/org/verapdf/pdf-model/1.30.2/pdf-model-1.30.2-sources.jar",
+      "file": "verapdf-pdf-model-1.30.2-sources.jar",
+      "size": 355703,
+      "sha256": "9bc4fffa70b0342844a1f6fa59dc5f0a87d622ab9193d5b1ec7be74569841b84"
+    },
+    {
+      "name": "veraPDF verapdf-xmp-core 1.30.2, its source",
+      "url": "https://repo1.maven.org/maven2/org/verapdf/verapdf-xmp-core/1.30.2/verapdf-xmp-core-1.30.2-sources.jar",
+      "file": "verapdf-xmp-core-1.30.2-sources.jar",
+      "size": 169519,
+      "sha256": "194ab59547414021d2c630850dc246d424cc5b4343cb87cd87c8171f92b8c2f3"
+    },
+    {
+      "name": "JAXB API 2.4.0-b180830.0359, its source",
+      "url": "https://repo1.maven.org/maven2/javax/xml/bind/jaxb-api/2.4.0-b180830.0359/jaxb-api-2.4.0-b180830.0359-sources.jar",
+      "file": "jaxb-api-2.4.0-b180830.0359-sources.jar",
+      "size": 270926,
+      "sha256": "80bf9ccae5e202fd898340ba1e8daf061d3e539d21c6dbd238a4cac919b84f15"
+    },
+    {
+      "name": "JavaBeans Activation API 1.2.0, its source",
+      "url": "https://repo1.maven.org/maven2/javax/activation/javax.activation-api/1.2.0/javax.activation-api-1.2.0-sources.jar",
+      "file": "javax.activation-api-1.2.0-sources.jar",
+      "size": 78896,
+      "sha256": "d7411fb29089cafa4b77493f10bfb52832cd1976948903d0b039e12b0bd70334"
+    },
+    {
+      "name": "istack-commons-runtime 3.0.5, its source",
+      "url": "https://repo1.maven.org/maven2/com/sun/istack/istack-commons-runtime/3.0.5/istack-commons-runtime-3.0.5-sources.jar",
+      "file": "istack-commons-runtime-3.0.5-sources.jar",
+      "size": 36415,
+      "sha256": "92235ba19d5776456a89b469100de2033e838aaeffc69ad98044603b8e8f0ea1"
+    },
+    {
+      "name": "JAXB core 2.3.0.1 (com.sun.xml.bind), its source",
+      "url": "https://repo1.maven.org/maven2/com/sun/xml/bind/jaxb-core/2.3.0.1/jaxb-core-2.3.0.1-sources.jar",
+      "file": "com.sun.xml.bind-jaxb-core-2.3.0.1-sources.jar",
+      "size": 345974,
+      "sha256": "d628f0d4d24e5a89842a81533da9f5eb4dd7c9bd5e2321c3ded3785e3f28a65f"
+    },
+    {
+      "name": "JAXB core 2.3.0.1 (org.glassfish.jaxb), its source",
+      "url": "https://repo1.maven.org/maven2/org/glassfish/jaxb/jaxb-core/2.3.0.1/jaxb-core-2.3.0.1-sources.jar",
+      "file": "org.glassfish.jaxb-jaxb-core-2.3.0.1-sources.jar",
+      "size": 208773,
+      "sha256": "c3b2ac8a47dc81dbb99818283c23e83e63fc6dccb01ee3062437b46614f4e11f"
+    },
+    {
+      "name": "TXW2 2.3.0.1, its source",
+      "url": "https://repo1.maven.org/maven2/org/glassfish/jaxb/txw2/2.3.0.1/txw2-2.3.0.1-sources.jar",
+      "file": "txw2-2.3.0.1-sources.jar",
+      "size": 99273,
+      "sha256": "7815dad139de674d13fa73af7ae70dfee1db3b4d631f2d2596416ff2ba883cd3"
+    },
+    {
+      "name": "stax-utils 20070216, its source (with its licence)",
+      "url": "https://repo1.maven.org/maven2/net/java/dev/stax-utils/stax-utils/20070216/stax-utils-20070216-sources.jar",
+      "file": "stax-utils-20070216-sources.jar",
+      "size": 157228,
+      "sha256": "4b832af3dff0834726e0ce23ff2ef2da68fc6299a731915ffe94ee00f3e90ae3",
+      "unzip": [
+        "javanet/staxutils/IndentingXMLStreamWriter.java"
+      ]
     }
   ],
   "runtime": {
@@ -298,28 +427,6 @@
   ],
   "jar": {
     "file": "lib/office-convert.jar",
-    "remove": [
-      "stirling/software/officeconvert/pdfa/*",
-      "org/verapdf/*",
-      "javax/xml/bind/*",
-      "javax/activation/*",
-      "com/sun/xml/bind/*",
-      "com/sun/xml/txw2/*",
-      "com/sun/istack/*",
-      "javanet/staxutils/*",
-      "font/*",
-      "META-INF/services/javax.xml.bind.JAXBContext",
-      "META-INF/maven/org.verapdf/*",
-      "META-INF/maven/com.sun.istack/*",
-      "META-INF/maven/com.sun.xml.bind/*",
-      "META-INF/maven/org.glassfish.jaxb/*",
-      "META-INF/maven/javax.activation/*",
-      "META-INF/maven/javax.xml.bind/*",
-      "META-INF/licenses/javax.activation-api-1.2.0/*",
-      "META-INF/licenses/jaxb-api-2.4.0-b180830.0359/*",
-      "META-INF/licenses/jaxb-impl-2.3.2/*"
-    ],
-    "removed": "The PDF/A part: Stirling Office Convert's stirling.software.officeconvert.pdfa, which only the command line's --pdfa option uses (office-convert never passes it), and what only it needs, as jdeps shows: veraPDF 1.30.2 (with the font files its parser carries in font/), JAXB 2.3 (jaxb-api 2.4.0-b180830.0359, jaxb-impl and jaxb-runtime 2.3.2, jaxb-core and txw2 2.3.0.1, istack-commons-runtime 3.0.5), JavaBeans Activation 1.2.0 and stax-utils. jaxb-api, JavaBeans Activation and istack-commons are under CDDL-1.1 or GPL-2.0 with the Classpath exception (their licence files and POMs say so), neither allowed here.",
     "libraries": [
       {
         "component": "Stirling Office Convert",
@@ -735,6 +842,139 @@
         ],
         "files": [
           "downloads/xmlresolver-LICENSE.md"
+        ]
+      },
+      {
+        "component": "veraPDF 1.30.2 (core, validation-model, feature-reporting, metadata-fixer, parser, pdf-model)",
+        "license": "GPL-3.0-or-later OR MPL-2.0",
+        "url": "https://github.com/veraPDF/veraPDF-library",
+        "source": "No licence text in the jar. Their POMs, in the jar, name the veraPDF parent POM, which names GPL-3.0 and MPL-2.0, and each source file's header offers either: taken under MPL-2.0, whose text is veraPDF-library's LICENSE.MPL at v1.30.2. Their source is in the source archive.",
+        "paths": [
+          "org/verapdf/**",
+          "!org/verapdf/xmp/**"
+        ],
+        "maven": [
+          "org.verapdf:core:1.30.2",
+          "org.verapdf:validation-model:1.30.2",
+          "org.verapdf:feature-reporting:1.30.2",
+          "org.verapdf:metadata-fixer:1.30.2",
+          "org.verapdf:parser:1.30.2",
+          "org.verapdf:pdf-model:1.30.2"
+        ],
+        "files": [
+          "downloads/veraPDF-LICENSE.MPL"
+        ]
+      },
+      {
+        "component": "veraPDF XMP Core 1.30.2",
+        "license": "(GPL-3.0-or-later OR MPL-2.0) AND BSD-3-Clause",
+        "url": "https://github.com/veraPDF/veraPDF-library/tree/v1.30.2/xmp-core",
+        "source": "No licence text in the jar. Its POM, in the jar, names BSD-3-Clause, the LICENSE.txt in its folder of veraPDF-library at v1.30.2; its source files' headers offer GPL-3.0 or MPL-2.0, taken under MPL-2.0. Its source is in the source archive.",
+        "paths": [
+          "org/verapdf/xmp/**"
+        ],
+        "maven": [
+          "org.verapdf:verapdf-xmp-core:1.30.2"
+        ],
+        "files": [
+          "downloads/veraPDF-xmp-core-LICENSE.txt",
+          "downloads/veraPDF-LICENSE.MPL"
+        ]
+      },
+      {
+        "component": "Adobe's font data in veraPDF's parser (CMaps, the Adobe Glyph List, the standard 14 fonts' metrics)",
+        "license": "BSD-3-Clause AND LicenseRef-Keep-Notice",
+        "url": "https://github.com/adobe-type-tools/cmap-resources",
+        "source": "veraPDF's parser carries them in font/. Every CMap (font/cmap) has Adobe's BSD-3-Clause notice at its top, as cmap-resources' LICENSE.md; font/AdobeGlyphList.txt is the Adobe Glyph List (each name's first code point, as agl-aglfn's glyphlist.txt, and .notdef), BSD-3-Clause by agl-aglfn's LICENSE.md; the metrics (font/stdmetrics) are Adobe's AFM files, the same as PDFBox's, whose MustRead.html asks only that it go with every copy.",
+        "paths": [
+          "font/**"
+        ],
+        "texts": [
+          "font/stdmetrics/MustRead.html"
+        ],
+        "files": [
+          "downloads/adobe-cmap-resources-LICENSE.md",
+          "downloads/adobe-agl-aglfn-LICENSE.md"
+        ]
+      },
+      {
+        "component": "JAXB API 2.4.0-b180830.0359",
+        "license": "CDDL-1.1 OR GPL-2.0-only WITH Classpath-exception-2.0",
+        "url": "https://github.com/javaee/jaxb-spec",
+        "source": "Its LICENSE.txt and its POM, in the jar, and its parent POM on Maven Central: CDDL 1.1 or GPL-2.0 with the Classpath exception, taken under CDDL-1.1. Its source is in the source archive.",
+        "paths": [
+          "javax/xml/bind/**"
+        ],
+        "maven": [
+          "javax.xml.bind:jaxb-api:2.4.0-b180830.0359"
+        ],
+        "texts": [
+          "META-INF/licenses/jaxb-api-2.4.0-b180830.0359/LICENSE.txt"
+        ]
+      },
+      {
+        "component": "JavaBeans Activation API 1.2.0",
+        "license": "CDDL-1.1 OR GPL-2.0-only WITH Classpath-exception-2.0",
+        "url": "https://github.com/javaee/activation",
+        "source": "Its LICENSE.txt, in the jar, and its parent POM on Maven Central: CDDL 1.1 or GPL-2.0 with the Classpath exception, taken under CDDL-1.1. Its source is in the source archive.",
+        "paths": [
+          "javax/activation/**"
+        ],
+        "maven": [
+          "javax.activation:javax.activation-api:1.2.0"
+        ],
+        "texts": [
+          "META-INF/licenses/javax.activation-api-1.2.0/LICENSE.txt"
+        ]
+      },
+      {
+        "component": "istack-commons-runtime 3.0.5",
+        "license": "CDDL-1.1 OR GPL-2.0-only WITH Classpath-exception-2.0",
+        "url": "https://github.com/javaee/jaxb-istack-commons",
+        "source": "No licence text of its own in the jar: its parent POM on Maven Central (istack-commons 3.0.5) names CDDL 1.1 and GPL-2.0 with the Classpath exception, the licence and text of jaxb-api's LICENSE.txt in the jar; taken under CDDL-1.1. Its source is in the source archive.",
+        "paths": [
+          "com/sun/istack/**"
+        ],
+        "maven": [
+          "com.sun.istack:istack-commons-runtime:3.0.5"
+        ],
+        "texts": [
+          "META-INF/licenses/jaxb-api-2.4.0-b180830.0359/LICENSE.txt"
+        ]
+      },
+      {
+        "component": "JAXB implementation (jaxb-impl and jaxb-runtime 2.3.2, jaxb-core and txw2 2.3.0.1)",
+        "license": "BSD-3-Clause AND (CDDL-1.1 OR GPL-2.0-only WITH Classpath-exception-2.0)",
+        "url": "https://github.com/eclipse-ee4j/jaxb-ri",
+        "source": "jaxb-impl's LICENSE.md and NOTICE.md, in the jar, and the parent POM on Maven Central (jaxb-parent 2.3.2): 2.3.2 is under the Eclipse Distribution License 1.0, BSD-3-Clause. jaxb-core and txw2 2.3.0.1's parent POM (jaxb-parent 2.3.0.1) names CDDL+GPL 1.1, the text of jaxb-api's LICENSE.txt in the jar; taken under CDDL-1.1. Their source is in the source archive.",
+        "paths": [
+          "com/sun/xml/bind/**",
+          "com/sun/xml/txw2/**",
+          "META-INF/services/javax.xml.bind.JAXBContext"
+        ],
+        "maven": [
+          "com.sun.xml.bind:jaxb-core:2.3.0.1",
+          "com.sun.xml.bind:jaxb-impl:2.3.2",
+          "org.glassfish.jaxb:jaxb-core:2.3.0.1",
+          "org.glassfish.jaxb:jaxb-runtime:2.3.2",
+          "org.glassfish.jaxb:txw2:2.3.0.1"
+        ],
+        "texts": [
+          "META-INF/licenses/jaxb-impl-2.3.2/LICENSE.md",
+          "META-INF/licenses/jaxb-impl-2.3.2/NOTICE.md",
+          "META-INF/licenses/jaxb-api-2.4.0-b180830.0359/LICENSE.txt"
+        ]
+      },
+      {
+        "component": "stax-utils 20070216",
+        "license": "BSD-3-Clause",
+        "url": "https://repo1.maven.org/maven2/net/java/dev/stax-utils/stax-utils/20070216/",
+        "source": "No Maven description or licence in the jar: veraPDF core 1.30.2's POM, in the jar, depends on stax-utils 20070216, whose POM on Maven Central names BSD; both its classes' source files begin with the BSD-3-Clause notice, shipped here as IndentingXMLStreamWriter.java from its sources jar.",
+        "paths": [
+          "javanet/**"
+        ],
+        "files": [
+          "downloads/stax-utils-20070216-sources.jar.d/javanet/staxutils/IndentingXMLStreamWriter.java"
         ]
       }
     ]

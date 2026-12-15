@@ -19,7 +19,8 @@
 //   6. a Java runtime only as RUNTIME_LICENSES says, with every notice in
 //      it reviewed; fonts only under a font licence;
 //   7. every file in a Java archive belongs to a known, allowed library
-//      (toolkit.json's "jar"), whose licence texts are all shipped.
+//      (toolkit.json's "jar"; CDDL-1.1 only as JAR_LICENSES says), whose
+//      licence texts are all shipped.
 import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -89,26 +90,74 @@ export const RUNTIME_TOOLKITS = new Set(['documents']);
 export const FONT_LICENSES = new Set(['OFL-1.1']);
 const FONT_FILE = /\.(ttf|otf|ttc)$/i;
 
-/** True when an SPDX expression ("A OR B", "A AND B") is allowed.
+/**
+ * Licences accepted only for a library inside a Java archive (toolkit.json's
+ * "jar"), and only in a toolkit named in JAR_TOOLKITS: never for compiled
+ * code, a program or a library of its own. CDDL-1.1 asks that the source of
+ * what it covers be available to whoever gets the binary, and its text go
+ * with it: both are shipped (the source in the source archive, the text in
+ * licenses/jar/). The jar is Stirling Office Convert's, whose PDF/A part
+ * uses JAXB, JavaBeans Activation and istack-commons.
+ */
+export const JAR_LICENSES = new Set(['CDDL-1.1']);
+export const JAR_TOOLKITS = new Set(['documents']);
+
+/** True when an SPDX expression is allowed: OR takes any allowed choice,
+ *  AND needs every part, AND binds tighter than OR, and parentheses group.
  *  `relink`: in a toolkit that may hold RELINKABLE code; `runtime`: for a
- *  Java runtime as RUNTIME_LICENSES says; `fonts`: for font files only.
- *  (A boolean is `relink`, as before.) */
+ *  Java runtime as RUNTIME_LICENSES says; `fonts`: for font files only;
+ *  `jar`: for a library in a Java archive as JAR_LICENSES says. (A boolean
+ *  is `relink`, as before.) An expression that doesn't parse isn't. */
 export function allowed(expression, context = {}) {
-  const { relink = false, runtime = false, fonts = false } =
+  const { relink = false, runtime = false, fonts = false, jar = false } =
     typeof context === 'boolean' ? { relink: context } : context;
-  if (expression.includes(' OR ')) {
-    return expression.split(' OR ').some((part) => allowed(part.trim(), context));
-  }
-  if (expression.includes(' AND ')) {
-    return expression.split(' AND ').every((part) => allowed(part.trim(), context));
-  }
-  const id = expression.replace(/^\(|\)$/g, '').trim();
-  return (
+  const known = (id) =>
     ALLOWED.has(id) ||
     (relink && RELINKABLE.has(id)) ||
     (runtime && RUNTIME_LICENSES.has(id)) ||
-    (fonts && FONT_LICENSES.has(id))
-  );
+    (fonts && FONT_LICENSES.has(id)) ||
+    (jar && JAR_LICENSES.has(id));
+  const tokens = String(expression).match(/\(|\)|[^\s()]+/g) ?? [];
+  let at = 0;
+  const peek = () => tokens[at];
+  function any() {
+    let ok = every();
+    while (peek() === 'OR') {
+      at++;
+      ok = every() || ok;
+    }
+    return ok;
+  }
+  function every() {
+    let ok = one();
+    while (peek() === 'AND') {
+      at++;
+      ok = one() && ok;
+    }
+    return ok;
+  }
+  function one() {
+    const token = tokens[at++];
+    if (token === '(') {
+      const ok = any();
+      if (tokens[at++] !== ')') throw new Error('unbalanced');
+      return ok;
+    }
+    if (!token || ['(', ')', 'AND', 'OR', 'WITH'].includes(token)) throw new Error('no licence');
+    if (peek() === 'WITH') {
+      at++;
+      const exception = tokens[at++];
+      if (!exception || ['(', ')', 'AND', 'OR', 'WITH'].includes(exception)) throw new Error('no exception');
+      return known(`${token} WITH ${exception}`);
+    }
+    return known(token);
+  }
+  try {
+    const ok = any();
+    return at === tokens.length && ok;
+  } catch {
+    return false;
+  }
 }
 
 /** What a toolkit.json licence entry may be allowed under, from what it
@@ -137,13 +186,16 @@ export function entryContext(toolkit, entry) {
  * its version; and every licence or notice file in it must be shipped by a
  * library. A library under a font licence may hold only fonts. Nothing in
  * a jar may be under the runtime's licence or a relinkable one: a jar is
- * linked into the program that loads it.
+ * linked into the program that loads it. JAR_LICENSES are allowed only in
+ * the jar of a toolkit in JAR_TOOLKITS.
  *
  *   entries: every file name in the archive; poms: Map of
- *   "<group>:<artifact>" to the version its pom.properties says.
+ *   "<group>:<artifact>" to the version its pom.properties says;
+ *   toolkitId: the toolkit the jar is in.
  *   Returns { problems, owners: Map of file name to library }.
  */
-export function jarProblems(spec, entries, poms) {
+export function jarProblems(spec, entries, poms, toolkitId = '') {
+  const jarLicences = JAR_TOOLKITS.has(toolkitId);
   const problems = [];
   const libraries = spec.libraries.map((library) => ({
     library,
@@ -157,7 +209,7 @@ export function jarProblems(spec, entries, poms) {
   }));
   for (const { library } of libraries) {
     const fonts = (library.paths ?? []).length > 0 && library.paths.every((p) => p.startsWith('!') || FONT_FILE.test(p));
-    if (!allowed(library.license, { fonts })) {
+    if (!allowed(library.license, { fonts, jar: jarLicences })) {
       problems.push(`${library.component}, in the jar: ${library.license} isn’t a licence Offlane allows there.`);
     }
     if (!library.source) problems.push(`${library.component}, in the jar: say where its licence was settled ("source").`);
@@ -357,7 +409,7 @@ async function main() {
       const value = (key) => text.match(new RegExp(`^${key}=(.*)$`, 'm'))?.[1].trim();
       poms.set(`${value('groupId')}:${value('artifactId')}`, value('version'));
     }
-    const result = jarProblems(toolkit.jar, entries, poms);
+    const result = jarProblems(toolkit.jar, entries, poms, toolkit.id);
     problems.push(...result.problems);
     jar = { file, entries, owners: result.owners };
   }

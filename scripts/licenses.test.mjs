@@ -24,6 +24,41 @@ test('GPL code is refused, whatever the toolkit', () => {
   }
   assert.equal(allowed(`MIT AND ${RUNTIME}`), false);
   assert.equal(allowed('CDDL-1.1 OR GPL-2.0-only WITH Classpath-exception-2.0'), false);
+  // A jar's library in the documents toolkit may be CDDL, never GPL.
+  for (const id of ['GPL-2.0-only', 'GPL-3.0-or-later', 'AGPL-3.0-only', 'LGPL-2.1-only', RUNTIME]) {
+    assert.equal(allowed(id, { jar: true }), false, id);
+  }
+});
+
+test('licence expressions: AND binds tighter than OR, parentheses group', () => {
+  assert.equal(allowed('GPL-3.0-only AND (MIT OR Apache-2.0)'), false);
+  assert.equal(allowed('(MIT OR Apache-2.0) AND GPL-3.0-only'), false);
+  assert.equal(allowed('GPL-3.0-only AND MIT OR Apache-2.0'), true);
+  assert.equal(allowed('GPL-3.0-or-later OR MPL-2.0'), true);
+  assert.equal(allowed('(GPL-3.0-or-later OR MPL-2.0) AND BSD-3-Clause'), true);
+  assert.equal(allowed('(GPL-3.0-or-later OR LGPL-2.1-only) AND BSD-3-Clause'), false);
+  assert.equal(allowed('Apache-2.0 WITH LLVM-exception'), true);
+  assert.equal(allowed('MIT WITH Classpath-exception-2.0'), false);
+  for (const broken of ['', 'MIT AND', '(MIT', 'MIT)', 'OR MIT', 'MIT MIT', 'MIT WITH']) {
+    assert.equal(allowed(broken), false, JSON.stringify(broken));
+  }
+});
+
+test('CDDL only for a library in the documents toolkit’s jar', () => {
+  const cddl = 'CDDL-1.1 OR GPL-2.0-only WITH Classpath-exception-2.0';
+  assert.equal(allowed(cddl, { jar: true }), true);
+  assert.equal(allowed(cddl, { relink: true, fonts: true }), false);
+  assert.equal(allowed('CDDL-1.1', { relink: true, runtime: true, fonts: true }), false);
+  assert.equal(allowed('CDDL-1.0', { jar: true }), false);
+  // In documents' jar: allowed. In any other toolkit's jar: refused.
+  assert.deepEqual(jarProblems({ libraries: [lib({ license: cddl })] }, entries, poms, 'documents').problems, []);
+  for (const other of toolkits.filter((t) => t.id !== 'documents')) {
+    const { problems } = jarProblems({ libraries: [lib({ license: cddl })] }, entries, poms, other.id);
+    assert.ok(problems.some((p) => p.includes('isn’t a licence Offlane allows')), other.id);
+  }
+  // As a licence of the documents toolkit itself, outside the jar: refused.
+  const entry = { component: 'some library', license: 'CDDL-1.1', covers: ['x/**'] };
+  assert.equal(allowed(entry.license, entryContext(documents, entry)), false);
 });
 
 test('the Java runtime’s licence is allowed only for a runtime', () => {
@@ -92,10 +127,15 @@ test('a jar of known, allowed libraries passes', () => {
 });
 
 test('a GPL library in a jar is refused, the runtime’s licence too', () => {
-  for (const license of ['GPL-2.0-only', 'GPL-3.0-or-later', RUNTIME, 'CDDL-1.1', 'LGPL-2.1-only', 'OFL-1.1']) {
-    const { problems } = jarProblems({ libraries: [lib({ license })] }, entries, poms);
-    assert.ok(problems.some((p) => p.includes('isn’t a licence Offlane allows')), license);
+  for (const license of ['GPL-2.0-only', 'GPL-3.0-or-later', RUNTIME, 'LGPL-2.1-only', 'OFL-1.1', 'CC-BY-NC-4.0', 'LicenseRef-Unknown']) {
+    for (const toolkit of ['documents', 'raw']) {
+      const { problems } = jarProblems({ libraries: [lib({ license })] }, entries, poms, toolkit);
+      assert.ok(problems.some((p) => p.includes('isn’t a licence Offlane allows')), `${license} in ${toolkit}`);
+    }
   }
+  // CDDL is refused outside the documents toolkit's jar.
+  const { problems } = jarProblems({ libraries: [lib({ license: 'CDDL-1.1' })] }, entries, poms);
+  assert.ok(problems.some((p) => p.includes('isn’t a licence Offlane allows')));
 });
 
 test('a jar’s fonts may be under a font licence, its code may not', () => {
@@ -143,12 +183,12 @@ test('a notice in the runtime no one reviewed stops the build', () => {
   assert.equal(runtimeProblems(runtimeEntry, files).length, 1);
 });
 
-test('the documents jar takes out exactly what isn’t allowed', () => {
-  const jar = documents.jar;
-  for (const gone of ['org/verapdf/*', 'javax/xml/bind/*', 'javax/activation/*', 'com/sun/istack/*']) {
-    assert.ok(jar.remove.includes(gone), gone);
+test('every library in the documents jar is allowed there, and only there', () => {
+  for (const library of documents.jar.libraries) {
+    const fonts = library.paths?.every((p) => /\.ttf$/.test(p));
+    assert.equal(allowed(library.license, { fonts, jar: true }), true, library.component);
   }
-  for (const library of jar.libraries) {
-    assert.equal(allowed(library.license, { fonts: library.paths?.every((p) => /\.ttf$/.test(p)) }), true, library.component);
-  }
+  const cddl = documents.jar.libraries.filter((l) => l.license.includes('CDDL'));
+  assert.ok(cddl.length > 0);
+  for (const library of cddl) assert.equal(allowed(library.license, {}), false, library.component);
 });
