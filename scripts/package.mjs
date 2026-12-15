@@ -80,21 +80,34 @@ if (target === 'source') {
         if (error.code !== 'ENOENT') throw error;
       });
   }
+  // A copied toolkit's zips hold its makers' build; its toolkit folder says
+  // how they built it from these sources (toolkit.json, "copied.building").
+  const copied = toolkit.copied;
   await fs.writeFile(
     path.join(into, 'README.md'),
     `# ${toolkit.name} ${toolkit.version}: the source of build r${build}\n\n` +
-      `Everything ${files.tag}'s zips were built from.\n\n` +
+      (copied
+        ? `The complete source of what ${files.tag}'s zips hold, which is copied unchanged from ` +
+          `its makers' release (${copied.url}).\n\n`
+        : `Everything ${files.tag}'s zips were built from.\n\n`) +
       `- \`sources/\`: each project at the commit in \`toolkits/${id}/toolkit.json\`, with the ` +
-      `patches in \`patches/${id}/\` already applied.\n` +
-      `- \`toolkits/${id}/\`, \`scripts/\`: how it was built, checked and packed ` +
+      `patches in \`patches/${id}/\`${copied ? ` and those its makers applied` : ''} already applied` +
+      `${
+        toolkit.sources.some((s) => s.hackage)
+          ? ', and each Hackage package as Hackage publishes it, with the revision of its .cabal file that was built'
+          : ''
+      }.\n` +
+      `- \`toolkits/${id}/\`, \`scripts/\`: how it was ${copied ? 'taken' : 'built'}, checked and packed ` +
       `(Offlane Toolkits ${commit}, GPL-3.0-or-later).\n` +
       (toolkit.downloads?.length
         ? `- \`sources/downloads/\`: the files taken as their makers publish them, each at the size and SHA-256 ` +
           `in \`toolkit.json\`${toolkit.downloads.some((d) => /source/i.test(d.name)) ? ', with the source of those that are built' : ''}.\n`
         : '') +
       `- \`licenses/\`: licence texts the build's licences/ folder takes from this repository.\n\n` +
-      `To build it again: put \`sources/\` at \`work/${id}/sources/\` and run ` +
-      `\`node scripts/build.mjs ${id} <target>\`.\n`,
+      (copied
+        ? `How its makers built it from these sources: \`${copied.building}\`.\n`
+        : `To build it again: put \`sources/\` at \`work/${id}/sources/\` and run ` +
+          `\`node scripts/build.mjs ${id} <target>\`.\n`),
   );
   const archive = path.join(out, files.source);
   run('tar', ['-czf', archive, '-C', staging, top]);
@@ -102,6 +115,9 @@ if (target === 'source') {
   process.exit(0);
 }
 
+const { copied } = toolkit;
+const hackage = toolkit.sources.flatMap((s) => s.hackage ?? []);
+const makersPatches = toolkit.sources.filter((s) => s.patch);
 const lines = [
   `# ${toolkit.name} ${toolkit.version}`,
   '',
@@ -110,14 +126,39 @@ const lines = [
   '',
   toolkit.summary,
   '',
+  // A toolkit copied rather than built: where it came from, and its pin.
+  ...(copied
+    ? [
+        '## Copied, not built',
+        '',
+        `${toolkit.files.map((f) => `\`${f}\``).join(', ')} ${toolkit.files.length === 1 ? 'is' : 'are'} ` +
+          `copied unchanged from its makers' release, ${copied.url} ` +
+          `(${copied.size} bytes, SHA-256 ${copied.sha256}). The sources below are what they built it from.`,
+        '',
+      ]
+    : []),
   '## Sources',
   '',
   '| Project | Version | Commit | From |',
   '| --- | --- | --- | --- |',
-  ...toolkit.sources.map(
-    (s) => `| ${s.name} | ${s.tag ?? '(no tag)'} | ${s.commit} | ${s.url.replace(/\.git$/, '')} |`,
-  ),
+  ...toolkit.sources
+    .filter((s) => !s.hackage)
+    .map((s) => `| ${s.name} | ${s.tag ?? '(no tag)'} | ${s.commit} | ${s.url.replace(/\.git$/, '')} |`),
   '',
+  ...(hackage.length === 0
+    ? []
+    : [
+        '### Hackage packages',
+        '',
+        '| Package | Version | SHA-256 of its source | Revision of its .cabal file (SHA-256) |',
+        '| --- | --- | --- | --- |',
+        ...hackage.map(
+          (h) =>
+            `| [${h.name}](https://hackage.haskell.org/package/${h.name}-${h.version}) | ${h.version} | ${h.sha256} | ` +
+            `${h.revision ? `${h.revision} (${h.cabalSha256})` : '0, as in its source'} |`,
+        ),
+        '',
+      ]),
   ...(toolkit.downloads?.length
     ? [
         '## Taken as published',
@@ -133,15 +174,20 @@ const lines = [
     : []),
   '## Patches',
   '',
-  ...(patches().length === 0
+  ...(patches().length === 0 && makersPatches.length === 0
     ? ['None: every source is built as its authors published it.']
-    : patches().map((p) => `- \`${p.file}\`: ${p.about.replace(/^#\s?/gm, '').replace(/\n/g, ' ')}`)),
+    : [
+        ...patches().map((p) => `- \`${p.file}\`: ${p.about.replace(/^#\s?/gm, '').replace(/\n/g, ' ')}`),
+        ...makersPatches.map((s) => `- \`${s.patch}\`, applied by ${toolkit.name}'s makers to ${s.name}.`),
+      ]),
   '',
-  '## How it was built',
+  copied ? '## How it was made' : '## How it was built',
   '',
   ...toolkit.notes.map((note) => `- ${note}`),
   '',
-  `The build script, as run (\`toolkits/${id}/build.sh\`):`,
+  copied
+    ? `How it is taken from the release (\`toolkits/${id}/build.sh\`):`
+    : `The build script, as run (\`toolkits/${id}/build.sh\`):`,
   '',
   '```bash',
   readFileSync(path.join(ROOT, 'toolkits', id, 'build.sh'), 'utf8').trim(),
@@ -150,7 +196,7 @@ const lines = [
   '## Source code',
   '',
   `The complete source of everything in this zip, as built (patches applied), with the ` +
-    `scripts that built it, is \`${files.source}\`, published beside this zip at ${releaseUrl}. ` +
+    `scripts that ${copied ? 'took and checked' : 'built'} it, is \`${files.source}\`, published beside this zip at ${releaseUrl}. ` +
     `Each project's own source is also at the address above.`,
   '',
   '## Licences',

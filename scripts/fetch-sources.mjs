@@ -14,9 +14,19 @@
 // a source can name the dependency downloads its build would make
 // ("deps"): they are fetched and checked against the SHA-1s its own list
 // pins, so the build makes none and the source archive holds them all.
+//
+// A toolkit copied rather than built ("copied") has its makers' release
+// file fetched too, checked against its pinned size and SHA-256 and
+// unpacked into sources/<dir>; it never goes into the source archive.
+// Its sources are what that file was built from: Git sources as above,
+// Hackage packages ("hackage", each checked against its SHA-256, with the
+// revision of its .cabal file that Hackage served when it was built, if
+// Hackage has revised it: "revision", checked against "cabalSha256", put
+// in place of the one in its tarball, as cabal does), and patches its makers applied to a Git source ("patch", a file in another
+// source, applied as `patch -N -p1` in that source's folder).
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -90,8 +100,50 @@ async function dependencies(source, dir) {
   if (wanted.size > 0) throw new Error(`${list} doesn't list ${[...wanted].join(', ')}.`);
 }
 
+const sha256 = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
+
+/** Downloads a file and checks it against its pinned SHA-256 (and size). */
+function fetchPinned(url, file, pin) {
+  run('curl', ['-fsSL', '--retry', '3', '-o', file, url]);
+  const size = statSync(file).size;
+  if (pin.size !== undefined && size !== pin.size) {
+    throw new Error(`${url} is ${size} bytes, not the pinned ${pin.size}.`);
+  }
+  if (sha256(file) !== pin.sha256) throw new Error(`${url} isn't the file that was pinned.`);
+}
+
+if (toolkit.copied) {
+  const { url, dir } = toolkit.copied;
+  const into = path.join(sources, dir);
+  const file = `${into}.zip`;
+  await fs.mkdir(into);
+  fetchPinned(url, file, toolkit.copied);
+  run('unzip', ['-q', file, '-d', into]);
+  await fs.rm(file);
+  console.log(`${toolkit.name} ${toolkit.version}, copied from ${url}`);
+}
+
 for (const source of toolkit.sources) {
   const dir = path.join(sources, source.dir);
+  if (source.hackage) {
+    await fs.mkdir(dir);
+    for (const { name, version, sha256: pin, revision, cabalSha256 } of source.hackage) {
+      const id = `${name}-${version}`;
+      const tarball = path.join(dir, `${id}.tar.gz`);
+      fetchPinned(`https://hackage.haskell.org/package/${id}/${id}.tar.gz`, tarball, { sha256: pin });
+      run('tar', ['-xzf', tarball, '-C', dir]);
+      await fs.rm(tarball);
+      if (revision) {
+        const cabal = path.join(dir, id, `${name}.cabal`);
+        if (!existsSync(cabal)) throw new Error(`${id} has no ${name}.cabal to replace with revision ${revision}.`);
+        fetchPinned(`https://hackage.haskell.org/package/${id}/revision/${revision}.cabal`, cabal, {
+          sha256: cabalSha256,
+        });
+      }
+    }
+    console.log(`${source.hackage.length} Hackage packages`);
+    continue;
+  }
   if (source.swh) {
     await fromArchive(source, dir);
     if (source.deps) await dependencies(source, dir);
@@ -186,6 +238,14 @@ async function download(item) {
 }
 
 for (const item of toolkit.downloads ?? []) await download(item);
+
+// Patches a toolkit's makers applied, from another of its sources.
+for (const source of toolkit.sources.filter((s) => s.patch)) {
+  run('patch', ['-N', '-p1', '-s', '-i', path.join(sources, source.patch)], {
+    cwd: path.join(sources, source.dir),
+  });
+  console.log(`Applied ${source.patch} to ${source.name}`);
+}
 
 const patches = path.join(ROOT, 'patches', id);
 if (existsSync(patches)) {
