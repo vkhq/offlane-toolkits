@@ -83,14 +83,24 @@
       "url": "https://repo1.maven.org/maven2/net/sf/saxon/Saxon-HE/12.8/Saxon-HE-12.8-sources.jar",
       "file": "Saxon-HE-12.8-sources.jar",
       "size": 4754350,
-      "sha256": "995a335a4615132012516122cdfbc4f43db8d50bf5bee20df8a9c5c785fffad5"
+      "sha256": "995a335a4615132012516122cdfbc4f43db8d50bf5bee20df8a9c5c785fffad5",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/net/sf/saxon/Saxon-HE/12.8/Saxon-HE-12.8-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x4C5F68D09D42BA7FAC888DF9A929EA2321FDBF8F",
+        "fingerprint": "4C5F68D09D42BA7FAC888DF9A929EA2321FDBF8F"
+      }
     },
     {
       "name": "Rhino 1.7.15.1, its source",
       "url": "https://repo1.maven.org/maven2/org/mozilla/rhino/1.7.15.1/rhino-1.7.15.1-sources.jar",
       "file": "rhino-1.7.15.1-sources.jar",
       "size": 1012554,
-      "sha256": "bb6c4b860ea690199b5da29789244eba2f82c4ced9e11ffa4f1b23e386161e94"
+      "sha256": "bb6c4b860ea690199b5da29789244eba2f82c4ced9e11ffa4f1b23e386161e94",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/org/mozilla/rhino/1.7.15.1/rhino-1.7.15.1-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0xE9AF5293C334C7C0B583227D2F45F85CDF082E68",
+        "fingerprint": "E9AF5293C334C7C0B583227D2F45F85CDF082E68"
+      }
     },
     {
       "name": "TwelveMonkeys 3.15.2, its licence",
@@ -209,91 +219,156 @@
       "url": "https://repo1.maven.org/maven2/org/verapdf/core/1.30.2/core-1.30.2-sources.jar",
       "file": "verapdf-core-1.30.2-sources.jar",
       "size": 807393,
-      "sha256": "f7f44a9886e9d5c78489db02f1dac2776832326c088253e19f56268cfd294582"
+      "sha256": "f7f44a9886e9d5c78489db02f1dac2776832326c088253e19f56268cfd294582",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/org/verapdf/core/1.30.2/core-1.30.2-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x13DD102B4DD69354D12DE5A83184863278B17FE7",
+        "fingerprint": "13DD102B4DD69354D12DE5A83184863278B17FE7"
+      }
     },
     {
       "name": "veraPDF validation-model 1.30.2, its source",
       "url": "https://repo1.maven.org/maven2/org/verapdf/validation-model/1.30.2/validation-model-1.30.2-sources.jar",
       "file": "verapdf-validation-model-1.30.2-sources.jar",
       "size": 384492,
-      "sha256": "ee110fae5bbc8719260f286eb824d01821d34a275100bc1747a688d4b08f26c3"
+      "sha256": "ee110fae5bbc8719260f286eb824d01821d34a275100bc1747a688d4b08f26c3",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/org/verapdf/validation-model/1.30.2/validation-model-1.30.2-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x13DD102B4DD69354D12DE5A83184863278B17FE7",
+        "fingerprint": "13DD102B4DD69354D12DE5A83184863278B17FE7"
+      }
     },
     {
       "name": "veraPDF feature-reporting 1.30.2, its source",
       "url": "https://repo1.maven.org/maven2/org/verapdf/feature-reporting/1.30.2/feature-reporting-1.30.2-sources.jar",
       "file": "verapdf-feature-reporting-1.30.2-sources.jar",
       "size": 48826,
-      "sha256": "45301d09989bb363aae733b09809500d3fd22305955f1b724e859ed63c0ea6ed"
+      "sha256": "45301d09989bb363aae733b09809500d3fd22305955f1b724e859ed63c0ea6ed",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/org/verapdf/feature-reporting/1.30.2/feature-reporting-1.30.2-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x13DD102B4DD69354D12DE5A83184863278B17FE7",
+        "fingerprint": "13DD102B4DD69354D12DE5A83184863278B17FE7"
+      }
     },
     {
       "name": "veraPDF metadata-fixer 1.30.2, its source",
       "url": "https://repo1.maven.org/maven2/org/verapdf/metadata-fixer/1.30.2/metadata-fixer-1.30.2-sources.jar",
       "file": "verapdf-metadata-fixer-1.30.2-sources.jar",
       "size": 21667,
-      "sha256": "0d2688693ac54667511a6d15cb581178ca7ff7505eb61ac05a1f51dfbeeb7691"
+      "sha256": "0d2688693ac54667511a6d15cb581178ca7ff7505eb61ac05a1f51dfbeeb7691",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/org/verapdf/metadata-fixer/1.30.2/metadata-fixer-1.30.2-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x13DD102B4DD69354D12DE5A83184863278B17FE7",
+        "fingerprint": "13DD102B4DD69354D12DE5A83184863278B17FE7"
+      }
     },
     {
       "name": "veraPDF parser 1.30.2, its source",
       "url": "https://repo1.maven.org/maven2/org/verapdf/parser/1.30.2/parser-1.30.2-sources.jar",
       "file": "verapdf-parser-1.30.2-sources.jar",
       "size": 2212053,
-      "sha256": "99fb4d37bad0e27b470912dcd7553657ff0c6b78e13241628ecd683491210ec3"
+      "sha256": "99fb4d37bad0e27b470912dcd7553657ff0c6b78e13241628ecd683491210ec3",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/org/verapdf/parser/1.30.2/parser-1.30.2-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x13DD102B4DD69354D12DE5A83184863278B17FE7",
+        "fingerprint": "13DD102B4DD69354D12DE5A83184863278B17FE7"
+      }
     },
     {
       "name": "veraPDF pdf-model 1.30.2, its source",
       "url": "https://repo1.maven.org/maven2/org/verapdf/pdf-model/1.30.2/pdf-model-1.30.2-sources.jar",
       "file": "verapdf-pdf-model-1.30.2-sources.jar",
       "size": 355703,
-      "sha256": "9bc4fffa70b0342844a1f6fa59dc5f0a87d622ab9193d5b1ec7be74569841b84"
+      "sha256": "9bc4fffa70b0342844a1f6fa59dc5f0a87d622ab9193d5b1ec7be74569841b84",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/org/verapdf/pdf-model/1.30.2/pdf-model-1.30.2-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x13DD102B4DD69354D12DE5A83184863278B17FE7",
+        "fingerprint": "13DD102B4DD69354D12DE5A83184863278B17FE7"
+      }
     },
     {
       "name": "veraPDF verapdf-xmp-core 1.30.2, its source",
       "url": "https://repo1.maven.org/maven2/org/verapdf/verapdf-xmp-core/1.30.2/verapdf-xmp-core-1.30.2-sources.jar",
       "file": "verapdf-xmp-core-1.30.2-sources.jar",
       "size": 169519,
-      "sha256": "194ab59547414021d2c630850dc246d424cc5b4343cb87cd87c8171f92b8c2f3"
+      "sha256": "194ab59547414021d2c630850dc246d424cc5b4343cb87cd87c8171f92b8c2f3",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/org/verapdf/verapdf-xmp-core/1.30.2/verapdf-xmp-core-1.30.2-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x13DD102B4DD69354D12DE5A83184863278B17FE7",
+        "fingerprint": "13DD102B4DD69354D12DE5A83184863278B17FE7"
+      }
     },
     {
       "name": "JAXB API 2.4.0-b180830.0359, its source",
       "url": "https://repo1.maven.org/maven2/javax/xml/bind/jaxb-api/2.4.0-b180830.0359/jaxb-api-2.4.0-b180830.0359-sources.jar",
       "file": "jaxb-api-2.4.0-b180830.0359-sources.jar",
       "size": 270926,
-      "sha256": "80bf9ccae5e202fd898340ba1e8daf061d3e539d21c6dbd238a4cac919b84f15"
+      "sha256": "80bf9ccae5e202fd898340ba1e8daf061d3e539d21c6dbd238a4cac919b84f15",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/javax/xml/bind/jaxb-api/2.4.0-b180830.0359/jaxb-api-2.4.0-b180830.0359-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x70CD19BFD9F6C330027D6F260315BFB7970A144F",
+        "fingerprint": "70CD19BFD9F6C330027D6F260315BFB7970A144F"
+      }
     },
     {
       "name": "JavaBeans Activation API 1.2.0, its source",
       "url": "https://repo1.maven.org/maven2/javax/activation/javax.activation-api/1.2.0/javax.activation-api-1.2.0-sources.jar",
       "file": "javax.activation-api-1.2.0-sources.jar",
       "size": 78896,
-      "sha256": "d7411fb29089cafa4b77493f10bfb52832cd1976948903d0b039e12b0bd70334"
+      "sha256": "d7411fb29089cafa4b77493f10bfb52832cd1976948903d0b039e12b0bd70334",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/javax/activation/javax.activation-api/1.2.0/javax.activation-api-1.2.0-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x4F7E32D440EF90A83011A8FC6425559C47CC79C4",
+        "fingerprint": "4F7E32D440EF90A83011A8FC6425559C47CC79C4"
+      }
     },
     {
       "name": "istack-commons-runtime 3.0.5, its source",
       "url": "https://repo1.maven.org/maven2/com/sun/istack/istack-commons-runtime/3.0.5/istack-commons-runtime-3.0.5-sources.jar",
       "file": "istack-commons-runtime-3.0.5-sources.jar",
       "size": 36415,
-      "sha256": "92235ba19d5776456a89b469100de2033e838aaeffc69ad98044603b8e8f0ea1"
+      "sha256": "92235ba19d5776456a89b469100de2033e838aaeffc69ad98044603b8e8f0ea1",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/com/sun/istack/istack-commons-runtime/3.0.5/istack-commons-runtime-3.0.5-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0xB38E195D438D44A1A8D2D2203575E1C767076CA8",
+        "fingerprint": "B38E195D438D44A1A8D2D2203575E1C767076CA8"
+      }
     },
     {
       "name": "JAXB core 2.3.0.1 (com.sun.xml.bind), its source",
       "url": "https://repo1.maven.org/maven2/com/sun/xml/bind/jaxb-core/2.3.0.1/jaxb-core-2.3.0.1-sources.jar",
       "file": "com.sun.xml.bind-jaxb-core-2.3.0.1-sources.jar",
       "size": 345974,
-      "sha256": "d628f0d4d24e5a89842a81533da9f5eb4dd7c9bd5e2321c3ded3785e3f28a65f"
+      "sha256": "d628f0d4d24e5a89842a81533da9f5eb4dd7c9bd5e2321c3ded3785e3f28a65f",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/com/sun/xml/bind/jaxb-core/2.3.0.1/jaxb-core-2.3.0.1-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x70CD19BFD9F6C330027D6F260315BFB7970A144F",
+        "fingerprint": "70CD19BFD9F6C330027D6F260315BFB7970A144F"
+      }
     },
     {
       "name": "JAXB core 2.3.0.1 (org.glassfish.jaxb), its source",
       "url": "https://repo1.maven.org/maven2/org/glassfish/jaxb/jaxb-core/2.3.0.1/jaxb-core-2.3.0.1-sources.jar",
       "file": "org.glassfish.jaxb-jaxb-core-2.3.0.1-sources.jar",
       "size": 208773,
-      "sha256": "c3b2ac8a47dc81dbb99818283c23e83e63fc6dccb01ee3062437b46614f4e11f"
+      "sha256": "c3b2ac8a47dc81dbb99818283c23e83e63fc6dccb01ee3062437b46614f4e11f",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/org/glassfish/jaxb/jaxb-core/2.3.0.1/jaxb-core-2.3.0.1-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x70CD19BFD9F6C330027D6F260315BFB7970A144F",
+        "fingerprint": "70CD19BFD9F6C330027D6F260315BFB7970A144F"
+      }
     },
     {
       "name": "TXW2 2.3.0.1, its source",
       "url": "https://repo1.maven.org/maven2/org/glassfish/jaxb/txw2/2.3.0.1/txw2-2.3.0.1-sources.jar",
       "file": "txw2-2.3.0.1-sources.jar",
       "size": 99273,
-      "sha256": "7815dad139de674d13fa73af7ae70dfee1db3b4d631f2d2596416ff2ba883cd3"
+      "sha256": "7815dad139de674d13fa73af7ae70dfee1db3b4d631f2d2596416ff2ba883cd3",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/org/glassfish/jaxb/txw2/2.3.0.1/txw2-2.3.0.1-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x70CD19BFD9F6C330027D6F260315BFB7970A144F",
+        "fingerprint": "70CD19BFD9F6C330027D6F260315BFB7970A144F"
+      }
     },
     {
       "name": "stax-utils 20070216, its source (with its licence)",
@@ -301,6 +376,11 @@
       "file": "stax-utils-20070216-sources.jar",
       "size": 157228,
       "sha256": "4b832af3dff0834726e0ce23ff2ef2da68fc6299a731915ffe94ee00f3e90ae3",
+      "signature": {
+        "url": "https://repo1.maven.org/maven2/net/java/dev/stax-utils/stax-utils/20070216/stax-utils-20070216-sources.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x258F94F443A111F7D62FC710A37F1A530878EE29",
+        "fingerprint": "258F94F443A111F7D62FC710A37F1A530878EE29"
+      },
       "unzip": [
         "javanet/staxutils/IndentingXMLStreamWriter.java"
       ]
