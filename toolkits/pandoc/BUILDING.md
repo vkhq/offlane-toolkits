@@ -52,9 +52,24 @@ for 64-bit Intel Linux, where this build runs:
 - alex 3.5.4.2 and happy 2.2, which make Haskell code from grammars for
   some packages (toml-parser, for one) while they build. pandoc's makers
   have them from their Nix shell; `build.sh` builds them for Linux from
-  the versions in cabal's plan (`sources/hackage-plan/`), with the GHC for
-  Linux it finds (the runner's, or Ubuntu's `ghc` package). The code they
-  write comes from their own templates, in those sources.
+  the versions in cabal's plan (`sources/hackage-plan/`), with GHC 9.6.7
+  for 64-bit Intel Linux as GHC's makers publish it on
+  downloads.haskell.org (`sources/downloads/ghc-linux.tar.xz`, its source
+  beside it as `ghc-linux-source.tar.xz`). The code they write comes from
+  their own templates, in those sources; nothing that GHC compiles is in
+  `pandoc.wasm`.
+
+Each tool taken as its makers publish it is pinned by size and SHA-256.
+Where its makers sign a list of checksums, `fetch-sources.mjs` also checks
+that list's signature against their key, whose fingerprint is pinned, and
+that the list gives the file the pinned SHA-256: GHC 9.6.7 and its source
+(downloads.haskell.org's `SHA256SUMS`), cabal-install (the same, for
+cabal-install 3.14.2.0) and Node.js's source (nodejs.org's
+`SHASUMS256.txt`). The lists and their signatures are kept beside the
+files, in the source archive. haskell-wasm's own builds (GHC for
+WebAssembly, wasi-sdk, libffi, binaryen and its static Node.js) are
+published with no signature: they are pinned by size and SHA-256, as
+ghc-wasm-meta pins them.
 
 `build.sh` installs them as ghc-wasm-meta's `setup.sh` does, with the same
 settings, in the build folder.
@@ -126,7 +141,8 @@ in `syntax.json`, with its licence, and in the release's
 ## Building it again
 
 From the source archive, on 64-bit Intel Linux with Node.js 24 or later
-and a GHC for Linux (for alex and happy):
+and GMP's library for building against (Ubuntu's `libgmp-dev`), which
+GHC links alex and happy with:
 put `sources/` at `work/pandoc/sources/` and run
 
 ```sh
@@ -150,5 +166,8 @@ than use haskell-wasm's builds of it:
   are ordinary Hackage packages;
 - which of these ghc-wasm-meta chose (`sources/ghc-wasm-meta`).
 
-Not in it: the Linux GHC that builds alex and happy (the runner's, or
-Ubuntu's `ghc` package), and the systems haskell-wasm built its tools on.
+- GHC 9.6.7, which builds alex and happy, as published and as its source
+  (`sources/downloads/ghc-linux.tar.xz` and `ghc-linux-source.tar.xz`).
+
+Not in it: the systems GHC's makers and haskell-wasm built their tools on,
+and the C compiler and GMP of the Linux machine that builds.

@@ -26,10 +26,10 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 
 import { ROOT, dirs, read, readToolkit, run } from './lib.mjs';
+import { checkSignature, listedSha256 } from './signed.mjs';
 
 const id = process.argv[2];
 const toolkit = readToolkit(id);
@@ -171,8 +171,9 @@ for (const source of toolkit.sources) {
  * Files a toolkit takes as their makers publish them ("downloads"): each
  * into sources/downloads/, checked against its pinned size and SHA-256.
  * One with a "signature" is also checked against its makers' key, fetched
- * from "key" and accepted only if it is the pinned fingerprint. "unzip"
- * takes files out of a zip, beside it, into <file>.d/.
+ * from "key" and accepted only if it is the pinned fingerprint; one with
+ * "checksums", against its makers' signed list of checksums, the same way.
+ * "unzip" takes files out of a zip, beside it, into <file>.d/.
  */
 async function download(item) {
   const into = path.join(sources, 'downloads');
@@ -189,32 +190,41 @@ async function download(item) {
   if (bytes.length !== item.size || sum !== item.sha256) {
     throw new Error(`${item.file} is ${bytes.length} bytes with SHA-256 ${sum}, not the pinned ${item.size} and ${item.sha256}.`);
   }
+  // Fetches a key as published, into a folder of its own.
+  const withKey = async (key, use) => {
+    const dir = await fs.mkdtemp(path.join(into, '.key-'));
+    try {
+      const keyFile = path.join(dir, 'key.asc');
+      fetchTo(keyFile, key);
+      return await use(keyFile);
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  };
   if (item.signature) {
     const { url, key, fingerprint } = item.signature;
-    // A short path of its own: gpg's sockets can't be deep in a folder on a
-    // Mac, and gpgv, which checks the signature, needs none.
-    const home = await fs.mkdtemp(path.join(os.tmpdir(), 'gnupg-'));
-    try {
-      const keyFile = path.join(home, 'key.asc');
-      fetchTo(keyFile, key);
-      const gpg = ['--homedir', home, '--batch', '--no-tty', '--no-autostart'];
-      const prints = read('gpg', [...gpg, '--with-colons', '--show-keys', keyFile]).split('\n')
-        .filter((l) => l.startsWith('fpr:')).map((l) => l.split(':')[9]);
-      if (!prints.includes(fingerprint)) throw new Error(`The key for ${item.file} isn't the pinned ${fingerprint}.`);
-      const keyring = path.join(home, 'key.gpg');
-      run('gpg', [...gpg, '--yes', '-o', keyring, '--dearmor', keyFile]);
-      fetchTo(`${file}.sig`, url);
-      // Good only if the signature is valid and made by the pinned key (or
-      // one of its subkeys, which --status-fd names by their primary key).
-      const status = spawnSync('gpgv', ['--keyring', keyring, '--status-fd', '1', `${file}.sig`, file], { encoding: 'utf8' });
-      const valid = status.stdout.split('\n').find((l) => l.startsWith('[GNUPG:] VALIDSIG '));
-      if (status.status !== 0 || !valid || valid.split(' ').at(-1) !== fingerprint) {
-        throw new Error(`${item.file}'s signature isn't good, or isn't by ${fingerprint}: ${status.stderr}`);
-      }
-      console.log(`  signature by ${fingerprint}: good`);
-    } finally {
-      await fs.rm(home, { recursive: true, force: true });
+    fetchTo(`${file}.sig`, url);
+    await withKey(key, (keyFile) =>
+      checkSignature({ file, signature: `${file}.sig`, keyFile, fingerprint, what: item.file }));
+    console.log(`  signature by ${fingerprint}: good`);
+  }
+  // A file its makers list in a signed list of checksums ("checksums":
+  // SHA256SUMS, SHASUMS256.txt): the list's signature must be good and by
+  // the pinned key, and the list must give the file, by its name there,
+  // the SHA-256 pinned above. The list and its signature are kept beside
+  // it, so the source archive carries them.
+  if (item.checksums) {
+    const { url, name, signature } = item.checksums;
+    const list = `${file}.sums`;
+    fetchTo(list, url);
+    fetchTo(`${list}.sig`, signature.url);
+    await withKey(signature.key, (keyFile) =>
+      checkSignature({ file: list, signature: `${list}.sig`, keyFile, fingerprint: signature.fingerprint, what: url }));
+    const listed = listedSha256(readFileSync(list, 'utf8'), name);
+    if (listed !== item.sha256) {
+      throw new Error(`${url}, signed by ${signature.fingerprint}, gives ${name} SHA-256 ${listed}, not the pinned ${item.sha256}.`);
     }
+    console.log(`  in ${url}, signed by ${signature.fingerprint}: good`);
   }
   for (const member of item.unzip ?? []) {
     const to = path.join(into, `${item.file}.d`);

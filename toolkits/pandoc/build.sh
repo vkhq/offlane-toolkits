@@ -19,6 +19,17 @@ set -euo pipefail
   exit 1
 }
 DL="$SOURCES/downloads"
+# The PATH this started with: the tools for Linux below use it, not the
+# WebAssembly toolchain's.
+LINUX_PATH="$PATH"
+# Runs a command for Linux, without the WebAssembly toolchain's compilers,
+# flags and PATH set below.
+for_linux() {
+  env -u CC -u CXX -u LD -u AR -u NM -u RANLIB -u OBJCOPY -u OBJDUMP -u SIZE -u STRINGS -u STRIP \
+    -u CC_FOR_BUILD -u LLC -u OPT \
+    -u CONF_CC_OPTS_STAGE1 -u CONF_CC_OPTS_STAGE2 -u CONF_CXX_OPTS_STAGE1 -u CONF_CXX_OPTS_STAGE2 \
+    -u CONF_GCC_LINKER_OPTS_STAGE1 -u CONF_GCC_LINKER_OPTS_STAGE2 PATH="$LINUX_PATH" "$@"
+}
 TOOLS="$BUILD/toolchain"
 rm -rf "$BUILD"
 mkdir -p "$TOOLS" "$STAGE"
@@ -100,12 +111,21 @@ library-for-ghci: False
 EOF
 # alex and happy, which make Haskell code from grammars while building (in
 # pandoc's own build they come with its Nix shell): built for this Linux,
-# from the versions cabal's plan names, with the Linux GHC on the PATH.
-command -v ghc >/dev/null || { echo "Building alex and happy needs a GHC for Linux (ghc)." >&2; exit 1; }
+# from the versions cabal's plan names, with GHC 9.6.7 for Linux as GHC's
+# makers publish it (sources/downloads/ghc-linux.tar.xz, its checksum
+# signed by them), installed in the build folder. Nothing it compiles is
+# in pandoc.wasm.
+mkdir -p "$BUILD/unpack/ghc-linux"
+tar -xJf "$DL/ghc-linux.tar.xz" -C "$BUILD/unpack/ghc-linux" --no-same-owner --strip-components=1
+(cd "$BUILD/unpack/ghc-linux" &&
+  for_linux ./configure --prefix="$TOOLS/ghc-linux" >/dev/null &&
+  for_linux make install >/dev/null)
+rm -rf "$BUILD/unpack"
+"$TOOLS/ghc-linux/bin/ghc" --version
 command cabal update
-command cabal install --ignore-project --with-compiler=ghc --install-method=copy \
-  --installdir="$TOOLS/native/bin" --constraint='alex ==3.5.4.2' --constraint='happy ==2.2' \
-  alex happy
+for_linux "$TOOLS/cabal/bin/cabal" install --ignore-project --with-compiler="$TOOLS/ghc-linux/bin/ghc" \
+  --install-method=copy --installdir="$TOOLS/native/bin" \
+  --constraint='alex ==3.5.4.2' --constraint='happy ==2.2' alex happy
 export PATH="$TOOLS/native/bin:$PATH"
 alex --version
 happy --version | head -1

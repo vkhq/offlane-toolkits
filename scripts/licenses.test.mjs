@@ -9,7 +9,9 @@ import test from 'node:test';
 
 import { ROOT, readToolkit } from './lib.mjs';
 import {
+  ALLOWED,
   NONE_STATED,
+  PANDOC,
   RELINKABLE,
   allowed,
   definitionNotices,
@@ -325,6 +327,53 @@ test('the licences of what is inside pandoc are allowed there only', () => {
     // The LGPL 2.1 is also allowed in a program to relink: its own rule.
     if (!RELINKABLE.has(expression)) assert.equal(allowed(expression, true), false, expression);
   }
+});
+
+test('the pandoc exception names exactly the licences pandoc holds beyond the general list', () => {
+  const list = JSON.parse(readFileSync(path.join(ROOT, pandoc.cabal.definitions), 'utf8'));
+  // Each licence an expression names, "X WITH Y" as one.
+  const terms = (expression) =>
+    licenseIds(expression.replace(/(\S+) WITH (\S+)/g, '$1+WITH+$2')).map((id) => id.replace('+WITH+', ' WITH '));
+  const held = new Set([
+    ...pandoc.licenses.flatMap((e) => terms(e.license)),
+    ...list.definitions.flatMap((d) => terms(d.license)),
+  ]);
+  held.delete(NONE_STATED);
+  const beyond = [...held].filter((id) => !ALLOWED.has(id)).sort();
+  // Nothing it holds goes unnamed, and nothing named is unused.
+  assert.deepEqual(beyond, [...PANDOC].sort());
+});
+
+test('pandoc.wasm is passed on under GPL-3.0-or-later because of J, and that is said', () => {
+  const list = JSON.parse(readFileSync(path.join(ROOT, pandoc.cabal.definitions), 'utf8'));
+  const gpl3 = (expression) => licenseIds(expression).includes('GPL-3.0-or-later');
+  // The one part under GPL-3.0-or-later is J's syntax definition.
+  assert.deepEqual(list.definitions.filter((d) => gpl3(d.license)).map((d) => d.file), ['j.xml']);
+  // Its licence's text is shipped for it, and the only other entry under
+  // GPL-3.0-or-later is the program as a whole: no package is.
+  const entries = pandoc.licenses.filter((e) => gpl3(e.license));
+  assert.equal(entries.length, 2);
+  assert.deepEqual(entries[1].definitions, ['GPL-3.0-or-later']);
+  assert.equal(entries[0].parts, undefined);
+  assert.equal(entries[0].definitions, undefined);
+  // The licence list's first line says the program as a whole is passed on
+  // under it, and why; so do the notes and the README.
+  const whole = pandoc.licenses[0];
+  assert.equal(whole.license, 'GPL-3.0-or-later');
+  assert.match(whole.component, /^pandoc\.wasm, as a whole: .*GPL-3\.0-or-later syntax definition it holds \(J\)/);
+  assert.ok(pandoc.notes.some((n) => /pandoc\.wasm, is passed on under the GNU GPL, version 3 or later, because .*J's, is GPL-3\.0-or-later/.test(n)));
+  assert.match(readFileSync(path.join(ROOT, 'README.md'), 'utf8'), /pandoc\.wasm is passed on under GPL-3\.0-or-later because of J/);
+});
+
+test('the 23 syntax definitions in pandoc that state no licence are each marked so', () => {
+  const list = JSON.parse(readFileSync(path.join(ROOT, pandoc.cabal.definitions), 'utf8'));
+  const none = list.definitions.filter((d) => licenseIds(d.license).includes(NONE_STATED)).map((d) => d.file);
+  assert.deepEqual(none, [
+    'ada.xml', 'c.xml', 'coldfusion.xml', 'cs.xml', 'debiancontrol.xml', 'desktop.xml', 'diff.xml', 'dot.xml',
+    'gd-script.xml', 'idl.xml', 'lua.xml', 'matlab.xml', 'noweb.xml', 'objectivec.xml', 'objectivecpp.xml',
+    'opencl.xml', 'pascal.xml', 'php.xml', 'postscript.xml', 'rest.xml', 'sci.xml', 'sgml.xml', 'vhdl.xml',
+  ]);
+  for (const d of list.definitions.filter((x) => none.includes(x.file))) assert.ok(d.why, d.file);
 });
 
 test('everything inside pandoc is accounted for', () => {

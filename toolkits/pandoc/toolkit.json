@@ -272,7 +272,7 @@
     "Its Haskell packages are the ones cabal chose from Hackage at 2026-11-12T02:13:17Z for pandoc's own release build, with pandoc's cabal.project; toolkits/pandoc/cabal.project.freeze pins each, and the six pandoc takes from Git carry pandoc's own patches for WebAssembly.",
     "Changed from pandoc's own build: skylighting, which pandoc highlights code with, leaves out 12 syntax definitions whose licences Offlane can't pass on (patches/pandoc/): SystemVerilog (GPL-3.0-or-later); R (“GPL v2”, which may mean version 2 only); Jira and MediaWiki (the GNU Free Documentation License); Eiffel, JavaScript, Makefile, Pike, Python, SQL (MySQL), SQL (PostgreSQL) and Verilog (no licence stated anywhere). Code blocks in those languages are converted without syntax colouring; so is code in another language that embeds one of them (HTML with a script, LaTeX with a code environment in one of them, Markdown with a Python block), with pandoc’s warning that it could not highlight it. The licence check stops if pandoc.wasm still holds any of them.",
     "pandoc is licensed under the GNU GPL, version 2 or later; the program as shipped, pandoc.wasm, is passed on under the GNU GPL, version 3 or later, because one syntax definition skylighting compiles in, J's, is GPL-3.0-or-later; every other part that states a licence is under one that lets it be passed on under GPL-3.0-or-later (LGPL parts are carried under the GPL; some syntax definitions state no licence: see below). It is a program of its own, run as one, and nothing links it.",
-    "Each of the 183 syntax definitions left is listed in licenses/SYNTAX.md with its licence, where it came from and its notices (toolkits/pandoc/syntax.json). 22 of them, from KDE’s syntax-highlighting, have no licence attribute and state no licence anywhere: they state none themselves, and KDE’s repository, at the commit each came from, grants none to them (no REUSE.toml, .reuse/dep5, .license file or licence note covers its syntax definitions; its README only asks that contributions be licensed under MIT). They are listed as no licence stated anywhere, not given one: ada, c, coldfusion, cs, debiancontrol, desktop, diff, dot, idl, lua, matlab, noweb, objectivec, objectivecpp, opencl, pascal, php, postscript, rest, sci, sgml, vhdl. In gd-script, only the additions its header names are under MIT; the rest has no licence stated anywhere.",
+    "Each of the 183 syntax definitions left is listed in licenses/SYNTAX.md with its licence, where it came from and its notices (toolkits/pandoc/syntax.json). 22 of them, from KDE’s syntax-highlighting, have no licence attribute and state no licence anywhere: they state none themselves, and KDE’s repository, at the commit each came from, grants none to them (no REUSE.toml, .reuse/dep5, .license file or licence note covers its syntax definitions; its README only asks that contributions be licensed under MIT). They are listed as no licence stated anywhere, not given one: ada, c, coldfusion, cs, debiancontrol, desktop, diff, dot, idl, lua, matlab, noweb, objectivec, objectivecpp, opencl, pascal, php, postscript, rest, sci, sgml, vhdl. In gd-script, only the additions its header names are under MIT; the rest has no licence stated anywhere. So 23 of the definitions left state no licence; only the 12 taken out were removed for their licences.",
     "Runs in Node.js 24 and later, and in Electron 44 (its Node.js 24.23.0). Not in Node.js 22, which loads it but crashes on some documents, or Node.js 20 and earlier, whose WebAssembly lacks the exception handling it uses.",
     "No network features: pandoc.wasm is built without HTTP, and sees only the folder it is given."
   ],
@@ -303,7 +303,16 @@
       "url": "https://downloads.haskell.org/cabal/cabal-install-3.14.2.0/cabal-install-3.14.2.0-x86_64-linux-alpine3_18.tar.xz",
       "file": "cabal.tar.xz",
       "size": 8648708,
-      "sha256": "7f7d7819e71dd198f47b108ce8d8a1450f38ea705f334c2e63e4d6301dc41319"
+      "sha256": "7f7d7819e71dd198f47b108ce8d8a1450f38ea705f334c2e63e4d6301dc41319",
+      "checksums": {
+        "url": "https://downloads.haskell.org/cabal/cabal-install-3.14.2.0/SHA256SUMS",
+        "name": "cabal-install-3.14.2.0-x86_64-linux-alpine3_18.tar.xz",
+        "signature": {
+          "url": "https://downloads.haskell.org/cabal/cabal-install-3.14.2.0/SHA256SUMS.sig",
+          "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0xE9EC5616017C3EE26B33468CCE1ED8AE0B011D8C",
+          "fingerprint": "E9EC5616017C3EE26B33468CCE1ED8AE0B011D8C"
+        }
+      }
     },
     {
       "name": "binaryen version 133 (wasm-opt), for 64-bit Intel Linux (a build tool)",
@@ -324,7 +333,48 @@
       "url": "https://nodejs.org/dist/v26.10.0/node-v26.10.0.tar.xz",
       "file": "nodejs-source.tar.xz",
       "size": 62055788,
-      "sha256": "7b3a546d33cb7e15a43bdd7a57e0be5d5fd5ffc553e6e4c120033e66f0ba20c5"
+      "sha256": "7b3a546d33cb7e15a43bdd7a57e0be5d5fd5ffc553e6e4c120033e66f0ba20c5",
+      "checksums": {
+        "url": "https://nodejs.org/dist/v26.10.0/SHASUMS256.txt",
+        "name": "node-v26.10.0.tar.xz",
+        "signature": {
+          "url": "https://nodejs.org/dist/v26.10.0/SHASUMS256.txt.sig",
+          "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x5BE8A3F6C8A5C01D106C0AD820B1A390B168D356",
+          "fingerprint": "5BE8A3F6C8A5C01D106C0AD820B1A390B168D356"
+        }
+      }
+    },
+    {
+      "name": "GHC 9.6.7 for 64-bit Intel Linux, which builds alex and happy, the grammar tools some packages need while they build (a build tool)",
+      "url": "https://downloads.haskell.org/ghc/9.6.7/ghc-9.6.7-x86_64-ubuntu22_04-linux.tar.xz",
+      "file": "ghc-linux.tar.xz",
+      "size": 212608696,
+      "sha256": "a1fa8c17692b229e3cb46515750f621e52d8914be999b61b50cb0b244eb03e6a",
+      "checksums": {
+        "url": "https://downloads.haskell.org/ghc/9.6.7/SHA256SUMS",
+        "name": "./ghc-9.6.7-x86_64-ubuntu22_04-linux.tar.xz",
+        "signature": {
+          "url": "https://downloads.haskell.org/ghc/9.6.7/SHA256SUMS.sig",
+          "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x8C961469C8FDC968718D6245AC7DE836C5DF907D",
+          "fingerprint": "8C961469C8FDC968718D6245AC7DE836C5DF907D"
+        }
+      }
+    },
+    {
+      "name": "GHC 9.6.7 source, which the GHC for Linux above was built from",
+      "url": "https://downloads.haskell.org/ghc/9.6.7/ghc-9.6.7-src.tar.xz",
+      "file": "ghc-linux-source.tar.xz",
+      "size": 31770824,
+      "sha256": "d053bf6ce1d588a75cfe8c9316269486e9d8fb89dcdf6fd92836fa2e3df61305",
+      "checksums": {
+        "url": "https://downloads.haskell.org/ghc/9.6.7/SHA256SUMS",
+        "name": "./ghc-9.6.7-src.tar.xz",
+        "signature": {
+          "url": "https://downloads.haskell.org/ghc/9.6.7/SHA256SUMS.sig",
+          "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x8C961469C8FDC968718D6245AC7DE836C5DF907D",
+          "fingerprint": "8C961469C8FDC968718D6245AC7DE836C5DF907D"
+        }
+      }
     }
   ],
   "sources": [
