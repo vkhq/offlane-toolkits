@@ -14,8 +14,9 @@
 //      to a port listening on this Mac, and a name lookup), while the same
 //      Java unconfined gets through. The port sees no connection from any
 //      conversion.
-//   5. java signed with the hardened runtime runs with allow-jit alone,
-//      and not without it.
+//   5. java signed with the hardened runtime converts with allow-jit alone
+//      (signed ad hoc here; without it is logged, as an ad hoc signature
+//      isn't held to the rule), beside the entitlements Temurin signs it with.
 //
 // Each check's time and Java's peak memory go into the log and
 // work/documents/check-log.md (and the job's summary on GitHub).
@@ -222,9 +223,19 @@ for (const [from, to, part] of [
 }
 server.close();
 
-// 5. java with the hardened runtime: allow-jit alone is enough, and needed.
+// 5. java with the hardened runtime: allow-jit alone is enough. Whether it
+// is also needed can't be shown here: a Mac doesn't hold an ad hoc signature
+// to that rule, so java without it is logged, not judged. What the
+// entitlement rests on is logged beside it: the one java's makers sign it
+// with.
 {
   const entitlements = path.join(HERE, 'java.entitlements');
+  const theirs = path.join(BUILD, 'jdk', 'jdk-25.0.5.1+2/Contents/Home/bin/java');
+  if (fs.existsSync(theirs)) {
+    const shown = spawnSync('codesign', ['-d', '--entitlements', '-', '--xml', theirs], { encoding: 'utf8' });
+    const keys = [...(shown.stdout ?? '').matchAll(/<key>([^<]+)<\/key>/g)].map((m) => m[1]);
+    record('java as Temurin signs it: its entitlements', true, { note: keys.join(', ') || 'none' });
+  }
   for (const [what, withJit] of [['with allow-jit alone', true], ['without it', false]]) {
     const copy = path.join(WORK, withJit ? 'hardened' : 'hardened-no-jit');
     spawnSync('ditto', [path.join(STAGE, 'runtime'), path.join(copy, 'runtime')]);
@@ -252,9 +263,10 @@ server.close();
       '--fonts', path.join(STAGE, 'fonts'), '--no-system-fonts',
     ], { limit: 120 });
     const works = result.code === 0 && pages(out) > 0;
-    record(`java, hardened runtime ${what}: ${withJit ? 'converts' : 'can’t run'}`, withJit ? works : !works, {
+    const flags = spawnSync('codesign', ['-dv', path.join(copy, 'runtime/bin/java')], { encoding: 'utf8' }).stderr.match(/flags=\S+/)?.[0] ?? '';
+    record(`java, signed ad hoc with the hardened runtime ${what}${withJit ? ': converts' : ' (logged only)'}`, withJit ? works : true, {
       seconds: result.seconds,
-      note: works ? 'converted' : `exit ${result.code}: ${(result.err.trim().split('\n')[0] ?? '').slice(0, 160)}`,
+      note: `${flags}; ${works ? 'converted' : `exit ${result.code}: ${(result.err.trim().split('\n')[0] ?? '').slice(0, 160)}`}`,
     });
   }
 }

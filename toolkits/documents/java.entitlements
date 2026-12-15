@@ -10,7 +10,10 @@
   silicon makes no executable memory without MAP_JIT), not
   disable-library-validation (every library it loads is in this toolkit,
   signed with the same identity), not allow-dyld-environment-variables.
-  check.sh shows java failing without it and working with it alone.
+  check.sh shows java working with it alone, under the hardened runtime
+  (signed ad hoc, which a Mac doesn't hold to the rule, so it can't show
+  java failing without it), and logs the entitlements Temurin signs java
+  with.
 -->
 <plist version="1.0">
 <dict>

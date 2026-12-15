@@ -139,9 +139,11 @@ async function download(item) {
   const into = path.join(sources, 'downloads');
   await fs.mkdir(into, { recursive: true });
   const file = path.join(into, item.file);
-  // Package hosts refuse a burst of requests for a while (429): curl waits
-  // as they ask, or longer each time, before it gives up.
-  const fetchTo = (to, url) => run('curl', ['-fsSL', '--retry', '8', '-o', to, url]);
+  // Package hosts refuse a burst of requests for a while (429), and their
+  // caches now and then answer 404 for a file they hold: curl tries again,
+  // waiting longer each time, before it gives up. What it gets is checked
+  // against the pins all the same.
+  const fetchTo = (to, url) => run('curl', ['-fsSL', '--retry', '8', '--retry-all-errors', '-o', to, url]);
   fetchTo(file, item.url);
   const bytes = readFileSync(file);
   const sum = createHash('sha256').update(bytes).digest('hex');
