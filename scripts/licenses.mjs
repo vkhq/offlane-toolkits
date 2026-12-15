@@ -15,12 +15,17 @@
 //      licence (--update-notices rewrites the file, for that review);
 //   4. every NOTICE file above a compiled file is listed, as Apache-2.0
 //      asks;
-//   5. LGPL code is only in a toolkit made for it (see RELINKABLE).
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+//   5. LGPL code is only in a toolkit made for it (see RELINKABLE);
+//   6. a Java runtime only as RUNTIME_LICENSES says, with every notice in
+//      it reviewed; fonts only under a font licence;
+//   7. every file in a Java archive belongs to a known, allowed library
+//      (toolkit.json's "jar"; CDDL-1.1 only as JAR_LICENSES says), whose
+//      licence texts are all shipped.
+import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { ROOT, dirs, readToolkit } from './lib.mjs';
+import { ROOT, dirs, machO, read, readToolkit } from './lib.mjs';
 
 /** The licences Offlane accepts in what it downloads: permissive ones and
  *  MPL-2.0, which the app (GPL-3.0-or-later) may sit beside. Never a
@@ -69,17 +74,203 @@ export const mayRelink = (toolkit) =>
   Boolean(toolkit.relink) &&
   toolkit.files.every((file) => file.startsWith('bin/'));
 
-/** True when an SPDX expression ("A OR B", "A AND B") is allowed;
- *  `relink`, in a toolkit that may hold RELINKABLE code. */
-export function allowed(expression, relink = false) {
-  if (expression.includes(' OR ')) {
-    return expression.split(' OR ').some((part) => allowed(part.trim(), relink));
+/**
+ * A Java runtime's licence, accepted only for the runtime itself: shipped
+ * as a program of its own, in a folder of its own, in a toolkit named in
+ * RUNTIME_TOOLKITS, and never linked into anything. Its toolkit.json entry
+ * says which folder ("runtime") and covers no compiled file; every notice
+ * in that folder's legal/ is listed ("reviewed"); and on a Mac no program
+ * or library outside the folder may link to anything but macOS. GPL code
+ * anywhere else is still refused.
+ */
+export const RUNTIME_LICENSES = new Set(['GPL-2.0-only WITH Classpath-exception-2.0']);
+export const RUNTIME_TOOLKITS = new Set(['documents']);
+
+/** Licences accepted for font files only (.ttf, .otf, .ttc): never code. */
+export const FONT_LICENSES = new Set(['OFL-1.1']);
+const FONT_FILE = /\.(ttf|otf|ttc)$/i;
+
+/**
+ * Licences accepted only for a library inside a Java archive (toolkit.json's
+ * "jar"), and only in a toolkit named in JAR_TOOLKITS: never for compiled
+ * code, a program or a library of its own. CDDL-1.1 asks that the source of
+ * what it covers be available to whoever gets the binary, and its text go
+ * with it: both are shipped (the source in the source archive, the text in
+ * licenses/jar/). The jar is Stirling Office Convert's, whose PDF/A part
+ * uses JAXB, JavaBeans Activation and istack-commons.
+ */
+export const JAR_LICENSES = new Set(['CDDL-1.1']);
+export const JAR_TOOLKITS = new Set(['documents']);
+
+/** True when an SPDX expression is allowed: OR takes any allowed choice,
+ *  AND needs every part, AND binds tighter than OR, and parentheses group.
+ *  `relink`: in a toolkit that may hold RELINKABLE code; `runtime`: for a
+ *  Java runtime as RUNTIME_LICENSES says; `fonts`: for font files only;
+ *  `jar`: for a library in a Java archive as JAR_LICENSES says. (A boolean
+ *  is `relink`, as before.) An expression that doesn't parse isn't. */
+export function allowed(expression, context = {}) {
+  const { relink = false, runtime = false, fonts = false, jar = false } =
+    typeof context === 'boolean' ? { relink: context } : context;
+  const known = (id) =>
+    ALLOWED.has(id) ||
+    (relink && RELINKABLE.has(id)) ||
+    (runtime && RUNTIME_LICENSES.has(id)) ||
+    (fonts && FONT_LICENSES.has(id)) ||
+    (jar && JAR_LICENSES.has(id));
+  const tokens = String(expression).match(/\(|\)|[^\s()]+/g) ?? [];
+  let at = 0;
+  const peek = () => tokens[at];
+  function any() {
+    let ok = every();
+    while (peek() === 'OR') {
+      at++;
+      ok = every() || ok;
+    }
+    return ok;
   }
-  if (expression.includes(' AND ')) {
-    return expression.split(' AND ').every((part) => allowed(part.trim(), relink));
+  function every() {
+    let ok = one();
+    while (peek() === 'AND') {
+      at++;
+      ok = one() && ok;
+    }
+    return ok;
   }
-  const id = expression.replace(/^\(|\)$/g, '').trim();
-  return ALLOWED.has(id) || (relink && RELINKABLE.has(id));
+  function one() {
+    const token = tokens[at++];
+    if (token === '(') {
+      const ok = any();
+      if (tokens[at++] !== ')') throw new Error('unbalanced');
+      return ok;
+    }
+    if (!token || ['(', ')', 'AND', 'OR', 'WITH'].includes(token)) throw new Error('no licence');
+    if (peek() === 'WITH') {
+      at++;
+      const exception = tokens[at++];
+      if (!exception || ['(', ')', 'AND', 'OR', 'WITH'].includes(exception)) throw new Error('no exception');
+      return known(`${token} WITH ${exception}`);
+    }
+    return known(token);
+  }
+  try {
+    const ok = any();
+    return at === tokens.length && ok;
+  } catch {
+    return false;
+  }
+}
+
+/** What a toolkit.json licence entry may be allowed under, from what it
+ *  says it is and which toolkit it is in. */
+export function entryContext(toolkit, entry) {
+  return {
+    relink: mayRelink(toolkit),
+    runtime:
+      RUNTIME_TOOLKITS.has(toolkit.id) &&
+      typeof entry.runtime === 'string' &&
+      /^[a-z][a-z0-9-]*$/.test(entry.runtime) &&
+      !entry.covers,
+    fonts:
+      Array.isArray(entry.fonts) &&
+      entry.fonts.length > 0 &&
+      entry.fonts.every((file) => FONT_FILE.test(file)) &&
+      !entry.covers,
+  };
+}
+
+/**
+ * Checks what is inside a Java archive against toolkit.json's "jar":
+ * every file in it must belong to a library listed there, whose licence is
+ * allowed; every library's Maven description in the archive
+ * (META-INF/maven/<group>/<artifact>/pom.properties) must be listed, at
+ * its version; and every licence or notice file in it must be shipped by a
+ * library. A library under a font licence may hold only fonts. Nothing in
+ * a jar may be under the runtime's licence or a relinkable one: a jar is
+ * linked into the program that loads it. JAR_LICENSES are allowed only in
+ * the jar of a toolkit in JAR_TOOLKITS.
+ *
+ *   entries: every file name in the archive; poms: Map of
+ *   "<group>:<artifact>" to the version its pom.properties says;
+ *   toolkitId: the toolkit the jar is in.
+ *   Returns { problems, owners: Map of file name to library }.
+ */
+export function jarProblems(spec, entries, poms, toolkitId = '') {
+  const jarLicences = JAR_TOOLKITS.has(toolkitId);
+  const problems = [];
+  const libraries = spec.libraries.map((library) => ({
+    library,
+    take: (library.paths ?? []).filter((g) => !g.startsWith('!')).map(globToRegExp),
+    leave: (library.paths ?? []).filter((g) => g.startsWith('!')).map((g) => globToRegExp(g.slice(1))),
+    maven: new Map((library.maven ?? []).map((gav) => {
+      const [group, artifact, version] = gav.split(':');
+      return [`${group}:${artifact}`, version];
+    })),
+    texts: new Set(library.texts ?? []),
+  }));
+  for (const { library } of libraries) {
+    const fonts = (library.paths ?? []).length > 0 && library.paths.every((p) => p.startsWith('!') || FONT_FILE.test(p));
+    if (!allowed(library.license, { fonts, jar: jarLicences })) {
+      problems.push(`${library.component}, in the jar: ${library.license} isn’t a licence Offlane allows there.`);
+    }
+    if (!library.source) problems.push(`${library.component}, in the jar: say where its licence was settled ("source").`);
+  }
+  // Each library's Maven description, at the version listed.
+  for (const [ga, version] of poms) {
+    const owner = libraries.find((l) => l.maven.has(ga));
+    if (!owner) problems.push(`The jar holds ${ga} ${version}, which no library in toolkit.json lists.`);
+    else if (owner.maven.get(ga) !== version) {
+      problems.push(`The jar holds ${ga} ${version}, not the ${owner.maven.get(ga)} toolkit.json lists.`);
+    }
+  }
+  for (const { library, maven } of libraries) {
+    for (const ga of maven.keys()) {
+      if (!poms.has(ga)) problems.push(`${library.component} lists ${ga}, which the jar doesn’t hold.`);
+    }
+  }
+  const owners = new Map();
+  const isNotice = (name) =>
+    /(^|\/)[^/]*(licen[cs]e|notice|copying)[^/]*$/i.test(name) && !name.endsWith('.class') && !name.endsWith('.xsb');
+  for (const name of entries) {
+    if (name.endsWith('/')) continue;
+    const maven = name.match(/^META-INF\/maven\/([^/]+)\/([^/]+)\/pom\.(properties|xml)$/);
+    const owner =
+      (maven && libraries.find((l) => l.maven.has(`${maven[1]}:${maven[2]}`))) ||
+      libraries.find((l) => l.texts.has(name)) ||
+      libraries.find(({ take, leave }) => take.some((p) => p.test(name)) && !leave.some((p) => p.test(name)));
+    if (!owner) {
+      problems.push(`${name}, in the jar, belongs to no library in toolkit.json.`);
+      continue;
+    }
+    owners.set(name, owner.library);
+    if (isNotice(name) && !owner.texts.has(name)) {
+      problems.push(`${name}, in the jar, is a licence or notice that isn’t shipped: list it in a library’s "texts".`);
+    }
+  }
+  const owning = new Set(owners.values());
+  for (const { library, texts } of libraries) {
+    if (!owning.has(library)) problems.push(`${library.component} is listed for the jar, but nothing in it is theirs.`);
+    for (const text of texts) {
+      if (!entries.includes(text)) problems.push(`${library.component}: ${text} isn’t in the jar.`);
+    }
+    if (texts.size === 0 && !(library.files ?? []).length) {
+      problems.push(`${library.component}, in the jar: its licence’s text isn’t in the jar, so name it ("files").`);
+    }
+  }
+  return { problems, owners };
+}
+
+/** The runtime's legal/ notices not listed in its entry's "reviewed", and
+ *  those listed that it no longer has. */
+export function runtimeProblems(entry, legalFiles) {
+  const problems = [];
+  const reviewed = new Set(entry.reviewed ?? []);
+  for (const file of legalFiles) {
+    if (!reviewed.has(file)) problems.push(`A notice in the Java runtime no one has reviewed: ${entry.runtime}/legal/${file}`);
+  }
+  for (const file of reviewed) {
+    if (!legalFiles.includes(file)) problems.push(`${entry.runtime}/legal/${file} is listed but the runtime doesn’t have it.`);
+  }
+  return problems;
 }
 
 /** A glob ("a/**", "a/*.h") as a regular expression. */
@@ -122,6 +313,12 @@ export function noticeLines(text) {
   return found;
 }
 
+/** Every file under `dir`, relative to it. */
+const listFiles = (dir) =>
+  readdirSync(dir, { recursive: true })
+    .map(String)
+    .filter((f) => lstatSync(path.join(dir, f)).isFile() || lstatSync(path.join(dir, f)).isSymbolicLink());
+
 const slug = (text) =>
   text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -152,16 +349,69 @@ async function main() {
         ? path.join(ROOT, name.slice('REPO/'.length))
         : name.startsWith('BUILD/')
           ? path.join(build, name.slice('BUILD/'.length))
-          : path.join(sources, name);
+          : name.startsWith('STAGE/')
+            ? path.join(stage, name.slice('STAGE/'.length))
+            : path.join(sources, name);
 
   const problems = [];
   for (const entry of toolkit.licenses) {
     // A notices file as a project ships it (its own list of the code it
     // took from others), copied whole: its parts are each checked above.
     if (entry.notices) continue;
-    if (!allowed(entry.license, mayRelink(toolkit))) {
+    if (!allowed(entry.license, entryContext(toolkit, entry))) {
       problems.push(`${entry.component}: ${entry.license} isn’t a licence Offlane allows.`);
     }
+  }
+
+  // Fonts: each listed is there, and each font staged is listed.
+  const fontFiles = new Set(toolkit.licenses.flatMap((entry) => entry.fonts ?? []));
+  for (const file of fontFiles) {
+    if (!existsSync(path.join(stage, file))) problems.push(`${file} is listed as a font but wasn’t staged.`);
+  }
+  for (const file of listFiles(stage)) {
+    if (FONT_FILE.test(file) && !fontFiles.has(file)) problems.push(`${file} is a font no licence lists.`);
+  }
+
+  // A Java runtime: a program of its own, every notice in it reviewed, and
+  // nothing outside its folder linked to it.
+  for (const entry of toolkit.licenses.filter((e) => e.runtime)) {
+    if (!entryContext(toolkit, entry).runtime) {
+      problems.push(`${entry.component}: a Java runtime is allowed only in its own folder, in ${[...RUNTIME_TOOLKITS].join(', ')}.`);
+      continue;
+    }
+    const legal = path.join(stage, entry.runtime, 'legal');
+    const legalFiles = existsSync(legal)
+      ? listFiles(legal).filter((file) => !lstatSync(path.join(legal, file)).isSymbolicLink())
+      : [];
+    if (legalFiles.length === 0) problems.push(`${entry.runtime}/legal is missing: the runtime’s notices must ship with it.`);
+    problems.push(...runtimeProblems(entry, legalFiles));
+    if (process.platform === 'darwin') {
+      for (const file of machO(stage)) {
+        if (file.startsWith(path.join(stage, entry.runtime) + '/')) continue;
+        for (const line of read('otool', ['-L', file]).split('\n').slice(1)) {
+          const lib = line.trim().split(' ')[0];
+          if (lib && !/^(\/usr\/lib\/|\/System\/Library\/)/.test(lib)) {
+            problems.push(`${path.relative(stage, file)} links to ${lib}: nothing may be linked to the Java runtime.`);
+          }
+        }
+      }
+    }
+  }
+
+  // A Java archive: every library in it known and allowed.
+  let jar = null;
+  if (toolkit.jar) {
+    const file = path.join(stage, toolkit.jar.file);
+    const entries = read('unzip', ['-Z1', file], { maxBuffer: 1 << 28 }).split('\n').filter(Boolean);
+    const poms = new Map();
+    for (const name of entries.filter((n) => /^META-INF\/maven\/[^/]+\/[^/]+\/pom\.properties$/.test(n))) {
+      const text = read('unzip', ['-p', file, name]);
+      const value = (key) => text.match(new RegExp(`^${key}=(.*)$`, 'm'))?.[1].trim();
+      poms.set(`${value('groupId')}:${value('artifactId')}`, value('version'));
+    }
+    const result = jarProblems(toolkit.jar, entries, poms, toolkit.id);
+    problems.push(...result.problems);
+    jar = { file, entries, owners: result.owners };
   }
 
   // 1. Every compiled file covered.
@@ -281,6 +531,31 @@ async function main() {
     await fs.writeFile(path.join(out, name), `${entry.component}\n${entry.url}\n\n${text.trim()}\n`);
     rows.push(`| ${entry.component} | ${entry.license} | ${entry.url} | ${name} |`);
   }
+  // The libraries in a Java archive: their texts, from the archive itself
+  // or as toolkit.json names them.
+  if (jar) {
+    await fs.mkdir(path.join(out, 'jar'), { recursive: true });
+    for (const library of toolkit.jar.libraries) {
+      const names = [];
+      for (const text of library.texts ?? []) {
+        const name = `jar/${slug(library.component)}--${slug(text)}.txt`;
+        await fs.writeFile(
+          path.join(out, name),
+          `${library.component}\n${library.url}\n(${text}, in ${toolkit.jar.file})\n\n${read('unzip', ['-p', jar.file, text]).trim()}\n`,
+        );
+        names.push(name);
+      }
+      for (const file of library.files ?? []) {
+        const name = `jar/${slug(library.component)}--${slug(path.basename(file))}.txt`;
+        await fs.writeFile(
+          path.join(out, name),
+          `${library.component}\n${library.url}\n\n${readFileSync(located(file), 'utf8').trim()}\n`,
+        );
+        names.push(name);
+      }
+      rows.push(`| ${library.component} (in ${toolkit.jar.file}) | ${library.license} | ${library.url} | ${names.join(', ')} |`);
+    }
+  }
   if (toolkit.relink) {
     await fs.copyFile(path.join(ROOT, toolkit.relink), path.join(out, 'REBUILDING.txt'));
   }
@@ -301,7 +576,10 @@ async function main() {
       `full text, as its authors ship it. SOURCE.md says where the source of every part is.\n\n` +
       `| Part | Licence | From | Text |\n| --- | --- | --- | --- |\n${rows.join('\n')}\n`,
   );
-  console.log(`${toolkit.licenses.length} licences, ${compiled.length} compiled files covered.`);
+  console.log(
+    `${toolkit.licenses.length} licences, ${compiled.length} compiled files covered` +
+      (jar ? `, ${jar.entries.length} files in ${toolkit.jar.file} from ${toolkit.jar.libraries.length} libraries.` : '.'),
+  );
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

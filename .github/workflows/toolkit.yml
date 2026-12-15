@@ -26,7 +26,7 @@ on:
         description: Toolkit
         type: choice
         required: true
-        options: [whisper, llama, tesseract, translation, onnxruntime, raw]
+        options: [whisper, llama, tesseract, translation, onnxruntime, raw, documents]
       build:
         description: Build number (1 for a new version; one more than the last to rebuild it)
         type: number
@@ -58,6 +58,9 @@ jobs:
           persist-credentials: false
           # The history, to see what a push changed.
           fetch-depth: 0
+      # What the licence check allows and refuses.
+      - name: Test the scripts
+        run: node --test scripts/*.test.mjs
       - id: plan
         env:
           TOOLKIT: ${{ inputs.toolkit }}
@@ -93,6 +96,8 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = macOS ]; then
             brew install ninja
+            # Signatures of downloads are checked with GnuPG.
+            command -v gpg >/dev/null || brew install gnupg
           else
             sudo apt-get update -q && sudo apt-get install -yq ninja-build
           fi
@@ -212,6 +217,7 @@ jobs:
           NOTARY_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           NOTARY_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
         run: |
+          command -v gpg >/dev/null || brew install gnupg
           node scripts/fetch-sources.mjs "$TOOLKIT"
           for target in $(node -e "console.log(require('./toolkits/$TOOLKIT/toolkit.json').targets.join(' '))"); do
             if [ "$target" != wasm ]; then

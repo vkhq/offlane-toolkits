@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  The only exception the Java runtime's java asks of the hardened runtime.
+  HotSpot compiles Java to machine code as it runs, into memory it maps
+  with MAP_JIT and switches between writable and executable with
+  pthread_jit_write_protect_np: that is what allow-jit permits. Nothing
+  else is asked: not allow-unsigned-executable-memory (HotSpot on Apple
+  silicon makes no executable memory without MAP_JIT), not
+  disable-library-validation (every library it loads is in this toolkit,
+  signed with the same identity), not allow-dyld-environment-variables.
+  check.sh shows java working with it alone, under the hardened runtime
+  (signed ad hoc, which a Mac doesn't hold to the rule, so it can't show
+  java failing without it), and logs the entitlements Temurin signs java
+  with.
+-->
+<plist version="1.0">
+<dict>
+  <key>com.apple.security.cs.allow-jit</key>
+  <true/>
+</dict>
+</plist>

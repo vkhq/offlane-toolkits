@@ -14,9 +14,11 @@
 // a source can name the dependency downloads its build would make
 // ("deps"): they are fetched and checked against the SHA-1s its own list
 // pins, so the build makes none and the source archive holds them all.
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 
 import { ROOT, dirs, read, readToolkit, run } from './lib.mjs';
@@ -125,6 +127,65 @@ for (const source of toolkit.sources) {
   console.log(`${source.name} ${source.tag ?? ''} at ${tagged}`);
   if (source.deps) await dependencies(source, dir);
 }
+
+/**
+ * Files a toolkit takes as their makers publish them ("downloads"): each
+ * into sources/downloads/, checked against its pinned size and SHA-256.
+ * One with a "signature" is also checked against its makers' key, fetched
+ * from "key" and accepted only if it is the pinned fingerprint. "unzip"
+ * takes files out of a zip, beside it, into <file>.d/.
+ */
+async function download(item) {
+  const into = path.join(sources, 'downloads');
+  await fs.mkdir(into, { recursive: true });
+  const file = path.join(into, item.file);
+  // Package hosts refuse a burst of requests for a while (429), and their
+  // caches now and then answer 404 for a file they hold: curl tries again,
+  // waiting longer each time, before it gives up. What it gets is checked
+  // against the pins all the same.
+  const fetchTo = (to, url) => run('curl', ['-fsSL', '--retry', '8', '--retry-all-errors', '-o', to, url]);
+  fetchTo(file, item.url);
+  const bytes = readFileSync(file);
+  const sum = createHash('sha256').update(bytes).digest('hex');
+  if (bytes.length !== item.size || sum !== item.sha256) {
+    throw new Error(`${item.file} is ${bytes.length} bytes with SHA-256 ${sum}, not the pinned ${item.size} and ${item.sha256}.`);
+  }
+  if (item.signature) {
+    const { url, key, fingerprint } = item.signature;
+    // A short path of its own: gpg's sockets can't be deep in a folder on a
+    // Mac, and gpgv, which checks the signature, needs none.
+    const home = await fs.mkdtemp(path.join(os.tmpdir(), 'gnupg-'));
+    try {
+      const keyFile = path.join(home, 'key.asc');
+      fetchTo(keyFile, key);
+      const gpg = ['--homedir', home, '--batch', '--no-tty', '--no-autostart'];
+      const prints = read('gpg', [...gpg, '--with-colons', '--show-keys', keyFile]).split('\n')
+        .filter((l) => l.startsWith('fpr:')).map((l) => l.split(':')[9]);
+      if (!prints.includes(fingerprint)) throw new Error(`The key for ${item.file} isn't the pinned ${fingerprint}.`);
+      const keyring = path.join(home, 'key.gpg');
+      run('gpg', [...gpg, '--yes', '-o', keyring, '--dearmor', keyFile]);
+      fetchTo(`${file}.sig`, url);
+      // Good only if the signature is valid and made by the pinned key (or
+      // one of its subkeys, which --status-fd names by their primary key).
+      const status = spawnSync('gpgv', ['--keyring', keyring, '--status-fd', '1', `${file}.sig`, file], { encoding: 'utf8' });
+      const valid = status.stdout.split('\n').find((l) => l.startsWith('[GNUPG:] VALIDSIG '));
+      if (status.status !== 0 || !valid || valid.split(' ').at(-1) !== fingerprint) {
+        throw new Error(`${item.file}'s signature isn't good, or isn't by ${fingerprint}: ${status.stderr}`);
+      }
+      console.log(`  signature by ${fingerprint}: good`);
+    } finally {
+      await fs.rm(home, { recursive: true, force: true });
+    }
+  }
+  for (const member of item.unzip ?? []) {
+    const to = path.join(into, `${item.file}.d`);
+    await fs.mkdir(to, { recursive: true });
+    run('unzip', ['-q', '-o', file, member, '-d', to]);
+  }
+  console.log(`${item.file}: ${item.size} bytes, SHA-256 ${sum}`);
+}
+
+for (const item of toolkit.downloads ?? []) await download(item);
 
 const patches = path.join(ROOT, 'patches', id);
 if (existsSync(patches)) {

@@ -69,6 +69,10 @@ if (target === 'source') {
       });
     }
   }
+  // Files taken as their makers publish them, each as it was checked.
+  if (toolkit.downloads?.length) {
+    await fs.cp(path.join(sources, 'downloads'), path.join(into, 'sources', 'downloads'), { recursive: true });
+  }
   for (const part of ['scripts', 'licenses', 'LICENSE', `toolkits/${id}`, `patches/${id}`]) {
     await fs
       .cp(path.join(ROOT, part), path.join(into, part), { recursive: true })
@@ -84,6 +88,10 @@ if (target === 'source') {
       `patches in \`patches/${id}/\` already applied.\n` +
       `- \`toolkits/${id}/\`, \`scripts/\`: how it was built, checked and packed ` +
       `(Offlane Toolkits ${commit}, GPL-3.0-or-later).\n` +
+      (toolkit.downloads?.length
+        ? `- \`sources/downloads/\`: the files taken as their makers publish them, each at the size and SHA-256 ` +
+          `in \`toolkit.json\`${toolkit.downloads.some((d) => /source/i.test(d.name)) ? ', with the source of those that are built' : ''}.\n`
+        : '') +
       `- \`licenses/\`: licence texts the build's licences/ folder takes from this repository.\n\n` +
       `To build it again: put \`sources/\` at \`work/${id}/sources/\` and run ` +
       `\`node scripts/build.mjs ${id} <target>\`.\n`,
@@ -110,6 +118,19 @@ const lines = [
     (s) => `| ${s.name} | ${s.tag ?? '(no tag)'} | ${s.commit} | ${s.url.replace(/\.git$/, '')} |`,
   ),
   '',
+  ...(toolkit.downloads?.length
+    ? [
+        '## Taken as published',
+        '',
+        '| File | From | Size | SHA-256 | Signature |',
+        '| --- | --- | --- | --- | --- |',
+        ...toolkit.downloads.map(
+          (d) =>
+            `| ${d.name} | ${d.url} | ${d.size} | \`${d.sha256}\` | ${d.signature ? `checked, key ${d.signature.fingerprint}` : ''} |`,
+        ),
+        '',
+      ]
+    : []),
   '## Patches',
   '',
   ...(patches().length === 0
