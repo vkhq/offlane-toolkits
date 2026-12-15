@@ -26,7 +26,7 @@ on:
         description: Toolkit
         type: choice
         required: true
-        options: [whisper, llama, tesseract, translation, onnxruntime, raw]
+        options: [whisper, llama, tesseract, translation, onnxruntime, raw, pandoc]
       build:
         description: Build number (1 for a new version; one more than the last to rebuild it)
         type: number
@@ -58,6 +58,9 @@ jobs:
           persist-credentials: false
           # The history, to see what a push changed.
           fetch-depth: 0
+      # What the licence check refuses, and the one exception it allows.
+      - name: Licence rules
+        run: node --test scripts/licenses.test.mjs
       - id: plan
         env:
           TOOLKIT: ${{ inputs.toolkit }}

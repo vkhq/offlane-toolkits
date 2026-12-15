@@ -14,9 +14,10 @@ Build scripts, pinned sources and CI for the toolkits that [Offlane](https://git
 | `translation` | Mozilla's translation engine (Bergamot 0.6.0, with Marian), as WebAssembly | Translate | builds |
 | `onnxruntime` | ONNX Runtime 1.31.1 (library, CPU only) and `ort-run` | Remove Background | builds; its source comes from Software Heritage's archive, as Microsoft's repository is gone |
 | `raw` | `offlane-raw`, made with LibRaw 0.22.3 and libjpeg-turbo 3.2.1 | camera RAW files, in the Media toolkit | builds |
+| `pandoc` | pandoc 3.14, as WebAssembly, copied unchanged from pandoc's release | converting documents (Word, OpenDocument, RTF, HTML, Markdown, EPUB and more) | copied and checked |
 | `media` | FFmpeg and FFprobe | media tools | planned |
 
-Each is built for Apple silicon Macs (`mac-arm64`), macOS 12 or later, except `translation`, which is one WebAssembly build. The build scripts also know `mac-x64` (Intel Macs, built on an Intel runner); add it to a toolkit's `targets` to build it.
+Each is built for Apple silicon Macs (`mac-arm64`), macOS 12 or later, except `translation` and `pandoc`, each one WebAssembly build for every Mac. `pandoc` is not built here but copied, like the models: its makers' WebAssembly build, pinned by its size and SHA-256, with the sources it was built from (`toolkits/pandoc/BUILDING.md`). It runs in Node.js 24 or later, and in Electron 44's Node.js. The build scripts also know `mac-x64` (Intel Macs, built on an Intel runner); add it to a toolkit's `targets` to build it.
 
 ## Models
 
@@ -67,8 +68,10 @@ Each toolkit release carries its own licences: every zip includes a `licenses/` 
 What a toolkit may contain, and how that is kept true:
 
 - **Only these licences:** MIT, MIT-0, Apache-2.0 (with or without the LLVM exception), BSD-2-Clause, BSD-3-Clause, MPL-2.0, Zlib, libpng-2.0, BSL-1.0, Unlicense, CC0-1.0, NCSA and IJG; and a few older permissions, each read and named in `scripts/licenses.mjs`, that ask nothing, or only that their notice go with every copy (it does, word for word). Never GPL code. `scripts/licenses.mjs` refuses any other.
+- **One exception: pandoc, under GPL-2.0-or-later,** as a separate download of its own in the `pandoc` toolkit only, never linked into anything: its makers' WebAssembly program, copied unchanged, which Offlane runs as a program. With it, in that toolkit only, the licences of the other parts its makers built into it that the list above doesn't name, each read: ISC, WTFPL, CC-BY-SA-3.0 (citation styles and locales) and Unicode-3.0 (Unicode's data). A GPL library anywhere else, GPL code in any other toolkit, and any other GPL version, even in `pandoc`, are refused; `scripts/licenses.test.mjs` checks that. Its release carries pandoc's complete corresponding source: pandoc at its tag, every package and the compiler, C library and runtime that were built into it, from their makers.
 - **LGPL 2.1 only in a program of its own,** never in a library that the app or another toolkit would link. Its zip says how to build the program again with another version of that library (`licenses/REBUILDING.txt`), and its source archive holds everything that needs. Only `raw` has any: LibRaw.
 - **Every compiled file is accounted for.** The build keeps the list of every file the compiler read; each must be covered by a licence in the toolkit's `toolkit.json`, or the build stops.
+- **What a copied program holds is accounted for.** `pandoc` compiles nothing here: its `toolkit.json` lists every package its makers built into it, each with its licence, and the check stops if the program names a package that list doesn't.
 - **Every notice has been read.** Every copyright or licence line in those files must be in the toolkit's `notices.txt`, so a new upstream version that brings in someone else's code stops the build until a person has read the new lines and listed the licence they need.
 - **Apache-2.0's NOTICE files** above any compiled file must be listed, so they are shipped.
 - **Each zip carries** every licence's full text, `licenses/NOTICES.txt` (every copyright line in the compiled code) and `SOURCE.md`; **each release carries** the complete source as built, so the source of MPL-2.0 code (Bergamot, Eigen) is always beside the binary.

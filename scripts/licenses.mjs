@@ -15,7 +15,14 @@
 //      licence (--update-notices rewrites the file, for that review);
 //   4. every NOTICE file above a compiled file is listed, as Apache-2.0
 //      asks;
-//   5. LGPL code is only in a toolkit made for it (see RELINKABLE).
+//   5. LGPL code is only in a toolkit made for it (see RELINKABLE);
+//   6. GPL code is only pandoc, in the pandoc toolkit (see PANDOC).
+//
+// A toolkit copied rather than built ("copied" in toolkit.json) compiles
+// nothing, so 1, 3 and 4 become: every package its makers built into it
+// (copied.units) is covered by one of its licences, and every Haskell
+// package the copied program names is one of those.
+import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -69,17 +76,92 @@ export const mayRelink = (toolkit) =>
   Boolean(toolkit.relink) &&
   toolkit.files.every((file) => file.startsWith('bin/'));
 
+/**
+ * The one exception to "never GPL code": pandoc, under GPL-2.0-or-later, as
+ * a separate download of its own, never linked into anything. Only in the
+ * toolkit "pandoc", and only while it is pandoc's own program copied
+ * unchanged from its makers' release (its one file, pandoc.wasm, for the
+ * one target wasm), which Offlane runs as a program and links nothing to.
+ *
+ * With it, there only, the licences of the other parts pandoc's makers built
+ * into that program which ALLOWED doesn't name, each read: ISC (Haskell
+ * packages), WTFPL (dzslides, in pandoc's templates), CC-BY-SA-3.0 (the
+ * citation styles and locales pandoc carries) and Unicode-3.0 (Unicode's
+ * data). GPL-3.0, GPL-2.0-only, AGPL and any other licence are still
+ * refused, in pandoc as everywhere.
+ */
+export const PANDOC = new Set(['GPL-2.0-or-later', 'ISC', 'WTFPL', 'CC-BY-SA-3.0', 'Unicode-3.0']);
+
+/** Whether `toolkit` is pandoc, copied as a program of its own, and so may
+ *  hold PANDOC's licences. */
+export const isPandoc = (toolkit) =>
+  toolkit.id === 'pandoc' &&
+  Boolean(toolkit.copied) &&
+  !toolkit.relink &&
+  JSON.stringify(toolkit.targets) === '["wasm"]' &&
+  JSON.stringify(toolkit.files) === '["pandoc.wasm"]';
+
 /** True when an SPDX expression ("A OR B", "A AND B") is allowed;
- *  `relink`, in a toolkit that may hold RELINKABLE code. */
-export function allowed(expression, relink = false) {
+ *  `relink`, in a toolkit that may hold RELINKABLE code; `pandoc`, in the
+ *  pandoc toolkit (isPandoc). */
+export function allowed(expression, relink = false, pandoc = false) {
   if (expression.includes(' OR ')) {
-    return expression.split(' OR ').some((part) => allowed(part.trim(), relink));
+    return expression.split(' OR ').some((part) => allowed(part.trim(), relink, pandoc));
   }
   if (expression.includes(' AND ')) {
-    return expression.split(' AND ').every((part) => allowed(part.trim(), relink));
+    return expression.split(' AND ').every((part) => allowed(part.trim(), relink, pandoc));
   }
   const id = expression.replace(/^\(|\)$/g, '').trim();
-  return ALLOWED.has(id) || (relink && RELINKABLE.has(id));
+  return ALLOWED.has(id) || (relink && RELINKABLE.has(id)) || (pandoc && PANDOC.has(id));
+}
+
+/** The licence problems of a toolkit's licences, as toolkit.json lists them:
+ *  each must be allowed there. */
+export function licenseProblems(toolkit) {
+  const problems = [];
+  for (const entry of toolkit.licenses) {
+    // A notices file as a project ships it (its own list of the code it
+    // took from others), copied whole: its parts are each checked.
+    if (entry.notices) continue;
+    if (!allowed(entry.license, mayRelink(toolkit), isPandoc(toolkit))) {
+      problems.push(`${entry.component}: ${entry.license} isn’t a licence Offlane allows.`);
+    }
+  }
+  return problems;
+}
+
+/** Haskell packages a program names, as GHC writes them into it:
+ *  name-version-<the build's 64-hex-digit hash>. */
+export function hashedUnits(bytes) {
+  const found = new Set();
+  const text = bytes.toString('latin1');
+  for (const m of text.matchAll(/(?<![A-Za-z0-9-])([A-Za-z][A-Za-z0-9]*(?:-[A-Za-z][A-Za-z0-9]*)*-[0-9]+(?:\.[0-9]+)*)-[0-9a-f]{64}(?![0-9a-f])/g)) {
+    found.add(m[1]);
+  }
+  return [...found];
+}
+
+/** For a copied toolkit: every unit its makers built in is covered by a
+ *  licence's "parts", every part is one of them, and every package the
+ *  program (`bytes`) names is one of them. */
+export function copiedProblems(toolkit, bytes) {
+  const problems = [];
+  const units = toolkit.copied.units ?? [];
+  const unitName = (unit) => unit.replace(/-[0-9]+(\.[0-9]+)*$/, '');
+  const names = new Set(units.map(unitName));
+  const parts = new Set(toolkit.licenses.flatMap((entry) => entry.parts ?? []));
+  for (const name of names) {
+    if (!parts.has(name)) problems.push(`${name} is in ${toolkit.name} but no licence in toolkit.json covers it.`);
+  }
+  for (const part of parts) {
+    if (!names.has(part)) problems.push(`${part} is covered by a licence but isn't one of ${toolkit.name}'s packages.`);
+  }
+  const listed = new Set(units);
+  for (const unit of hashedUnits(bytes)) {
+    if (!listed.has(unit)) problems.push(`${unit} is in the program but not in toolkit.json's list of what it holds.`);
+  }
+  if (units.length === 0) problems.push('toolkit.json lists nothing the program holds.');
+  return problems;
 }
 
 /** A glob ("a/**", "a/*.h") as a regular expression. */
@@ -154,18 +236,18 @@ async function main() {
           ? path.join(build, name.slice('BUILD/'.length))
           : path.join(sources, name);
 
-  const problems = [];
-  for (const entry of toolkit.licenses) {
-    // A notices file as a project ships it (its own list of the code it
-    // took from others), copied whole: its parts are each checked above.
-    if (entry.notices) continue;
-    if (!allowed(entry.license, mayRelink(toolkit))) {
-      problems.push(`${entry.component}: ${entry.license} isn’t a licence Offlane allows.`);
+  const problems = licenseProblems(toolkit);
+  // A copied toolkit compiled nothing: what is in it is checked instead.
+  if (toolkit.copied) {
+    for (const file of toolkit.files) {
+      problems.push(...copiedProblems(toolkit, readFileSync(path.join(stage, file))));
     }
   }
 
   // 1. Every compiled file covered.
-  const deps = depsFiles(readFileSync(path.join(build, 'deps.txt'), 'utf8'));
+  const deps = toolkit.copied
+    ? []
+    : depsFiles(readFileSync(path.join(build, 'deps.txt'), 'utf8'));
   const compiled = [];
   for (const file of deps) {
     const name = named(file);
@@ -266,7 +348,10 @@ async function main() {
   await fs.mkdir(out, { recursive: true });
   const rows = [];
   for (const entry of toolkit.licenses) {
-    let text = readFileSync(located(entry.file), 'utf8');
+    // A licence inside a tarball a source keeps whole (GMP's, in GHC's).
+    let text = entry.inTar
+      ? tarMember(located(entry.file), entry.inTar)
+      : readFileSync(located(entry.file), 'utf8');
     if (entry.extract) {
       const lines = text.split('\n');
       const from = lines.findIndex((l) => new RegExp(entry.extract.from).test(l));
@@ -285,13 +370,21 @@ async function main() {
     await fs.copyFile(path.join(ROOT, toolkit.relink), path.join(out, 'REBUILDING.txt'));
   }
   // Every copyright line in the compiled code, as it is written there: a
-  // binary carries its holders' notices, whatever the licence asks.
+  // binary carries its holders' notices, whatever the licence asks. A
+  // copied toolkit compiled nothing here: the lines of its licence texts.
+  if (toolkit.copied) {
+    for (const name of readdirSync(out)) {
+      for (const line of noticeLines(readFileSync(path.join(out, name), 'utf8'))) seen.set(line, name);
+    }
+  }
   const holders = [...seen.keys()]
     .filter((line) => /^(\(c\)|copyright\b|spdx-filecopyrighttext)/i.test(line))
     .sort();
   await fs.writeFile(
     path.join(out, 'NOTICES.txt'),
-    `Copyright notices in the source files compiled into ${toolkit.name} ${toolkit.version}.\n\n${holders.join('\n')}\n`,
+    toolkit.copied
+      ? `Copyright notices in the licences of what ${toolkit.name} ${toolkit.version} holds.\n\n${holders.join('\n')}\n`
+      : `Copyright notices in the source files compiled into ${toolkit.name} ${toolkit.version}.\n\n${holders.join('\n')}\n`,
   );
   await fs.writeFile(
     path.join(out, 'README.md'),
@@ -301,7 +394,18 @@ async function main() {
       `full text, as its authors ship it. SOURCE.md says where the source of every part is.\n\n` +
       `| Part | Licence | From | Text |\n| --- | --- | --- | --- |\n${rows.join('\n')}\n`,
   );
-  console.log(`${toolkit.licenses.length} licences, ${compiled.length} compiled files covered.`);
+  console.log(
+    toolkit.copied
+      ? `${toolkit.licenses.length} licences, ${toolkit.copied.units.length} packages covered.`
+      : `${toolkit.licenses.length} licences, ${compiled.length} compiled files covered.`,
+  );
+}
+
+/** One file from a tarball, as text. */
+function tarMember(tarball, member) {
+  const result = spawnSync('tar', ['-xOf', tarball, member], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  if (result.status !== 0) throw new Error(`${member} isn't in ${tarball}.`);
+  return result.stdout;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

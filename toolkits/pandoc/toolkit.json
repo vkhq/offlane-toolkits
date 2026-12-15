@@ -1,0 +1,3080 @@
+{
+  "id": "pandoc",
+  "name": "pandoc",
+  "version": "3.14",
+  "summary": "Turns documents into each other (Word, OpenDocument, RTF, HTML, Markdown, EPUB, plain text and more), for Offlane. pandoc's own WebAssembly build, run in Node.js: one build for every Mac.",
+  "targets": [
+    "wasm"
+  ],
+  "files": [
+    "pandoc.wasm"
+  ],
+  "copied": {
+    "url": "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-wasm.zip",
+    "size": 17052352,
+    "sha256": "84e1023db1892cfdeb9ee518b8d95e6f6c667bbde7c99f24ec889a2099367ee5",
+    "dir": "release",
+    "building": "toolkits/pandoc/BUILDING.md",
+    "units": [
+      "Glob-0.10.2",
+      "JuicyPixels-3.3.9",
+      "OneTuple-0.4.3",
+      "Only-0.1",
+      "QuickCheck-2.18.0.0",
+      "StateVar-1.2.2",
+      "aeson-2.3.2.0",
+      "aeson-pretty-0.8.11",
+      "ansi-terminal-1.1.5",
+      "ansi-terminal-types-1.1.3",
+      "array-0.5.8.0",
+      "asciidoc-0.1.1.1",
+      "assoc-1.1.1",
+      "async-2.2.6",
+      "attoparsec-0.14.4",
+      "base-4.22.1.0",
+      "base-compat-0.13.1",
+      "base-orphans-0.9.4",
+      "base16-2.0",
+      "base16-bytestring-1.0.2.0",
+      "base64-bytestring-1.2.1.0",
+      "bifunctors-5.6.3",
+      "binary-0.8.9.3",
+      "bitvec-1.1.6.0",
+      "blaze-builder-0.4.4.1",
+      "blaze-html-0.9.2.0",
+      "blaze-markup-0.8.3.0",
+      "bytestring-0.12.2.0",
+      "case-insensitive-1.2.2.0",
+      "cassava-0.5.4.1",
+      "character-ps-0.1",
+      "citeproc-0.14.2",
+      "colour-2.3.7",
+      "commonmark-0.3.2",
+      "commonmark-extensions-0.2.8",
+      "commonmark-pandoc-0.3.0.2",
+      "comonad-5.0.10",
+      "conduit-1.3.6.1",
+      "conduit-extra-1.3.8",
+      "containers-0.8",
+      "contravariant-1.5.6",
+      "crypton-2.2.6",
+      "data-default-0.8.0.2",
+      "data-fix-0.3.4",
+      "deepseq-1.5.2.0",
+      "digest-0.0.2.1",
+      "directory-1.3.10.1",
+      "distributive-0.6.3",
+      "djot-0.1.4.3",
+      "dlist-1.0",
+      "doclayout-0.6",
+      "doctemplates-0.11.1",
+      "emojis-0.1.6",
+      "erf-2.0.0.0",
+      "exceptions-0.10.12",
+      "file-embed-0.0.16.0",
+      "file-io-0.1.5",
+      "filepath-1.5.5.0",
+      "ghc-bignum-1.4",
+      "ghc-boot-th-9.14.1.20260731",
+      "ghc-internal-9.1401.0",
+      "ghc-prim-0.13.1",
+      "gridtables-0.1.1.1",
+      "haddock-library-1.11.0",
+      "hashable-1.4.7.0",
+      "hslua-2.5.0",
+      "hslua-aeson-2.3.2.1",
+      "hslua-classes-2.3.2",
+      "hslua-core-2.3.2.1",
+      "hslua-list-1.1.4",
+      "hslua-marshalling-2.3.2",
+      "hslua-module-doclayout-1.2.1.1",
+      "hslua-module-path-1.2.0",
+      "hslua-module-system-1.3.0",
+      "hslua-module-text-1.2.0",
+      "hslua-module-version-1.2.0.1",
+      "hslua-module-zip-1.2.1",
+      "hslua-objectorientation-2.5.0",
+      "hslua-packaging-2.4.1",
+      "hslua-typing-0.2.0",
+      "http-types-0.12.6",
+      "indexed-traversable-0.1.5",
+      "indexed-traversable-instances-0.1.2.1",
+      "integer-conversion-0.1.1",
+      "integer-gmp-1.1",
+      "integer-logarithms-1.0.5",
+      "ipynb-0.2",
+      "jira-wiki-markup-1.5.1",
+      "lpeg-1.1.0.1",
+      "lua-2.3.4",
+      "mime-types-0.1.2.2",
+      "mono-traversable-1.0.21.0",
+      "mtl-2.3.1",
+      "network-uri-2.6.4.2",
+      "ordered-containers-0.2.5",
+      "os-string-2.0.8",
+      "pandoc-3.14",
+      "pandoc-cli-3.14",
+      "pandoc-lua-engine-0.5.4.3",
+      "pandoc-lua-marshal-0.3.3",
+      "pandoc-types-1.23.1.2",
+      "parsec-3.1.18.0",
+      "pretty-1.1.3.6",
+      "prettyprinter-1.7.2",
+      "primitive-0.9.1.0",
+      "process-1.6.30.0",
+      "quote-quot-0.2.2.0",
+      "ram-0.21.1",
+      "random-1.3.1",
+      "regex-base-0.94.0.3",
+      "regex-tdfa-1.3.2.7",
+      "resourcet-1.3.0",
+      "rts-1.0.3",
+      "safe-0.3.21",
+      "scientific-0.3.10.0",
+      "semialign-1.4",
+      "semigroupoids-6.0.2",
+      "skylighting-0.15.0.1",
+      "skylighting-core-0.15.0.1",
+      "skylighting-format-ansi-0.1",
+      "skylighting-format-blaze-html-0.1.2.2",
+      "skylighting-format-context-0.1.0.2",
+      "skylighting-format-latex-0.1",
+      "skylighting-format-typst-0.1",
+      "split-0.2.5.1",
+      "splitmix-0.1.3.2",
+      "stm-2.5.3.1",
+      "streaming-commons-0.2.3.1",
+      "strict-0.5.1",
+      "syb-0.7.4",
+      "system-cxx-std-lib-1.0",
+      "tagged-0.8.11",
+      "tagsoup-0.14.8",
+      "template-haskell-2.24.0.0",
+      "template-haskell-lift-0.1.0.0",
+      "template-haskell-quasiquoter-0.1.0.0",
+      "temporary-1.3",
+      "texmath-0.13.3.5",
+      "text-2.1.4",
+      "text-builder-1.0.0.5",
+      "text-builder-core-0.1.1.3",
+      "text-builder-linear-0.1.4",
+      "text-conversions-0.3.1.1",
+      "text-iso8601-0.2.0.0",
+      "text-short-0.1.6.1",
+      "th-abstraction-0.7.2.0",
+      "th-compat-0.1.7",
+      "th-lift-0.8.7",
+      "th-lift-instances-0.1.20",
+      "these-1.2.1",
+      "time-1.15",
+      "time-compat-1.9.9",
+      "toml-parser-2.0.2.0",
+      "transformers-0.6.3.0",
+      "transformers-compat-0.7.2",
+      "typed-process-0.2.13.0",
+      "typst-0.12.1",
+      "typst-symbols-0.3",
+      "unicode-collation-0.1.3.7",
+      "unicode-data-0.9.0",
+      "unicode-transforms-0.4.0.1",
+      "uniplate-1.6.13",
+      "unix-2.8.8.0",
+      "unliftio-core-0.2.1.0",
+      "unordered-containers-0.2.21",
+      "utf8-string-1.0.2",
+      "uuid-types-1.0.6.1",
+      "vector-0.13.2.0",
+      "vector-algorithms-0.9.1.0",
+      "vector-stream-0.1.0.1",
+      "witherable-0.5",
+      "xml-1.3.14",
+      "xml-conduit-1.10.1.0",
+      "xml-types-0.3.8",
+      "yamlet-1.0.0.1",
+      "yamlet-aeson-1.0.0.1",
+      "zip-archive-0.5",
+      "zlib-0.7.1.1",
+      "zlib-clib-1.3.2"
+    ]
+  },
+  "notes": [
+    "Copied, not built: pandoc.wasm is the file in pandoc-3.14-wasm.zip, from pandoc's 3.14 release, checked against its pinned size and SHA-256 and unchanged.",
+    "pandoc's makers built it with GHC 9.14.1 for WebAssembly (haskell-wasm's build e8c751198a51, with GMP), its wasi-sdk 29.0 (LLVM 21.1.8 and wasi-libc), cabal-install 3.14.2.0 and wasm-opt, as pinned by ghc-wasm-meta ded427a58615, the toolchain pandoc 3.14's flake.lock names.",
+    "Its Haskell packages are the ones cabal chose from Hackage at 2026-11-12T02:13:17Z, with pandoc's cabal.project; toolkits/pandoc/cabal.project.freeze pins each. Solving the same plan again gives package hashes identical to all 71 that pandoc.wasm names, so these are the sources it was built from.",
+    "pandoc is licensed under the GNU GPL, version 2 or later. It is a program of its own, run as one, and nothing links it.",
+    "Runs in Node.js 24 and later, and in Electron 44 (its Node.js 24.23.0). Not in Node.js 22, which loads it but crashes on some documents, or Node.js 20 and earlier, whose WebAssembly lacks the exception handling it uses.",
+    "No network features: pandoc.wasm is built without HTTP, and sees only the folder it is given."
+  ],
+  "sources": [
+    {
+      "name": "jgm/pandoc",
+      "url": "https://github.com/jgm/pandoc.git",
+      "tag": "3.14",
+      "commit": "3dde36a9ddd68b8677397d9c59c891d9b8763b89",
+      "dir": "pandoc"
+    },
+    {
+      "name": "haskell-wasm/ghc (GHC for WebAssembly, with its libraries and GMP)",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc.git",
+      "tag": null,
+      "commit": "e8c751198a5123e81eabbc3aaea1272bac43271c",
+      "dir": "ghc",
+      "archive": [
+        "LICENSE",
+        "README.md",
+        "INSTALL.md",
+        "boot",
+        "configure.ac",
+        "config.guess",
+        "config.sub",
+        "install-sh",
+        "m4",
+        "mk",
+        "distrib",
+        "driver",
+        "hadrian",
+        "rts",
+        "libraries",
+        "utils",
+        "compiler",
+        "ghc",
+        "llvm-passes",
+        "llvm-targets",
+        "packages"
+      ],
+      "submodules": [
+        "libraries/array",
+        "libraries/binary",
+        "libraries/bytestring",
+        "libraries/containers",
+        "libraries/deepseq",
+        "libraries/directory",
+        "libraries/exceptions",
+        "libraries/file-io",
+        "libraries/filepath",
+        "libraries/ghc-internal/gmp/gmp-tarballs",
+        "libraries/mtl",
+        "libraries/os-string",
+        "libraries/parsec",
+        "libraries/pretty",
+        "libraries/process",
+        "libraries/stm",
+        "libraries/template-haskell-lift",
+        "libraries/template-haskell-quasiquoter",
+        "libraries/text",
+        "libraries/time",
+        "libraries/transformers",
+        "libraries/unix"
+      ]
+    },
+    {
+      "name": "haskell-wasm/llvm-project (libc++, libc++abi, compiler-rt)",
+      "url": "https://gitlab.haskell.org/haskell-wasm/llvm-project.git",
+      "tag": null,
+      "commit": "abacb164cdfb155c778c9fd197682353415bce5b",
+      "dir": "llvm-project",
+      "archive": [
+        "LICENSE.TXT",
+        "libcxx",
+        "libcxxabi",
+        "compiler-rt",
+        "runtimes",
+        "cmake",
+        "llvm/cmake",
+        "llvm/utils/llvm-lit",
+        "llvm/LICENSE.TXT"
+      ]
+    },
+    {
+      "name": "haskell-wasm/wasi-libc",
+      "url": "https://gitlab.haskell.org/haskell-wasm/wasi-libc.git",
+      "tag": "20251219",
+      "commit": "951e93b336cb0ffac3ab2874640b70ed854fdf27",
+      "dir": "wasi-libc"
+    },
+    {
+      "name": "haskell-wasm/wasi-sdk (its build scripts)",
+      "url": "https://gitlab.haskell.org/haskell-wasm/wasi-sdk.git",
+      "tag": null,
+      "commit": "881f679eed49fad24fe56609c1fea54f97580b37",
+      "dir": "wasi-sdk"
+    },
+    {
+      "name": "haskell-wasm/ghc-wasm-meta (which toolchain was used)",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc-wasm-meta.git",
+      "tag": null,
+      "commit": "ded427a58615ce21597f945af25c778f9107e5f7",
+      "dir": "ghc-wasm-meta"
+    },
+    {
+      "name": "conduit (conduit-extra)",
+      "url": "https://github.com/snoyberg/conduit.git",
+      "tag": null,
+      "commit": "6b98f070fea09a3bf0a5d0897a2e27e3aa91c8fe",
+      "dir": "conduit",
+      "patch": "pandoc/wasm/patches/conduit-extra.patch"
+    },
+    {
+      "name": "ram (memory)",
+      "url": "https://github.com/jappeace/ram.git",
+      "tag": null,
+      "commit": "6e49475ae7b4b3545923407388690234d838dc45",
+      "dir": "ram",
+      "patch": "pandoc/wasm/patches/memory.patch"
+    },
+    {
+      "name": "streaming-commons",
+      "url": "https://github.com/fpco/streaming-commons.git",
+      "tag": "v0.2.3.1",
+      "commit": "ca45d29704d1da3e4246ab5b8b377477a8319632",
+      "dir": "streaming-commons",
+      "patch": "pandoc/wasm/patches/streaming-commons.patch"
+    },
+    {
+      "name": "xml (xml-conduit)",
+      "url": "https://github.com/snoyberg/xml.git",
+      "tag": "xml-conduit/1.10.1.0",
+      "commit": "c9f95e31b0a512ee1a34aa6ca823c2fc7352e8a5",
+      "dir": "xml",
+      "patch": "pandoc/wasm/patches/xml-conduit.patch"
+    },
+    {
+      "name": "splitmix",
+      "url": "https://github.com/haskellari/splitmix.git",
+      "tag": "v0.1.3.2",
+      "commit": "419c763825d6e0dceb266ef64e9cbcb7e07a481f",
+      "dir": "splitmix",
+      "patch": "pandoc/wasm/patches/splitmix.patch"
+    },
+    {
+      "name": "hslua (lua)",
+      "url": "https://github.com/hslua/hslua.git",
+      "tag": "lua-2.3.4",
+      "commit": "f92b6f504e960abcc5522fd2abf3881968468bb8",
+      "dir": "hslua",
+      "patch": "pandoc/wasm/patches/lua.patch"
+    },
+    {
+      "name": "Hackage packages",
+      "url": "https://hackage.haskell.org",
+      "dir": "hackage",
+      "hackage": [
+        {
+          "name": "aeson",
+          "version": "2.3.2.0",
+          "sha256": "c30d187d60fb81b0f93f72442ee6b1abd2709fc3b5e3befcf4173f6b30983458"
+        },
+        {
+          "name": "aeson-pretty",
+          "version": "0.8.11",
+          "sha256": "d25ce5aa8e447d64dce5b721dfc3f9563ab534cb4388e959645bcf03e23b156e"
+        },
+        {
+          "name": "ansi-terminal",
+          "version": "1.1.5",
+          "sha256": "9cf083cef2e2ba88a425f132c8a82bfa931eb4b0c38232b2017f8fcea2e23073"
+        },
+        {
+          "name": "ansi-terminal-types",
+          "version": "1.1.3",
+          "sha256": "9fc9ce2157f1889bd99a4d22c9f1c64589590be0f797c3efe71c8fa17a11a689"
+        },
+        {
+          "name": "asciidoc",
+          "version": "0.1.1.1",
+          "sha256": "53fa47116cb76b02499d36da1056d1d7f8f1ec7d36f8b4a1fa170a087fe02b90"
+        },
+        {
+          "name": "assoc",
+          "version": "1.1.1",
+          "sha256": "231149b7fef09f5dd95af51228615e3b296dbd0faadeca053e0644a4b13b0ff6"
+        },
+        {
+          "name": "async",
+          "version": "2.2.6",
+          "sha256": "148571bc188003101241da6c49131d07324e63a88ed283a84def2e9694599619"
+        },
+        {
+          "name": "attoparsec",
+          "version": "0.14.4",
+          "sha256": "3f337fe58624565de12426f607c23e60c7b09c86b4e3adfc827ca188c9979e6c"
+        },
+        {
+          "name": "base-compat",
+          "version": "0.13.1",
+          "sha256": "db1d9e8d56c8bb0066d313a3b5bc4143c021698d377f4c51b3ba010cff1e8421"
+        },
+        {
+          "name": "base-orphans",
+          "version": "0.9.4",
+          "sha256": "08cc283a31350f7bd28b2a5d31af693ee337f2593d3e7222999b72dd4954c72b"
+        },
+        {
+          "name": "base16",
+          "version": "2.0",
+          "sha256": "862cd4a904063e22801abb2bd0aa5aa70306feaa1bbe0d59e225929993c2aa93"
+        },
+        {
+          "name": "base16-bytestring",
+          "version": "1.0.2.0",
+          "sha256": "1d5a91143ef0e22157536093ec8e59d226a68220ec89378d5dcaeea86472c784"
+        },
+        {
+          "name": "base64-bytestring",
+          "version": "1.2.1.0",
+          "sha256": "fbf8ed30edde271eb605352021431d8f1b055f95a56af31fe2eacf6bdfdc49c9"
+        },
+        {
+          "name": "bifunctors",
+          "version": "5.6.3",
+          "sha256": "ad7a357f022f4c780c505040d73f1c06a4fd697b4a0bab6123bbd73b55d8115c"
+        },
+        {
+          "name": "bitvec",
+          "version": "1.1.6.0",
+          "sha256": "1a42d33ce341973f4e4f3f0e10d00760056a0aca0e2a57180994bf2ac26c4e2b"
+        },
+        {
+          "name": "blaze-builder",
+          "version": "0.4.4.1",
+          "sha256": "971d360428ac97af9a4e55e4f2c23649f6cedc0ce5d6e94d520e663f33ea5113"
+        },
+        {
+          "name": "blaze-html",
+          "version": "0.9.2.0",
+          "sha256": "65542ef39f7644a3d76afcadeb976d3e334c6947516b7313fcb59165cea1608f"
+        },
+        {
+          "name": "blaze-markup",
+          "version": "0.8.3.0",
+          "sha256": "8606ac8b4a1f7f8f1bbc0770b2752e9b6f88ccc9fbdcbb33aa20577d0e5930e8"
+        },
+        {
+          "name": "case-insensitive",
+          "version": "1.2.2.0",
+          "sha256": "54125d4bfa3199730787e050dde8ee5e0e2e28a07f67adcae89f72f3f5d132cc"
+        },
+        {
+          "name": "cassava",
+          "version": "0.5.4.1",
+          "sha256": "d40636f530737a99c0282084322230d04d6e1b445e779a0d0a5005f6285a495f"
+        },
+        {
+          "name": "character-ps",
+          "version": "0.1",
+          "sha256": "22de71fde38b236d3e9168a832b5e1e75d1fb4f4028667bdf747b3b4c8c1529c"
+        },
+        {
+          "name": "citeproc",
+          "version": "0.14.2",
+          "sha256": "a21cf14d223f5db55f71546245f7b1bd59b9b37ed7fa634fd41947c0bee98c3a"
+        },
+        {
+          "name": "colour",
+          "version": "2.3.7",
+          "sha256": "1f3b1055675abe4e3362800cc9bf7ab9b92dfdf21a1f6c82b252611270be9680"
+        },
+        {
+          "name": "commonmark",
+          "version": "0.3.2",
+          "sha256": "ba4232bdbb529d6869d9eef3100ee8f2252254b79a983c560744c305c9d20e60"
+        },
+        {
+          "name": "commonmark-extensions",
+          "version": "0.2.8",
+          "sha256": "df949d0942dbc133724c38e4035ef77e29a4db679313ce08773e46a534a7d940"
+        },
+        {
+          "name": "commonmark-pandoc",
+          "version": "0.3.0.2",
+          "sha256": "2e8af1fc299e08833c6db2d4daec013173946fcad8d32efd83acd6ae97bcbf2b"
+        },
+        {
+          "name": "comonad",
+          "version": "5.0.10",
+          "sha256": "e9739df2bf5944958062a4ea73bde3bf35c0879cee0944edf7f05bebf993f9c1"
+        },
+        {
+          "name": "conduit",
+          "version": "1.3.6.1",
+          "sha256": "69902af03ea7e4cb982fa83da42afe36973b62d0a52ea140ae5362e52854ba3f"
+        },
+        {
+          "name": "contravariant",
+          "version": "1.5.6",
+          "sha256": "65f3260354ee5fd1f2c7ffc54cff99d22b794c254f053734979ad37820e6efe3"
+        },
+        {
+          "name": "crypton",
+          "version": "2.2.6",
+          "sha256": "4ad40ea969f9a76ed89bc7b510e98cf212436d31522033b8d82e2801eac73ab6"
+        },
+        {
+          "name": "data-default",
+          "version": "0.8.0.2",
+          "sha256": "fa7d5de70ccef7381a7f17cd64948de1c24b620de13e1cd55c36c26949870799"
+        },
+        {
+          "name": "data-fix",
+          "version": "0.3.4",
+          "sha256": "8df052d18c047ab9e9200536a8799b5af3997ebecbbb091a7384b6be8416ab37"
+        },
+        {
+          "name": "digest",
+          "version": "0.0.2.1",
+          "sha256": "cbf87b02e01f97dfe6d2d7f08065826cf552c8e8467ea990ed0d2f502e0a6498"
+        },
+        {
+          "name": "distributive",
+          "version": "0.6.3",
+          "sha256": "aeeb028a23db9f9b073e24a6bd766b79b9d58c2b407b06bf33296c27e9264baa"
+        },
+        {
+          "name": "djot",
+          "version": "0.1.4.3",
+          "sha256": "4754c269d6b3c31b4dc3e88aa6d719d40876707681983825f952956a73e538d7"
+        },
+        {
+          "name": "dlist",
+          "version": "1.0",
+          "sha256": "173d637328bb173fcc365f30d29ff4a94292a1e0e5558aeb3dfc11de81510115"
+        },
+        {
+          "name": "doclayout",
+          "version": "0.6",
+          "sha256": "32b5385063385039eba138c79cabd88fed140fdbc1703a3380664fe96d006c33"
+        },
+        {
+          "name": "doctemplates",
+          "version": "0.11.1",
+          "sha256": "b74faa9e2670c1518d4a23b5c3759992387371e82973f123f892fa6140a1cc70"
+        },
+        {
+          "name": "emojis",
+          "version": "0.1.6",
+          "sha256": "8276ce47974cd0dcad1855a6e1e78350c6af00fd89136060762d61b68c0bf265"
+        },
+        {
+          "name": "erf",
+          "version": "2.0.0.0",
+          "sha256": "24f0b79c7e1d25cb2cd44c2258d7a464bf6db8079775b50b60b54a254616b337"
+        },
+        {
+          "name": "file-embed",
+          "version": "0.0.16.0",
+          "sha256": "5f18672eff936355557cdd163905451205d7ee22742edac313dd27cf42a3f415"
+        },
+        {
+          "name": "Glob",
+          "version": "0.10.2",
+          "sha256": "6af672ac8427d35cbd42d64142dc288feab266f0be92dae3c696e8860d8173c0"
+        },
+        {
+          "name": "gridtables",
+          "version": "0.1.1.1",
+          "sha256": "e93c9823e98b882dde82037e68029c519cd8efb4c604c53b3e1496777b2d5233"
+        },
+        {
+          "name": "hashable",
+          "version": "1.4.7.0",
+          "sha256": "3baee4c9027a08830d148ec524cbc0471de645e1e8426d46780ef2758df0e8da"
+        },
+        {
+          "name": "hslua",
+          "version": "2.5.0",
+          "sha256": "9dab58aa948a6208a9ed2ca43c3e1381ef8c9f4bafb5e451b2f39b055b41928f"
+        },
+        {
+          "name": "hslua-aeson",
+          "version": "2.3.2.1",
+          "sha256": "3c2319353e0294a8a8879d55421b40013141a1a8e33c5920d8040d4102e5dc30"
+        },
+        {
+          "name": "hslua-classes",
+          "version": "2.3.2",
+          "sha256": "fbb0449a9fededd73e48c01088bd76e9cdebfe438511576c0e5cfc17ebd6867a"
+        },
+        {
+          "name": "hslua-core",
+          "version": "2.3.2.1",
+          "sha256": "681672f798cd0211c901a038742cb300927b8631f1352c2d3d496c1ee9fd4eab"
+        },
+        {
+          "name": "hslua-list",
+          "version": "1.1.4",
+          "sha256": "d3efd9d41d89f99c083d5276583c17002402e3a68b38e5fe88bc696b4b9ad953"
+        },
+        {
+          "name": "hslua-marshalling",
+          "version": "2.3.2",
+          "sha256": "1507f5514ac875235c2830796f8c9767d7b27e6e99bf54908a64a038140833ca"
+        },
+        {
+          "name": "hslua-module-doclayout",
+          "version": "1.2.1.1",
+          "sha256": "c32058e6fbecfb2e7a03d75dfdb0b3a861837122f15e958acb9d667d59bf6b19"
+        },
+        {
+          "name": "hslua-module-path",
+          "version": "1.2.0",
+          "sha256": "f22418469cd89f5eb77e4940532aac36d4e6d4436c7d4f88619ba223c0dbb80f"
+        },
+        {
+          "name": "hslua-module-system",
+          "version": "1.3.0",
+          "sha256": "ee96e5210c256e8e569b2efb1a2a12f802168ccb86a138cb08a6ac0ee9a48fbb"
+        },
+        {
+          "name": "hslua-module-text",
+          "version": "1.2.0",
+          "sha256": "15ac6f05bca6ca0e4f984d19193ac9aa3a466012a48172733a5dd76242acd62e"
+        },
+        {
+          "name": "hslua-module-version",
+          "version": "1.2.0.1",
+          "sha256": "8582c96591ac7cd991c7deaa6d4b83587b71b9dbcb22a518e87c6f1966fb53a9"
+        },
+        {
+          "name": "hslua-module-zip",
+          "version": "1.2.1",
+          "sha256": "d84a8e78a7a5ea8434a3b84dea14107e3f063c0affd1fd8ed8e8e9057531665b"
+        },
+        {
+          "name": "hslua-objectorientation",
+          "version": "2.5.0",
+          "sha256": "032fa1fe2f48e33162f6fa436e7c2b1695919864a900b0a75d6589bb7d6442e6"
+        },
+        {
+          "name": "hslua-packaging",
+          "version": "2.4.1",
+          "sha256": "94769f403866d6c5e062ea9b4b87f5d7612c63252d28b6d42704df0f8e75e6cd"
+        },
+        {
+          "name": "hslua-typing",
+          "version": "0.2.0",
+          "sha256": "04cefaa91144e5d709b5647d728b125b52f1a8ff39aee44183cc28769bdb5b73"
+        },
+        {
+          "name": "http-types",
+          "version": "0.12.6",
+          "sha256": "b688042acb4e53f1f5efed26056cf1fdc3ae5dc6b85cfbe321edffc3079c106c"
+        },
+        {
+          "name": "indexed-traversable",
+          "version": "0.1.5",
+          "sha256": "6423597d3528ac66c54beaab9f5408429c0a29b8cb98c45a1645f255aef7fef0"
+        },
+        {
+          "name": "indexed-traversable-instances",
+          "version": "0.1.2.1",
+          "sha256": "e69d41f23a95463c2e03aee03374a4f489c72f7bf235be251499c4cca9411fec"
+        },
+        {
+          "name": "integer-conversion",
+          "version": "0.1.1",
+          "sha256": "c18164a048073310f6353ebc64c9037b52a4b8299963ce05e027bcf60e22155a"
+        },
+        {
+          "name": "integer-logarithms",
+          "version": "1.0.5",
+          "sha256": "66dff6f1f778fe1ec689139fe125cd4e6a95643734c651c891eafa2c50669459"
+        },
+        {
+          "name": "ipynb",
+          "version": "0.2",
+          "sha256": "9a743d74e95ccccfadca4a734f44c7b3e2a5b838da3f9044231590d7355191c7"
+        },
+        {
+          "name": "jira-wiki-markup",
+          "version": "1.5.1",
+          "sha256": "9ca23d369c3ccf1b3ffb209dda8e6288a5f5901fb8235113825fa48d3ae8e520"
+        },
+        {
+          "name": "JuicyPixels",
+          "version": "3.3.9",
+          "sha256": "3e44ac5d3e684b65e9efaf60ca9a907a86edc879dfcf63f86eebc721e542864d"
+        },
+        {
+          "name": "lpeg",
+          "version": "1.1.0.1",
+          "sha256": "6afc52f04b1ae0a01dc597137b1f3061065f77b900332cb98bfba6c147c2f864"
+        },
+        {
+          "name": "mime-types",
+          "version": "0.1.2.2",
+          "sha256": "e56e474778d72c387039d3514b52a9af3485f4abe31e62096f381485af494940"
+        },
+        {
+          "name": "mono-traversable",
+          "version": "1.0.21.0",
+          "sha256": "4dd93ea334c0169500402f07aa39c98dbb7bffe55dc63fdf228da2cc22c7c5cd"
+        },
+        {
+          "name": "network-uri",
+          "version": "2.6.4.2",
+          "sha256": "9c188973126e893250b881f20e8811dca06c223c23402b06f7a1f2e995797228"
+        },
+        {
+          "name": "OneTuple",
+          "version": "0.4.3",
+          "sha256": "643d1f48e63480ac6d03a8f0ab5976d66527c9b42b1fca81d1bf373d10099c6b"
+        },
+        {
+          "name": "Only",
+          "version": "0.1",
+          "sha256": "ab7aa193e8c257d3bda6b0b3c1cbcf74cdaa85ab08cb20c2dd62ba248c1ab265"
+        },
+        {
+          "name": "ordered-containers",
+          "version": "0.2.5",
+          "sha256": "0cee183e7cb5b009318aeaef52ec9eeed46b95f25f44bd22650aa728b14059fe"
+        },
+        {
+          "name": "pandoc-lua-marshal",
+          "version": "0.3.3",
+          "sha256": "9b152de39a4f014196fc287fe6fe2970da442cde9a6ee0f0bdf985914e29256c"
+        },
+        {
+          "name": "pandoc-types",
+          "version": "1.23.1.2",
+          "sha256": "81ddadbca8c524dce6cc5d94422598e2ccd72e12a67d8bf242fdcc4ab901519b"
+        },
+        {
+          "name": "prettyprinter",
+          "version": "1.7.2",
+          "sha256": "f04eb6fd865512ad8672da1e8bfcea1c384509fc2f662c41b7ac39d7898706ee"
+        },
+        {
+          "name": "primitive",
+          "version": "0.9.1.0",
+          "sha256": "44b4de41813c7bc5db8a57f87c3612a069b65086946268ba165097252ebd3d76"
+        },
+        {
+          "name": "QuickCheck",
+          "version": "2.18.0.0",
+          "sha256": "fd8462ad3b1c3bb90465ec581356cf5214673c1015d73f28f2e7a3df179bbc55"
+        },
+        {
+          "name": "quote-quot",
+          "version": "0.2.2.0",
+          "sha256": "9cd36c161dc3abfebb0dbdf8609a8b34fa3aa25145bc946017123865844dc477"
+        },
+        {
+          "name": "random",
+          "version": "1.3.1",
+          "sha256": "d840ac83f265b0cfa2a678f8ec78627eb50cf9be2f067c52c8a4239c29b71a35"
+        },
+        {
+          "name": "regex-base",
+          "version": "0.94.0.3",
+          "sha256": "e8ca2dee598c790dd1c1c4359bdd1e495d9b881f5aa1f539c22f0dd5563747bf"
+        },
+        {
+          "name": "regex-tdfa",
+          "version": "1.3.2.7",
+          "sha256": "909b50d0cb703bbd8f0e627eda5d7101bcfc7c373205b2e1a2187e9accf9a862"
+        },
+        {
+          "name": "resourcet",
+          "version": "1.3.0",
+          "sha256": "ec601785ee42a201f32adb205b8685c983f18757b1bd33d2e806d571e0f9996b"
+        },
+        {
+          "name": "safe",
+          "version": "0.3.21",
+          "sha256": "2c81fea42bbe79ec488774043c1ec54f30efba059df9a4f3681ce83d85007f01"
+        },
+        {
+          "name": "scientific",
+          "version": "0.3.10.0",
+          "sha256": "1d096837ba690ca3712f243472bc9fbb17574f8f29f4caf391a83739401c9016"
+        },
+        {
+          "name": "semialign",
+          "version": "1.4",
+          "sha256": "0f51389e57af646042dcec2511960617bee2857231ac291228cf4ef6621a9464"
+        },
+        {
+          "name": "semigroupoids",
+          "version": "6.0.2",
+          "sha256": "e48258e49542245ef6c58d7f419a83d1d1ab91b013d92c3b5c8c7c048daaa12e"
+        },
+        {
+          "name": "skylighting",
+          "version": "0.15.0.1",
+          "sha256": "b84691c7e2e619e0f98e28a3f468bb7a57c68293efe9d6c66174f4123b8d570e"
+        },
+        {
+          "name": "skylighting-core",
+          "version": "0.15.0.1",
+          "sha256": "498d56e66175f1a58e5724a5f9ac4fc7c894252ce3886f9fc20e5dfb18c3f6b3"
+        },
+        {
+          "name": "skylighting-format-ansi",
+          "version": "0.1",
+          "sha256": "23dfa86c2ecd2601a2efed4967eb2ec0505a52c14776054ce4d89707c2de0a9b"
+        },
+        {
+          "name": "skylighting-format-blaze-html",
+          "version": "0.1.2.2",
+          "sha256": "c5ac4f5c83fc400a2ac9b7d3b2140c16de5329bb5136bba90e6f07eaa77070a8"
+        },
+        {
+          "name": "skylighting-format-context",
+          "version": "0.1.0.2",
+          "sha256": "004213e13d89b692ea0912d7ffa6ee98c93146d1a7962a849ad7860697bc88bd"
+        },
+        {
+          "name": "skylighting-format-latex",
+          "version": "0.1",
+          "sha256": "97b66c9ab60451e41a94aa80a684e792fbe69816835f735224222beea22afb78"
+        },
+        {
+          "name": "skylighting-format-typst",
+          "version": "0.1",
+          "sha256": "994cd2db976f6818bfb7644674c5f7c5830e9c5a339243541ac24611ff672ce4"
+        },
+        {
+          "name": "split",
+          "version": "0.2.5.1",
+          "sha256": "18adb60f7f12d08601c382d47c2bacbbd4de4b9233f09683889d15b64b6420d6"
+        },
+        {
+          "name": "StateVar",
+          "version": "1.2.2",
+          "sha256": "5e4b39da395656a59827b0280508aafdc70335798b50e5d6fd52596026251825"
+        },
+        {
+          "name": "strict",
+          "version": "0.5.1",
+          "sha256": "77719280c2a86312e748227bfa732eeaae0e7df48d57acc3c2e5b7b07afe2f8b"
+        },
+        {
+          "name": "syb",
+          "version": "0.7.4",
+          "sha256": "ddcaca983f67a170c0cfdbd037a268779880e2f9b57f93135eaccb6ae4c5da3f"
+        },
+        {
+          "name": "tagged",
+          "version": "0.8.11",
+          "sha256": "b288cf67bce7df2b21717fc254c05dea8eb814fec41059d263ba5d822cd8c75e"
+        },
+        {
+          "name": "tagsoup",
+          "version": "0.14.8",
+          "sha256": "ba7e5500d853d29f0675b90655b7fdd032a4a7eee82a56e7ee3ef9949fe93ad5"
+        },
+        {
+          "name": "temporary",
+          "version": "1.3",
+          "sha256": "8c442993694b5ffca823ce864af95bd2841fb5264ee511c61cf48cc71d879890"
+        },
+        {
+          "name": "texmath",
+          "version": "0.13.3.5",
+          "sha256": "6858245031f5d0247beff4020a71d24f5c732cc1be3062db00e8b185f677a212"
+        },
+        {
+          "name": "text-builder",
+          "version": "1.0.0.5",
+          "sha256": "39e05c6e4f3eb3e2be61234d6c9d01de6df670149c85224a0449f99f8361ed09"
+        },
+        {
+          "name": "text-builder-core",
+          "version": "0.1.1.3",
+          "sha256": "ea95fc3db5c6306a3b8e995d1d5438404a19cac029591d20332d65fabe65d5fa"
+        },
+        {
+          "name": "text-builder-linear",
+          "version": "0.1.4",
+          "sha256": "3175e9418a7dc51a4c12311ba0cb323dab644bd45baa47fc10afe2c6c694e6b4"
+        },
+        {
+          "name": "text-conversions",
+          "version": "0.3.1.1",
+          "sha256": "c8770fba789ce80334cae628285103c49abec0fa074773cbb5a88e26f5a7725d"
+        },
+        {
+          "name": "text-iso8601",
+          "version": "0.2.0.0",
+          "sha256": "d5271d05477bd946d62b31adf4bb6eb3d963c13581c67e7e57d2e2bdffcbe4ee"
+        },
+        {
+          "name": "text-short",
+          "version": "0.1.6.1",
+          "sha256": "83669f402354274fbcdc75126443af733267b955e451f72c0c6d86ae8da87416"
+        },
+        {
+          "name": "th-abstraction",
+          "version": "0.7.2.0",
+          "sha256": "946654bcd8ea2dff7d0058061861a8c898be9addf20c92d3cfa53b679e737622"
+        },
+        {
+          "name": "th-compat",
+          "version": "0.1.7",
+          "sha256": "9e26f12230d38ae56dcf94f8c139799dc3b7376f3434d35ce74847a0a24fd5ff"
+        },
+        {
+          "name": "th-lift",
+          "version": "0.8.7",
+          "sha256": "dd157c626cb0b0fa71adac3690305aeafccf503583fce387628b210fadc69806"
+        },
+        {
+          "name": "th-lift-instances",
+          "version": "0.1.20",
+          "sha256": "f533c3f95addcca461a0ccd1aafef75dd801bfa6599c0d1184d54bfffb61d870"
+        },
+        {
+          "name": "these",
+          "version": "1.2.1",
+          "sha256": "17d6d933365edabf801a16842c1403bdd37cc5300faa2fcca980decdab22e4de"
+        },
+        {
+          "name": "time-compat",
+          "version": "1.9.9",
+          "sha256": "90fadded53cf9c15855eebf809e9536af8f85d00e32b82f7c8b506d2fadf7c25"
+        },
+        {
+          "name": "toml-parser",
+          "version": "2.0.2.0",
+          "sha256": "9e8b5ee5eea9bea2441732347839a8e32e98789055a621f55a72c2df7a8de1a8"
+        },
+        {
+          "name": "transformers-compat",
+          "version": "0.7.2",
+          "sha256": "b62c7304c9f3cbc9463d0739aa85cb9489f217ea092b9d625d417514fbcc9d6a"
+        },
+        {
+          "name": "typed-process",
+          "version": "0.2.13.0",
+          "sha256": "9400966013b541df2e54ac8d57c3a670fc28bde2be87767ce98f13bbe2aa43a0"
+        },
+        {
+          "name": "typst",
+          "version": "0.12.1",
+          "sha256": "e98dd18c408cdf0dc18127c1137f8586d4fd35d326f6c0978d9c124bdab80634"
+        },
+        {
+          "name": "typst-symbols",
+          "version": "0.3",
+          "sha256": "04285a56b7f5d038d085d8a05e26d2654fb94e347e2d6a21f63bf2458ea83627"
+        },
+        {
+          "name": "unicode-collation",
+          "version": "0.1.3.7",
+          "sha256": "ec7f75d635486d760bf45d2093ff380b1dad4146ceee39107d66cd00af713c57"
+        },
+        {
+          "name": "unicode-data",
+          "version": "0.9.0",
+          "sha256": "8c2d6d91d90d3a428e592f996296606957a86805407ef34e1ca92361f42045e0"
+        },
+        {
+          "name": "unicode-transforms",
+          "version": "0.4.0.1",
+          "sha256": "3278e1e1d648da4bcd7368658ae091a89080e88a2f44db9df5136711e99649fc"
+        },
+        {
+          "name": "uniplate",
+          "version": "1.6.13",
+          "sha256": "e777c94628445556a71f135a42cf72d2cfbaccba5849cc42fbfec8b2182e3ad2"
+        },
+        {
+          "name": "unliftio-core",
+          "version": "0.2.1.0",
+          "sha256": "99384cba8d56d9d61b85e38a313a93ebcdb78be6566367f0930ef580597fe3e3"
+        },
+        {
+          "name": "unordered-containers",
+          "version": "0.2.21",
+          "sha256": "3b2ad1522b546e61960153257d1e5d239eeec5e83da847d5cb4d896a5bb7f9c0"
+        },
+        {
+          "name": "utf8-string",
+          "version": "1.0.2",
+          "sha256": "ee48deada7600370728c4156cb002441de770d0121ae33a68139a9ed9c19b09a"
+        },
+        {
+          "name": "uuid-types",
+          "version": "1.0.6.1",
+          "sha256": "9f00f278b9711104b6acc1404d9f0d45c1183b4987cf9c07403bebc05c0c3024"
+        },
+        {
+          "name": "vector",
+          "version": "0.13.2.0",
+          "sha256": "28f203c786cbf8ac6dc3fea3378ec36f34173d505fb4a1dd60fc8418ad91c423"
+        },
+        {
+          "name": "vector-algorithms",
+          "version": "0.9.1.0",
+          "sha256": "d2b674676802670d8a682b357da6b6b5741b4a33b191f0ffe5f2b2bc40558eb2"
+        },
+        {
+          "name": "vector-stream",
+          "version": "0.1.0.1",
+          "sha256": "d0f507334bdea5431a2f07f525a97f29e76522c32210f5de6d5a2b4f1d42bf7c"
+        },
+        {
+          "name": "witherable",
+          "version": "0.5",
+          "sha256": "48434cc1e465b13cbc0133a90c3ec0d827c93b77ce95807fe0a38b65f4918cd1"
+        },
+        {
+          "name": "xml",
+          "version": "1.3.14",
+          "sha256": "32d1a1a9f21a59176d84697f96ae3a13a0198420e3e4f1c48abbab7d2425013d"
+        },
+        {
+          "name": "xml-types",
+          "version": "0.3.8",
+          "sha256": "dad5e4ce602b7d1f4be37c0cfd99a261a4573746bfd80d917dc955b72da84c80"
+        },
+        {
+          "name": "yamlet",
+          "version": "1.0.0.1",
+          "sha256": "615cd15d49adc828d5a509c007a8cf91e9f0b4695e1a2eab7059b1913e29eeea"
+        },
+        {
+          "name": "yamlet-aeson",
+          "version": "1.0.0.1",
+          "sha256": "586d713836ab1932228aea09dad2239348d4598cbdfdf371db4d91526cc03cd8"
+        },
+        {
+          "name": "zip-archive",
+          "version": "0.5",
+          "sha256": "928260b9db16e216d38793aba776743399ba977308dd88877a3fdf834ea3bd30"
+        },
+        {
+          "name": "zlib",
+          "version": "0.7.1.1",
+          "sha256": "bf95ab01ed924be800addea195fba5ca97ec69f378368f6ff466bdc29666c1c1"
+        },
+        {
+          "name": "zlib-clib",
+          "version": "1.3.2",
+          "sha256": "539abc4151cac4710f4ea85c40c2ca888986016c0f63af62a3f4b62a306f49b2"
+        }
+      ]
+    }
+  ],
+  "licenses": [
+    {
+      "component": "pandoc (with pandoc-cli and pandoc-lua-engine)",
+      "license": "GPL-2.0-or-later",
+      "url": "https://github.com/jgm/pandoc",
+      "file": "release/pandoc-3.14-wasm/COPYING.md",
+      "as": "pandoc-GPL-2.0-or-later.txt",
+      "parts": [
+        "pandoc",
+        "pandoc-cli",
+        "pandoc-lua-engine"
+      ]
+    },
+    {
+      "component": "pandoc's copyright notices, and those of the code it took from others",
+      "license": "GPL-2.0-or-later",
+      "url": "https://github.com/jgm/pandoc",
+      "file": "release/pandoc-3.14-wasm/COPYRIGHT",
+      "notices": true,
+      "as": "pandoc-COPYRIGHT.txt"
+    },
+    {
+      "component": "pandoc's templates",
+      "license": "GPL-2.0-or-later OR BSD-3-Clause",
+      "url": "https://github.com/jgm/pandoc",
+      "file": "release/pandoc-3.14-wasm/COPYRIGHT",
+      "extract": {
+        "from": "^Pandoc's templates",
+        "to": "^Copyright \\(c\\) 2014--"
+      },
+      "as": "pandoc-templates.txt"
+    },
+    {
+      "component": "dzslides (its JavaScript and CSS, in pandoc's dzslides template)",
+      "license": "WTFPL",
+      "url": "https://github.com/paulrouget/dzslides",
+      "file": "release/pandoc-3.14-wasm/COPYRIGHT",
+      "extract": {
+        "from": "^The dzslides template",
+        "to": "^Released under the Do What"
+      },
+      "as": "dzslides.txt"
+    },
+    {
+      "component": "pandoc's WebAssembly interface and patches (Tweag)",
+      "license": "MIT",
+      "url": "https://github.com/haskell-wasm/pandoc-wasm",
+      "file": "pandoc/wasm/LICENSE",
+      "as": "pandoc-wasm-tweag.txt"
+    },
+    {
+      "component": "Chicago author-date style (pandoc's default citation style)",
+      "license": "CC-BY-SA-3.0",
+      "url": "https://github.com/citation-style-language/styles",
+      "file": "REPO/licenses/CC-BY-SA-3.0-legalcode.txt",
+      "as": "pandoc-default-csl-CC-BY-SA-3.0.txt"
+    },
+    {
+      "component": "aeson",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/aeson-2.3.2.0",
+      "file": "hackage/aeson-2.3.2.0/LICENSE",
+      "parts": [
+        "aeson"
+      ],
+      "as": "aeson.txt"
+    },
+    {
+      "component": "aeson-pretty",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/aeson-pretty-0.8.11",
+      "file": "hackage/aeson-pretty-0.8.11/LICENSE",
+      "parts": [
+        "aeson-pretty"
+      ],
+      "as": "aeson-pretty.txt"
+    },
+    {
+      "component": "ansi-terminal",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/ansi-terminal-1.1.5",
+      "file": "hackage/ansi-terminal-1.1.5/LICENSE",
+      "parts": [
+        "ansi-terminal"
+      ],
+      "as": "ansi-terminal.txt"
+    },
+    {
+      "component": "ansi-terminal-types",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/ansi-terminal-types-1.1.3",
+      "file": "hackage/ansi-terminal-types-1.1.3/LICENSE",
+      "parts": [
+        "ansi-terminal-types"
+      ],
+      "as": "ansi-terminal-types.txt"
+    },
+    {
+      "component": "asciidoc",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/asciidoc-0.1.1.1",
+      "file": "hackage/asciidoc-0.1.1.1/LICENSE",
+      "parts": [
+        "asciidoc"
+      ],
+      "as": "asciidoc.txt"
+    },
+    {
+      "component": "assoc",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/assoc-1.1.1",
+      "file": "hackage/assoc-1.1.1/LICENSE",
+      "parts": [
+        "assoc"
+      ],
+      "as": "assoc.txt"
+    },
+    {
+      "component": "async",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/async-2.2.6",
+      "file": "hackage/async-2.2.6/LICENSE",
+      "parts": [
+        "async"
+      ],
+      "as": "async.txt"
+    },
+    {
+      "component": "attoparsec",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/attoparsec-0.14.4",
+      "file": "hackage/attoparsec-0.14.4/LICENSE",
+      "parts": [
+        "attoparsec"
+      ],
+      "as": "attoparsec.txt"
+    },
+    {
+      "component": "base-compat",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/base-compat-0.13.1",
+      "file": "hackage/base-compat-0.13.1/LICENSE",
+      "parts": [
+        "base-compat"
+      ],
+      "as": "base-compat.txt"
+    },
+    {
+      "component": "base-orphans",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/base-orphans-0.9.4",
+      "file": "hackage/base-orphans-0.9.4/LICENSE",
+      "parts": [
+        "base-orphans"
+      ],
+      "as": "base-orphans.txt"
+    },
+    {
+      "component": "base16",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/base16-2.0",
+      "file": "hackage/base16-2.0/LICENSE",
+      "parts": [
+        "base16"
+      ],
+      "as": "base16.txt"
+    },
+    {
+      "component": "base16-bytestring",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/base16-bytestring-1.0.2.0",
+      "file": "hackage/base16-bytestring-1.0.2.0/LICENSE",
+      "parts": [
+        "base16-bytestring"
+      ],
+      "as": "base16-bytestring.txt"
+    },
+    {
+      "component": "base64-bytestring",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/base64-bytestring-1.2.1.0",
+      "file": "hackage/base64-bytestring-1.2.1.0/LICENSE",
+      "parts": [
+        "base64-bytestring"
+      ],
+      "as": "base64-bytestring.txt"
+    },
+    {
+      "component": "bifunctors",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/bifunctors-5.6.3",
+      "file": "hackage/bifunctors-5.6.3/LICENSE",
+      "parts": [
+        "bifunctors"
+      ],
+      "as": "bifunctors.txt"
+    },
+    {
+      "component": "bitvec",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/bitvec-1.1.6.0",
+      "file": "hackage/bitvec-1.1.6.0/LICENSE",
+      "parts": [
+        "bitvec"
+      ],
+      "as": "bitvec.txt"
+    },
+    {
+      "component": "blaze-builder",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/blaze-builder-0.4.4.1",
+      "file": "hackage/blaze-builder-0.4.4.1/LICENSE",
+      "parts": [
+        "blaze-builder"
+      ],
+      "as": "blaze-builder.txt"
+    },
+    {
+      "component": "blaze-html",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/blaze-html-0.9.2.0",
+      "file": "hackage/blaze-html-0.9.2.0/LICENSE",
+      "parts": [
+        "blaze-html"
+      ],
+      "as": "blaze-html.txt"
+    },
+    {
+      "component": "blaze-markup",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/blaze-markup-0.8.3.0",
+      "file": "hackage/blaze-markup-0.8.3.0/LICENSE",
+      "parts": [
+        "blaze-markup"
+      ],
+      "as": "blaze-markup.txt"
+    },
+    {
+      "component": "case-insensitive",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/case-insensitive-1.2.2.0",
+      "file": "hackage/case-insensitive-1.2.2.0/LICENSE",
+      "parts": [
+        "case-insensitive"
+      ],
+      "as": "case-insensitive.txt"
+    },
+    {
+      "component": "cassava",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/cassava-0.5.4.1",
+      "file": "hackage/cassava-0.5.4.1/LICENSE",
+      "parts": [
+        "cassava"
+      ],
+      "as": "cassava.txt"
+    },
+    {
+      "component": "character-ps",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/character-ps-0.1",
+      "file": "hackage/character-ps-0.1/LICENSE",
+      "parts": [
+        "character-ps"
+      ],
+      "as": "character-ps.txt"
+    },
+    {
+      "component": "citeproc",
+      "license": "BSD-2-Clause",
+      "url": "https://hackage.haskell.org/package/citeproc-0.14.2",
+      "file": "hackage/citeproc-0.14.2/LICENSE",
+      "parts": [
+        "citeproc"
+      ],
+      "as": "citeproc.txt"
+    },
+    {
+      "component": "colour",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/colour-2.3.7",
+      "file": "hackage/colour-2.3.7/LICENSE",
+      "parts": [
+        "colour"
+      ],
+      "as": "colour.txt"
+    },
+    {
+      "component": "commonmark",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/commonmark-0.3.2",
+      "file": "hackage/commonmark-0.3.2/LICENSE",
+      "parts": [
+        "commonmark"
+      ],
+      "as": "commonmark.txt"
+    },
+    {
+      "component": "commonmark-extensions",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/commonmark-extensions-0.2.8",
+      "file": "hackage/commonmark-extensions-0.2.8/LICENSE",
+      "parts": [
+        "commonmark-extensions"
+      ],
+      "as": "commonmark-extensions.txt"
+    },
+    {
+      "component": "commonmark-pandoc",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/commonmark-pandoc-0.3.0.2",
+      "file": "hackage/commonmark-pandoc-0.3.0.2/LICENSE",
+      "parts": [
+        "commonmark-pandoc"
+      ],
+      "as": "commonmark-pandoc.txt"
+    },
+    {
+      "component": "comonad",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/comonad-5.0.10",
+      "file": "hackage/comonad-5.0.10/LICENSE",
+      "parts": [
+        "comonad"
+      ],
+      "as": "comonad.txt"
+    },
+    {
+      "component": "conduit",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/conduit-1.3.6.1",
+      "file": "hackage/conduit-1.3.6.1/LICENSE",
+      "parts": [
+        "conduit"
+      ],
+      "as": "conduit.txt"
+    },
+    {
+      "component": "contravariant",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/contravariant-1.5.6",
+      "file": "hackage/contravariant-1.5.6/LICENSE",
+      "parts": [
+        "contravariant"
+      ],
+      "as": "contravariant.txt"
+    },
+    {
+      "component": "crypton",
+      "license": "BSD-3-Clause AND MIT AND ISC",
+      "url": "https://hackage.haskell.org/package/crypton-2.2.6",
+      "file": "hackage/crypton-2.2.6/LICENSE",
+      "parts": [
+        "crypton"
+      ],
+      "as": "crypton.txt"
+    },
+    {
+      "component": "data-default",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/data-default-0.8.0.2",
+      "file": "hackage/data-default-0.8.0.2/LICENSE",
+      "parts": [
+        "data-default"
+      ],
+      "as": "data-default.txt"
+    },
+    {
+      "component": "data-fix",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/data-fix-0.3.4",
+      "file": "hackage/data-fix-0.3.4/LICENSE",
+      "parts": [
+        "data-fix"
+      ],
+      "as": "data-fix.txt"
+    },
+    {
+      "component": "digest",
+      "license": "BSD-2-Clause",
+      "url": "https://hackage.haskell.org/package/digest-0.0.2.1",
+      "file": "hackage/digest-0.0.2.1/LICENSE",
+      "parts": [
+        "digest"
+      ],
+      "as": "digest.txt"
+    },
+    {
+      "component": "distributive",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/distributive-0.6.3",
+      "file": "hackage/distributive-0.6.3/LICENSE",
+      "parts": [
+        "distributive"
+      ],
+      "as": "distributive.txt"
+    },
+    {
+      "component": "djot",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/djot-0.1.4.3",
+      "file": "hackage/djot-0.1.4.3/LICENSE",
+      "parts": [
+        "djot"
+      ],
+      "as": "djot.txt"
+    },
+    {
+      "component": "dlist",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/dlist-1.0",
+      "file": "hackage/dlist-1.0/license.md",
+      "parts": [
+        "dlist"
+      ],
+      "as": "dlist.txt"
+    },
+    {
+      "component": "doclayout",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/doclayout-0.6",
+      "file": "hackage/doclayout-0.6/LICENSE",
+      "parts": [
+        "doclayout"
+      ],
+      "as": "doclayout.txt"
+    },
+    {
+      "component": "doctemplates",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/doctemplates-0.11.1",
+      "file": "hackage/doctemplates-0.11.1/LICENSE",
+      "parts": [
+        "doctemplates"
+      ],
+      "as": "doctemplates.txt"
+    },
+    {
+      "component": "emojis",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/emojis-0.1.6",
+      "file": "hackage/emojis-0.1.6/LICENSE",
+      "parts": [
+        "emojis"
+      ],
+      "as": "emojis.txt"
+    },
+    {
+      "component": "erf (its package states BSD3 and its author, and ships no licence text)",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/erf-2.0.0.0",
+      "file": "hackage/erf-2.0.0.0/erf.cabal",
+      "parts": [
+        "erf"
+      ],
+      "as": "erf.txt"
+    },
+    {
+      "component": "file-embed",
+      "license": "BSD-2-Clause",
+      "url": "https://hackage.haskell.org/package/file-embed-0.0.16.0",
+      "file": "hackage/file-embed-0.0.16.0/LICENSE",
+      "parts": [
+        "file-embed"
+      ],
+      "as": "file-embed.txt"
+    },
+    {
+      "component": "Glob",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/Glob-0.10.2",
+      "file": "hackage/Glob-0.10.2/LICENSE.txt",
+      "parts": [
+        "Glob"
+      ],
+      "as": "Glob.txt"
+    },
+    {
+      "component": "gridtables",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/gridtables-0.1.1.1",
+      "file": "hackage/gridtables-0.1.1.1/LICENSE",
+      "parts": [
+        "gridtables"
+      ],
+      "as": "gridtables.txt"
+    },
+    {
+      "component": "hashable",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/hashable-1.4.7.0",
+      "file": "hackage/hashable-1.4.7.0/LICENSE",
+      "parts": [
+        "hashable"
+      ],
+      "as": "hashable.txt"
+    },
+    {
+      "component": "hslua",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/hslua-2.5.0",
+      "file": "hackage/hslua-2.5.0/LICENSE",
+      "parts": [
+        "hslua"
+      ],
+      "as": "hslua.txt"
+    },
+    {
+      "component": "hslua-aeson",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/hslua-aeson-2.3.2.1",
+      "file": "hackage/hslua-aeson-2.3.2.1/LICENSE",
+      "parts": [
+        "hslua-aeson"
+      ],
+      "as": "hslua-aeson.txt"
+    },
+    {
+      "component": "hslua-classes",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/hslua-classes-2.3.2",
+      "file": "hackage/hslua-classes-2.3.2/LICENSE",
+      "parts": [
+        "hslua-classes"
+      ],
+      "as": "hslua-classes.txt"
+    },
+    {
+      "component": "hslua-core",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/hslua-core-2.3.2.1",
+      "file": "hackage/hslua-core-2.3.2.1/LICENSE",
+      "parts": [
+        "hslua-core"
+      ],
+      "as": "hslua-core.txt"
+    },
+    {
+      "component": "hslua-list",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/hslua-list-1.1.4",
+      "file": "hackage/hslua-list-1.1.4/LICENSE",
+      "parts": [
+        "hslua-list"
+      ],
+      "as": "hslua-list.txt"
+    },
+    {
+      "component": "hslua-marshalling",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/hslua-marshalling-2.3.2",
+      "file": "hackage/hslua-marshalling-2.3.2/LICENSE",
+      "parts": [
+        "hslua-marshalling"
+      ],
+      "as": "hslua-marshalling.txt"
+    },
+    {
+      "component": "hslua-module-doclayout",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/hslua-module-doclayout-1.2.1.1",
+      "file": "hackage/hslua-module-doclayout-1.2.1.1/LICENSE",
+      "parts": [
+        "hslua-module-doclayout"
+      ],
+      "as": "hslua-module-doclayout.txt"
+    },
+    {
+      "component": "hslua-module-path",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/hslua-module-path-1.2.0",
+      "file": "hackage/hslua-module-path-1.2.0/LICENSE",
+      "parts": [
+        "hslua-module-path"
+      ],
+      "as": "hslua-module-path.txt"
+    },
+    {
+      "component": "hslua-module-system",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/hslua-module-system-1.3.0",
+      "file": "hackage/hslua-module-system-1.3.0/LICENSE",
+      "parts": [
+        "hslua-module-system"
+      ],
+      "as": "hslua-module-system.txt"
+    },
+    {
+      "component": "hslua-module-text",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/hslua-module-text-1.2.0",
+      "file": "hackage/hslua-module-text-1.2.0/LICENSE",
+      "parts": [
+        "hslua-module-text"
+      ],
+      "as": "hslua-module-text.txt"
+    },
+    {
+      "component": "hslua-module-version",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/hslua-module-version-1.2.0.1",
+      "file": "hackage/hslua-module-version-1.2.0.1/LICENSE",
+      "parts": [
+        "hslua-module-version"
+      ],
+      "as": "hslua-module-version.txt"
+    },
+    {
+      "component": "hslua-module-zip",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/hslua-module-zip-1.2.1",
+      "file": "hackage/hslua-module-zip-1.2.1/LICENSE",
+      "parts": [
+        "hslua-module-zip"
+      ],
+      "as": "hslua-module-zip.txt"
+    },
+    {
+      "component": "hslua-objectorientation",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/hslua-objectorientation-2.5.0",
+      "file": "hackage/hslua-objectorientation-2.5.0/LICENSE",
+      "parts": [
+        "hslua-objectorientation"
+      ],
+      "as": "hslua-objectorientation.txt"
+    },
+    {
+      "component": "hslua-packaging",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/hslua-packaging-2.4.1",
+      "file": "hackage/hslua-packaging-2.4.1/LICENSE",
+      "parts": [
+        "hslua-packaging"
+      ],
+      "as": "hslua-packaging.txt"
+    },
+    {
+      "component": "hslua-typing",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/hslua-typing-0.2.0",
+      "file": "hackage/hslua-typing-0.2.0/LICENSE",
+      "parts": [
+        "hslua-typing"
+      ],
+      "as": "hslua-typing.txt"
+    },
+    {
+      "component": "http-types",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/http-types-0.12.6",
+      "file": "hackage/http-types-0.12.6/LICENSE",
+      "parts": [
+        "http-types"
+      ],
+      "as": "http-types.txt"
+    },
+    {
+      "component": "indexed-traversable",
+      "license": "BSD-2-Clause",
+      "url": "https://hackage.haskell.org/package/indexed-traversable-0.1.5",
+      "file": "hackage/indexed-traversable-0.1.5/LICENSE",
+      "parts": [
+        "indexed-traversable"
+      ],
+      "as": "indexed-traversable.txt"
+    },
+    {
+      "component": "indexed-traversable-instances",
+      "license": "BSD-2-Clause",
+      "url": "https://hackage.haskell.org/package/indexed-traversable-instances-0.1.2.1",
+      "file": "hackage/indexed-traversable-instances-0.1.2.1/LICENSE",
+      "parts": [
+        "indexed-traversable-instances"
+      ],
+      "as": "indexed-traversable-instances.txt"
+    },
+    {
+      "component": "integer-conversion",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/integer-conversion-0.1.1",
+      "file": "hackage/integer-conversion-0.1.1/LICENSE",
+      "parts": [
+        "integer-conversion"
+      ],
+      "as": "integer-conversion.txt"
+    },
+    {
+      "component": "integer-logarithms",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/integer-logarithms-1.0.5",
+      "file": "hackage/integer-logarithms-1.0.5/LICENSE",
+      "parts": [
+        "integer-logarithms"
+      ],
+      "as": "integer-logarithms.txt"
+    },
+    {
+      "component": "ipynb",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/ipynb-0.2",
+      "file": "hackage/ipynb-0.2/LICENSE",
+      "parts": [
+        "ipynb"
+      ],
+      "as": "ipynb.txt"
+    },
+    {
+      "component": "jira-wiki-markup",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/jira-wiki-markup-1.5.1",
+      "file": "hackage/jira-wiki-markup-1.5.1/LICENSE",
+      "parts": [
+        "jira-wiki-markup"
+      ],
+      "as": "jira-wiki-markup.txt"
+    },
+    {
+      "component": "JuicyPixels",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/JuicyPixels-3.3.9",
+      "file": "hackage/JuicyPixels-3.3.9/LICENSE",
+      "parts": [
+        "JuicyPixels"
+      ],
+      "as": "JuicyPixels.txt"
+    },
+    {
+      "component": "lpeg",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/lpeg-1.1.0.1",
+      "file": "hackage/lpeg-1.1.0.1/LICENSE",
+      "parts": [
+        "lpeg"
+      ],
+      "as": "lpeg.txt"
+    },
+    {
+      "component": "mime-types",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/mime-types-0.1.2.2",
+      "file": "hackage/mime-types-0.1.2.2/LICENSE",
+      "parts": [
+        "mime-types"
+      ],
+      "as": "mime-types.txt"
+    },
+    {
+      "component": "mono-traversable",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/mono-traversable-1.0.21.0",
+      "file": "hackage/mono-traversable-1.0.21.0/LICENSE",
+      "parts": [
+        "mono-traversable"
+      ],
+      "as": "mono-traversable.txt"
+    },
+    {
+      "component": "network-uri",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/network-uri-2.6.4.2",
+      "file": "hackage/network-uri-2.6.4.2/LICENSE",
+      "parts": [
+        "network-uri"
+      ],
+      "as": "network-uri.txt"
+    },
+    {
+      "component": "OneTuple",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/OneTuple-0.4.3",
+      "file": "hackage/OneTuple-0.4.3/LICENSE",
+      "parts": [
+        "OneTuple"
+      ],
+      "as": "OneTuple.txt"
+    },
+    {
+      "component": "Only",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/Only-0.1",
+      "file": "hackage/Only-0.1/LICENSE",
+      "parts": [
+        "Only"
+      ],
+      "as": "Only.txt"
+    },
+    {
+      "component": "ordered-containers",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/ordered-containers-0.2.5",
+      "file": "hackage/ordered-containers-0.2.5/LICENSE",
+      "parts": [
+        "ordered-containers"
+      ],
+      "as": "ordered-containers.txt"
+    },
+    {
+      "component": "pandoc-lua-marshal",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/pandoc-lua-marshal-0.3.3",
+      "file": "hackage/pandoc-lua-marshal-0.3.3/LICENSE",
+      "parts": [
+        "pandoc-lua-marshal"
+      ],
+      "as": "pandoc-lua-marshal.txt"
+    },
+    {
+      "component": "pandoc-types",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/pandoc-types-1.23.1.2",
+      "file": "hackage/pandoc-types-1.23.1.2/LICENSE",
+      "parts": [
+        "pandoc-types"
+      ],
+      "as": "pandoc-types.txt"
+    },
+    {
+      "component": "prettyprinter",
+      "license": "BSD-2-Clause",
+      "url": "https://hackage.haskell.org/package/prettyprinter-1.7.2",
+      "file": "hackage/prettyprinter-1.7.2/LICENSE.md",
+      "parts": [
+        "prettyprinter"
+      ],
+      "as": "prettyprinter.txt"
+    },
+    {
+      "component": "primitive",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/primitive-0.9.1.0",
+      "file": "hackage/primitive-0.9.1.0/LICENSE",
+      "parts": [
+        "primitive"
+      ],
+      "as": "primitive.txt"
+    },
+    {
+      "component": "QuickCheck",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/QuickCheck-2.18.0.0",
+      "file": "hackage/QuickCheck-2.18.0.0/LICENSE",
+      "parts": [
+        "QuickCheck"
+      ],
+      "as": "QuickCheck.txt"
+    },
+    {
+      "component": "quote-quot",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/quote-quot-0.2.2.0",
+      "file": "hackage/quote-quot-0.2.2.0/LICENSE",
+      "parts": [
+        "quote-quot"
+      ],
+      "as": "quote-quot.txt"
+    },
+    {
+      "component": "random",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/random-1.3.1",
+      "file": "hackage/random-1.3.1/LICENSE",
+      "parts": [
+        "random"
+      ],
+      "as": "random.txt"
+    },
+    {
+      "component": "regex-base",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/regex-base-0.94.0.3",
+      "file": "hackage/regex-base-0.94.0.3/LICENSE",
+      "parts": [
+        "regex-base"
+      ],
+      "as": "regex-base.txt"
+    },
+    {
+      "component": "regex-tdfa",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/regex-tdfa-1.3.2.7",
+      "file": "hackage/regex-tdfa-1.3.2.7/LICENSE",
+      "parts": [
+        "regex-tdfa"
+      ],
+      "as": "regex-tdfa.txt"
+    },
+    {
+      "component": "resourcet",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/resourcet-1.3.0",
+      "file": "hackage/resourcet-1.3.0/LICENSE",
+      "parts": [
+        "resourcet"
+      ],
+      "as": "resourcet.txt"
+    },
+    {
+      "component": "safe",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/safe-0.3.21",
+      "file": "hackage/safe-0.3.21/LICENSE",
+      "parts": [
+        "safe"
+      ],
+      "as": "safe.txt"
+    },
+    {
+      "component": "scientific",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/scientific-0.3.10.0",
+      "file": "hackage/scientific-0.3.10.0/LICENSE",
+      "parts": [
+        "scientific"
+      ],
+      "as": "scientific.txt"
+    },
+    {
+      "component": "semialign",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/semialign-1.4",
+      "file": "hackage/semialign-1.4/LICENSE",
+      "parts": [
+        "semialign"
+      ],
+      "as": "semialign.txt"
+    },
+    {
+      "component": "semigroupoids",
+      "license": "BSD-2-Clause",
+      "url": "https://hackage.haskell.org/package/semigroupoids-6.0.2",
+      "file": "hackage/semigroupoids-6.0.2/LICENSE",
+      "parts": [
+        "semigroupoids"
+      ],
+      "as": "semigroupoids.txt"
+    },
+    {
+      "component": "skylighting (with KDE's syntax definitions, each under the licence it names: LGPL, MIT, GPL and others)",
+      "license": "GPL-2.0-or-later",
+      "url": "https://hackage.haskell.org/package/skylighting-0.15.0.1",
+      "file": "hackage/skylighting-0.15.0.1/LICENSE",
+      "parts": [
+        "skylighting"
+      ],
+      "as": "skylighting.txt"
+    },
+    {
+      "component": "skylighting-core",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/skylighting-core-0.15.0.1",
+      "file": "hackage/skylighting-core-0.15.0.1/LICENSE",
+      "parts": [
+        "skylighting-core"
+      ],
+      "as": "skylighting-core.txt"
+    },
+    {
+      "component": "skylighting-format-ansi",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/skylighting-format-ansi-0.1",
+      "file": "hackage/skylighting-format-ansi-0.1/LICENSE",
+      "parts": [
+        "skylighting-format-ansi"
+      ],
+      "as": "skylighting-format-ansi.txt"
+    },
+    {
+      "component": "skylighting-format-blaze-html",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/skylighting-format-blaze-html-0.1.2.2",
+      "file": "hackage/skylighting-format-blaze-html-0.1.2.2/LICENSE",
+      "parts": [
+        "skylighting-format-blaze-html"
+      ],
+      "as": "skylighting-format-blaze-html.txt"
+    },
+    {
+      "component": "skylighting-format-context",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/skylighting-format-context-0.1.0.2",
+      "file": "hackage/skylighting-format-context-0.1.0.2/LICENSE",
+      "parts": [
+        "skylighting-format-context"
+      ],
+      "as": "skylighting-format-context.txt"
+    },
+    {
+      "component": "skylighting-format-latex",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/skylighting-format-latex-0.1",
+      "file": "hackage/skylighting-format-latex-0.1/LICENSE",
+      "parts": [
+        "skylighting-format-latex"
+      ],
+      "as": "skylighting-format-latex.txt"
+    },
+    {
+      "component": "skylighting-format-typst",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/skylighting-format-typst-0.1",
+      "file": "hackage/skylighting-format-typst-0.1/LICENSE",
+      "parts": [
+        "skylighting-format-typst"
+      ],
+      "as": "skylighting-format-typst.txt"
+    },
+    {
+      "component": "split",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/split-0.2.5.1",
+      "file": "hackage/split-0.2.5.1/LICENSE",
+      "parts": [
+        "split"
+      ],
+      "as": "split.txt"
+    },
+    {
+      "component": "StateVar",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/StateVar-1.2.2",
+      "file": "hackage/StateVar-1.2.2/LICENSE",
+      "parts": [
+        "StateVar"
+      ],
+      "as": "StateVar.txt"
+    },
+    {
+      "component": "strict",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/strict-0.5.1",
+      "file": "hackage/strict-0.5.1/LICENSE",
+      "parts": [
+        "strict"
+      ],
+      "as": "strict.txt"
+    },
+    {
+      "component": "syb",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/syb-0.7.4",
+      "file": "hackage/syb-0.7.4/LICENSE",
+      "parts": [
+        "syb"
+      ],
+      "as": "syb.txt"
+    },
+    {
+      "component": "tagged",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/tagged-0.8.11",
+      "file": "hackage/tagged-0.8.11/LICENSE",
+      "parts": [
+        "tagged"
+      ],
+      "as": "tagged.txt"
+    },
+    {
+      "component": "tagsoup",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/tagsoup-0.14.8",
+      "file": "hackage/tagsoup-0.14.8/LICENSE",
+      "parts": [
+        "tagsoup"
+      ],
+      "as": "tagsoup.txt"
+    },
+    {
+      "component": "temporary",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/temporary-1.3",
+      "file": "hackage/temporary-1.3/LICENSE",
+      "parts": [
+        "temporary"
+      ],
+      "as": "temporary.txt"
+    },
+    {
+      "component": "texmath",
+      "license": "GPL-2.0-or-later",
+      "url": "https://hackage.haskell.org/package/texmath-0.13.3.5",
+      "file": "hackage/texmath-0.13.3.5/LICENSE",
+      "parts": [
+        "texmath"
+      ],
+      "as": "texmath.txt"
+    },
+    {
+      "component": "text-builder",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/text-builder-1.0.0.5",
+      "file": "hackage/text-builder-1.0.0.5/LICENSE",
+      "parts": [
+        "text-builder"
+      ],
+      "as": "text-builder.txt"
+    },
+    {
+      "component": "text-builder-core",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/text-builder-core-0.1.1.3",
+      "file": "hackage/text-builder-core-0.1.1.3/LICENSE",
+      "parts": [
+        "text-builder-core"
+      ],
+      "as": "text-builder-core.txt"
+    },
+    {
+      "component": "text-builder-linear",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/text-builder-linear-0.1.4",
+      "file": "hackage/text-builder-linear-0.1.4/LICENSE",
+      "parts": [
+        "text-builder-linear"
+      ],
+      "as": "text-builder-linear.txt"
+    },
+    {
+      "component": "text-conversions",
+      "license": "ISC",
+      "url": "https://hackage.haskell.org/package/text-conversions-0.3.1.1",
+      "file": "hackage/text-conversions-0.3.1.1/LICENSE",
+      "parts": [
+        "text-conversions"
+      ],
+      "as": "text-conversions.txt"
+    },
+    {
+      "component": "text-iso8601",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/text-iso8601-0.2.0.0",
+      "file": "hackage/text-iso8601-0.2.0.0/LICENSE",
+      "parts": [
+        "text-iso8601"
+      ],
+      "as": "text-iso8601.txt"
+    },
+    {
+      "component": "text-short",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/text-short-0.1.6.1",
+      "file": "hackage/text-short-0.1.6.1/LICENSE",
+      "parts": [
+        "text-short"
+      ],
+      "as": "text-short.txt"
+    },
+    {
+      "component": "th-abstraction",
+      "license": "ISC",
+      "url": "https://hackage.haskell.org/package/th-abstraction-0.7.2.0",
+      "file": "hackage/th-abstraction-0.7.2.0/LICENSE",
+      "parts": [
+        "th-abstraction"
+      ],
+      "as": "th-abstraction.txt"
+    },
+    {
+      "component": "th-compat",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/th-compat-0.1.7",
+      "file": "hackage/th-compat-0.1.7/LICENSE",
+      "parts": [
+        "th-compat"
+      ],
+      "as": "th-compat.txt"
+    },
+    {
+      "component": "th-lift",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/th-lift-0.8.7",
+      "file": "hackage/th-lift-0.8.7/COPYING",
+      "parts": [
+        "th-lift"
+      ],
+      "as": "th-lift.txt"
+    },
+    {
+      "component": "th-lift: BSD3",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/th-lift-0.8.7",
+      "file": "hackage/th-lift-0.8.7/BSD3",
+      "as": "th-lift-BSD3.txt"
+    },
+    {
+      "component": "th-lift: GPL-2",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/th-lift-0.8.7",
+      "file": "hackage/th-lift-0.8.7/GPL-2",
+      "as": "th-lift-GPL-2.txt"
+    },
+    {
+      "component": "th-lift-instances",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/th-lift-instances-0.1.20",
+      "file": "hackage/th-lift-instances-0.1.20/LICENSE",
+      "parts": [
+        "th-lift-instances"
+      ],
+      "as": "th-lift-instances.txt"
+    },
+    {
+      "component": "these",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/these-1.2.1",
+      "file": "hackage/these-1.2.1/LICENSE",
+      "parts": [
+        "these"
+      ],
+      "as": "these.txt"
+    },
+    {
+      "component": "time-compat",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/time-compat-1.9.9",
+      "file": "hackage/time-compat-1.9.9/LICENSE",
+      "parts": [
+        "time-compat"
+      ],
+      "as": "time-compat.txt"
+    },
+    {
+      "component": "toml-parser",
+      "license": "ISC",
+      "url": "https://hackage.haskell.org/package/toml-parser-2.0.2.0",
+      "file": "hackage/toml-parser-2.0.2.0/LICENSE",
+      "parts": [
+        "toml-parser"
+      ],
+      "as": "toml-parser.txt"
+    },
+    {
+      "component": "transformers-compat",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/transformers-compat-0.7.2",
+      "file": "hackage/transformers-compat-0.7.2/LICENSE",
+      "parts": [
+        "transformers-compat"
+      ],
+      "as": "transformers-compat.txt"
+    },
+    {
+      "component": "typed-process",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/typed-process-0.2.13.0",
+      "file": "hackage/typed-process-0.2.13.0/LICENSE",
+      "parts": [
+        "typed-process"
+      ],
+      "as": "typed-process.txt"
+    },
+    {
+      "component": "typst",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/typst-0.12.1",
+      "file": "hackage/typst-0.12.1/LICENSE",
+      "parts": [
+        "typst"
+      ],
+      "as": "typst.txt"
+    },
+    {
+      "component": "typst-symbols",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/typst-symbols-0.3",
+      "file": "hackage/typst-symbols-0.3/LICENSE",
+      "parts": [
+        "typst-symbols"
+      ],
+      "as": "typst-symbols.txt"
+    },
+    {
+      "component": "unicode-collation",
+      "license": "BSD-2-Clause",
+      "url": "https://hackage.haskell.org/package/unicode-collation-0.1.3.7",
+      "file": "hackage/unicode-collation-0.1.3.7/LICENSE",
+      "parts": [
+        "unicode-collation"
+      ],
+      "as": "unicode-collation.txt"
+    },
+    {
+      "component": "unicode-data",
+      "license": "Apache-2.0",
+      "url": "https://hackage.haskell.org/package/unicode-data-0.9.0",
+      "file": "hackage/unicode-data-0.9.0/LICENSE",
+      "parts": [
+        "unicode-data"
+      ],
+      "as": "unicode-data.txt"
+    },
+    {
+      "component": "unicode-transforms",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/unicode-transforms-0.4.0.1",
+      "file": "hackage/unicode-transforms-0.4.0.1/LICENSE",
+      "parts": [
+        "unicode-transforms"
+      ],
+      "as": "unicode-transforms.txt"
+    },
+    {
+      "component": "uniplate",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/uniplate-1.6.13",
+      "file": "hackage/uniplate-1.6.13/LICENSE",
+      "parts": [
+        "uniplate"
+      ],
+      "as": "uniplate.txt"
+    },
+    {
+      "component": "unliftio-core",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/unliftio-core-0.2.1.0",
+      "file": "hackage/unliftio-core-0.2.1.0/LICENSE",
+      "parts": [
+        "unliftio-core"
+      ],
+      "as": "unliftio-core.txt"
+    },
+    {
+      "component": "unordered-containers",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/unordered-containers-0.2.21",
+      "file": "hackage/unordered-containers-0.2.21/LICENSE",
+      "parts": [
+        "unordered-containers"
+      ],
+      "as": "unordered-containers.txt"
+    },
+    {
+      "component": "utf8-string",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/utf8-string-1.0.2",
+      "file": "hackage/utf8-string-1.0.2/LICENSE",
+      "parts": [
+        "utf8-string"
+      ],
+      "as": "utf8-string.txt"
+    },
+    {
+      "component": "uuid-types",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/uuid-types-1.0.6.1",
+      "file": "hackage/uuid-types-1.0.6.1/LICENSE",
+      "parts": [
+        "uuid-types"
+      ],
+      "as": "uuid-types.txt"
+    },
+    {
+      "component": "vector",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/vector-0.13.2.0",
+      "file": "hackage/vector-0.13.2.0/LICENSE",
+      "parts": [
+        "vector"
+      ],
+      "as": "vector.txt"
+    },
+    {
+      "component": "vector-algorithms",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/vector-algorithms-0.9.1.0",
+      "file": "hackage/vector-algorithms-0.9.1.0/LICENSE",
+      "parts": [
+        "vector-algorithms"
+      ],
+      "as": "vector-algorithms.txt"
+    },
+    {
+      "component": "vector-stream",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/vector-stream-0.1.0.1",
+      "file": "hackage/vector-stream-0.1.0.1/LICENSE",
+      "parts": [
+        "vector-stream"
+      ],
+      "as": "vector-stream.txt"
+    },
+    {
+      "component": "witherable",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/witherable-0.5",
+      "file": "hackage/witherable-0.5/LICENSE",
+      "parts": [
+        "witherable"
+      ],
+      "as": "witherable.txt"
+    },
+    {
+      "component": "xml",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/xml-1.3.14",
+      "file": "hackage/xml-1.3.14/LICENSE",
+      "parts": [
+        "xml"
+      ],
+      "as": "xml.txt"
+    },
+    {
+      "component": "xml-types",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/xml-types-0.3.8",
+      "file": "hackage/xml-types-0.3.8/COPYING",
+      "parts": [
+        "xml-types"
+      ],
+      "as": "xml-types.txt"
+    },
+    {
+      "component": "yamlet",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/yamlet-1.0.0.1",
+      "file": "hackage/yamlet-1.0.0.1/LICENSE",
+      "parts": [
+        "yamlet"
+      ],
+      "as": "yamlet.txt"
+    },
+    {
+      "component": "yamlet-aeson",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/yamlet-aeson-1.0.0.1",
+      "file": "hackage/yamlet-aeson-1.0.0.1/LICENSE",
+      "parts": [
+        "yamlet-aeson"
+      ],
+      "as": "yamlet-aeson.txt"
+    },
+    {
+      "component": "zip-archive",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/zip-archive-0.5",
+      "file": "hackage/zip-archive-0.5/LICENSE",
+      "parts": [
+        "zip-archive"
+      ],
+      "as": "zip-archive.txt"
+    },
+    {
+      "component": "zlib",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/zlib-0.7.1.1",
+      "file": "hackage/zlib-0.7.1.1/LICENSE",
+      "parts": [
+        "zlib"
+      ],
+      "as": "zlib.txt"
+    },
+    {
+      "component": "zlib-clib",
+      "license": "Zlib",
+      "url": "https://hackage.haskell.org/package/zlib-clib-1.3.2",
+      "file": "hackage/zlib-clib-1.3.2/LICENSE",
+      "parts": [
+        "zlib-clib"
+      ],
+      "as": "zlib-clib.txt"
+    },
+    {
+      "component": "crypton: ML-KEM (mlkem-native)",
+      "license": "Apache-2.0 OR ISC OR MIT",
+      "url": "https://hackage.haskell.org/package/crypton-2.2.6",
+      "file": "hackage/crypton-2.2.6/cbits/mlkem/LICENSE",
+      "as": "crypton-cbits-mlkem-LICENSE.txt"
+    },
+    {
+      "component": "crypton: ML-DSA (mldsa-native)",
+      "license": "Apache-2.0 OR ISC OR MIT",
+      "url": "https://hackage.haskell.org/package/crypton-2.2.6",
+      "file": "hackage/crypton-2.2.6/cbits/mldsa/LICENSE",
+      "as": "crypton-cbits-mldsa-LICENSE.txt"
+    },
+    {
+      "component": "crypton: s2n code",
+      "license": "Apache-2.0 OR ISC OR MIT-0",
+      "url": "https://hackage.haskell.org/package/crypton-2.2.6",
+      "file": "hackage/crypton-2.2.6/cbits/s2n/LICENSE",
+      "as": "crypton-cbits-s2n-LICENSE.txt"
+    },
+    {
+      "component": "crypton: BearSSL code",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/crypton-2.2.6",
+      "file": "hackage/crypton-2.2.6/cbits/bearssl/LICENSE",
+      "as": "crypton-cbits-bearssl-LICENSE.txt"
+    },
+    {
+      "component": "crypton: AES-GCM after picotls",
+      "license": "MIT",
+      "url": "https://hackage.haskell.org/package/crypton-2.2.6",
+      "file": "hackage/crypton-2.2.6/cbits/aes/LICENSE.fusion",
+      "as": "crypton-cbits-aes-LICENSE-fusion.txt"
+    },
+    {
+      "component": "crypton: CRYPTOGAMS code",
+      "license": "BSD-3-Clause OR GPL-2.0-or-later",
+      "url": "https://hackage.haskell.org/package/crypton-2.2.6",
+      "file": "hackage/crypton-2.2.6/cbits/asm/LICENSE.cryptogams",
+      "as": "crypton-cbits-asm-LICENSE-cryptogams.txt"
+    },
+    {
+      "component": "digest: CRC32C",
+      "license": "BSD-3-Clause",
+      "url": "https://hackage.haskell.org/package/digest-0.0.2.1",
+      "file": "hackage/digest-0.0.2.1/external/crc32c/LICENSE",
+      "as": "digest-external-crc32c-LICENSE.txt"
+    },
+    {
+      "component": "unicode-data: its NOTICE",
+      "license": "Apache-2.0",
+      "url": "https://hackage.haskell.org/package/unicode-data-0.9.0",
+      "file": "hackage/unicode-data-0.9.0/NOTICE",
+      "as": "unicode-data-NOTICE.txt"
+    },
+    {
+      "component": "CSL locales (in citeproc)",
+      "license": "CC-BY-SA-3.0",
+      "url": "https://github.com/citation-style-language/locales",
+      "file": "REPO/licenses/CC-BY-SA-3.0-legalcode.txt",
+      "as": "citeproc-locales-CC-BY-SA-3.0.txt"
+    },
+    {
+      "component": "Unicode's data (in unicode-data, unicode-collation, unicode-transforms and text)",
+      "license": "Unicode-3.0",
+      "url": "https://www.unicode.org/license.txt",
+      "file": "REPO/licenses/unicode-LICENSE-V3.txt",
+      "as": "unicode-data-files.txt"
+    },
+    {
+      "component": "conduit-extra",
+      "license": "MIT",
+      "url": "https://github.com/snoyberg/conduit",
+      "file": "conduit/conduit-extra/LICENSE",
+      "parts": [
+        "conduit-extra"
+      ]
+    },
+    {
+      "component": "ram",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/jappeace/ram",
+      "file": "ram/LICENSE",
+      "parts": [
+        "ram"
+      ]
+    },
+    {
+      "component": "streaming-commons",
+      "license": "MIT",
+      "url": "https://github.com/fpco/streaming-commons",
+      "file": "streaming-commons/LICENSE",
+      "parts": [
+        "streaming-commons"
+      ]
+    },
+    {
+      "component": "xml-conduit",
+      "license": "MIT",
+      "url": "https://github.com/snoyberg/xml",
+      "file": "xml/xml-conduit/LICENSE",
+      "parts": [
+        "xml-conduit"
+      ]
+    },
+    {
+      "component": "splitmix",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/haskellari/splitmix",
+      "file": "splitmix/LICENSE",
+      "parts": [
+        "splitmix"
+      ]
+    },
+    {
+      "component": "lua (with Lua 5.4.8)",
+      "license": "MIT",
+      "url": "https://github.com/hslua/hslua",
+      "file": "hslua/lua/LICENSE",
+      "parts": [
+        "lua"
+      ]
+    },
+    {
+      "component": "GHC's runtime system (rts)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/LICENSE",
+      "as": "ghc-rts.txt",
+      "parts": [
+        "rts"
+      ]
+    },
+    {
+      "component": "array (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/array/LICENSE",
+      "as": "ghc-array.txt",
+      "parts": [
+        "array"
+      ]
+    },
+    {
+      "component": "base (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/base/LICENSE",
+      "as": "ghc-base.txt",
+      "parts": [
+        "base"
+      ]
+    },
+    {
+      "component": "binary (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/binary/LICENSE",
+      "as": "ghc-binary.txt",
+      "parts": [
+        "binary"
+      ]
+    },
+    {
+      "component": "bytestring (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/bytestring/LICENSE",
+      "as": "ghc-bytestring.txt",
+      "parts": [
+        "bytestring"
+      ]
+    },
+    {
+      "component": "containers (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/containers/containers/LICENSE",
+      "as": "ghc-containers.txt",
+      "parts": [
+        "containers"
+      ]
+    },
+    {
+      "component": "deepseq (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/deepseq/LICENSE",
+      "as": "ghc-deepseq.txt",
+      "parts": [
+        "deepseq"
+      ]
+    },
+    {
+      "component": "directory (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/directory/LICENSE",
+      "as": "ghc-directory.txt",
+      "parts": [
+        "directory"
+      ]
+    },
+    {
+      "component": "exceptions (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/exceptions/LICENSE",
+      "as": "ghc-exceptions.txt",
+      "parts": [
+        "exceptions"
+      ]
+    },
+    {
+      "component": "file-io (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/file-io/LICENSE",
+      "as": "ghc-file-io.txt",
+      "parts": [
+        "file-io"
+      ]
+    },
+    {
+      "component": "filepath (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/filepath/LICENSE",
+      "as": "ghc-filepath.txt",
+      "parts": [
+        "filepath"
+      ]
+    },
+    {
+      "component": "ghc-bignum (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/ghc-bignum/LICENSE",
+      "as": "ghc-ghc-bignum.txt",
+      "parts": [
+        "ghc-bignum"
+      ]
+    },
+    {
+      "component": "ghc-boot-th (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/ghc-boot-th/LICENSE",
+      "as": "ghc-ghc-boot-th.txt",
+      "parts": [
+        "ghc-boot-th"
+      ]
+    },
+    {
+      "component": "ghc-internal (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/ghc-internal/LICENSE",
+      "as": "ghc-ghc-internal.txt",
+      "parts": [
+        "ghc-internal"
+      ]
+    },
+    {
+      "component": "ghc-prim (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/ghc-prim/LICENSE",
+      "as": "ghc-ghc-prim.txt",
+      "parts": [
+        "ghc-prim"
+      ]
+    },
+    {
+      "component": "haddock-library (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/utils/haddock/haddock-library/LICENSE",
+      "as": "ghc-haddock-library.txt",
+      "parts": [
+        "haddock-library"
+      ]
+    },
+    {
+      "component": "integer-gmp (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/integer-gmp/LICENSE",
+      "as": "ghc-integer-gmp.txt",
+      "parts": [
+        "integer-gmp"
+      ]
+    },
+    {
+      "component": "mtl (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/mtl/LICENSE",
+      "as": "ghc-mtl.txt",
+      "parts": [
+        "mtl"
+      ]
+    },
+    {
+      "component": "os-string (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/os-string/LICENSE",
+      "as": "ghc-os-string.txt",
+      "parts": [
+        "os-string"
+      ]
+    },
+    {
+      "component": "parsec (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/parsec/LICENSE",
+      "as": "ghc-parsec.txt",
+      "parts": [
+        "parsec"
+      ]
+    },
+    {
+      "component": "pretty (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/pretty/LICENSE",
+      "as": "ghc-pretty.txt",
+      "parts": [
+        "pretty"
+      ]
+    },
+    {
+      "component": "process (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/process/LICENSE",
+      "as": "ghc-process.txt",
+      "parts": [
+        "process"
+      ]
+    },
+    {
+      "component": "stm (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/stm/LICENSE",
+      "as": "ghc-stm.txt",
+      "parts": [
+        "stm"
+      ]
+    },
+    {
+      "component": "template-haskell (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/template-haskell/LICENSE",
+      "as": "ghc-template-haskell.txt",
+      "parts": [
+        "template-haskell"
+      ]
+    },
+    {
+      "component": "template-haskell-lift (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/template-haskell-lift/LICENSE",
+      "as": "ghc-template-haskell-lift.txt",
+      "parts": [
+        "template-haskell-lift"
+      ]
+    },
+    {
+      "component": "template-haskell-quasiquoter (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/template-haskell-quasiquoter/LICENSE",
+      "as": "ghc-template-haskell-quasiquoter.txt",
+      "parts": [
+        "template-haskell-quasiquoter"
+      ]
+    },
+    {
+      "component": "text (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/text/LICENSE",
+      "as": "ghc-text.txt",
+      "parts": [
+        "text"
+      ]
+    },
+    {
+      "component": "time (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/time/LICENSE",
+      "as": "ghc-time.txt",
+      "parts": [
+        "time"
+      ]
+    },
+    {
+      "component": "transformers (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/transformers/LICENSE",
+      "as": "ghc-transformers.txt",
+      "parts": [
+        "transformers"
+      ]
+    },
+    {
+      "component": "unix (with GHC)",
+      "license": "BSD-3-Clause",
+      "url": "https://gitlab.haskell.org/haskell-wasm/ghc",
+      "file": "ghc/libraries/unix/LICENSE",
+      "as": "ghc-unix.txt",
+      "parts": [
+        "unix"
+      ]
+    },
+    {
+      "component": "simdutf (in text)",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://github.com/simdutf/simdutf",
+      "file": "ghc/libraries/text/simdutf/LICENSE-MIT",
+      "as": "simdutf-MIT.txt"
+    },
+    {
+      "component": "GMP 6.3.0 (in ghc-bignum): GNU GPL 2",
+      "license": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+      "url": "https://gmplib.org",
+      "file": "ghc/libraries/ghc-internal/gmp/gmp-tarballs/gmp-6.3.0-nodoc.tar.xz",
+      "inTar": "gmp-6.3.0/COPYINGv2",
+      "as": "gmp-GPL-2.0.txt"
+    },
+    {
+      "component": "GMP 6.3.0 (in ghc-bignum): GNU LGPL 3",
+      "license": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+      "url": "https://gmplib.org",
+      "file": "ghc/libraries/ghc-internal/gmp/gmp-tarballs/gmp-6.3.0-nodoc.tar.xz",
+      "inTar": "gmp-6.3.0/COPYING.LESSERv3",
+      "as": "gmp-LGPL-3.0.txt"
+    },
+    {
+      "component": "GMP 6.3.0 (in ghc-bignum): GNU GPL 3, which the LGPL 3 builds on",
+      "license": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+      "url": "https://gmplib.org",
+      "file": "ghc/libraries/ghc-internal/gmp/gmp-tarballs/gmp-6.3.0-nodoc.tar.xz",
+      "inTar": "gmp-6.3.0/COPYINGv3",
+      "as": "gmp-GPL-3.0.txt"
+    },
+    {
+      "component": "LLVM libc++ (system-cxx-std-lib)",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "url": "https://gitlab.haskell.org/haskell-wasm/llvm-project",
+      "file": "llvm-project/libcxx/LICENSE.TXT",
+      "as": "llvm-libcxx.txt",
+      "parts": [
+        "system-cxx-std-lib"
+      ]
+    },
+    {
+      "component": "LLVM libc++abi",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "url": "https://gitlab.haskell.org/haskell-wasm/llvm-project",
+      "file": "llvm-project/libcxxabi/LICENSE.TXT",
+      "as": "llvm-libcxxabi.txt"
+    },
+    {
+      "component": "LLVM compiler-rt (its built-in functions)",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "url": "https://gitlab.haskell.org/haskell-wasm/llvm-project",
+      "file": "llvm-project/compiler-rt/LICENSE.TXT",
+      "as": "llvm-compiler-rt.txt"
+    },
+    {
+      "component": "wasi-libc",
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "url": "https://gitlab.haskell.org/haskell-wasm/wasi-libc",
+      "file": "wasi-libc/LICENSE-MIT",
+      "as": "wasi-libc-MIT.txt"
+    },
+    {
+      "component": "wasi-libc's list of the code it took from others",
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "url": "https://gitlab.haskell.org/haskell-wasm/wasi-libc",
+      "file": "wasi-libc/LICENSE",
+      "notices": true,
+      "as": "wasi-libc-LICENSE.txt"
+    },
+    {
+      "component": "musl libc, in wasi-libc",
+      "license": "MIT",
+      "url": "https://musl.libc.org",
+      "file": "wasi-libc/libc-top-half/musl/COPYRIGHT",
+      "as": "wasi-libc-musl.txt"
+    },
+    {
+      "component": "cloudlibc, in wasi-libc",
+      "license": "BSD-2-Clause",
+      "url": "https://github.com/NuxiNL/cloudlibc",
+      "file": "wasi-libc/libc-bottom-half/cloudlibc/LICENSE",
+      "as": "wasi-libc-cloudlibc.txt"
+    },
+    {
+      "component": "dlmalloc, in wasi-libc",
+      "license": "CC0-1.0",
+      "url": "https://gee.cs.oswego.edu/dl/html/malloc.html",
+      "file": "wasi-libc/dlmalloc/src/malloc.c",
+      "extract": {
+        "from": "This is a version \\(aka dlmalloc\\)",
+        "to": "\\* Version"
+      },
+      "as": "wasi-libc-dlmalloc.txt"
+    }
+  ],
+  "check": {
+    "fixtures": [
+      {
+        "name": "pandoc-lists.docx",
+        "url": "https://raw.githubusercontent.com/jgm/pandoc/3dde36a9ddd68b8677397d9c59c891d9b8763b89/test/docx/lists.docx",
+        "sha256": "16deaa246fa4c3d06c6ef0764df0f3957b9f96b38cd7da5c1b94e99198970252"
+      },
+      {
+        "name": "pandoc-inline_images.docx",
+        "url": "https://raw.githubusercontent.com/jgm/pandoc/3dde36a9ddd68b8677397d9c59c891d9b8763b89/test/docx/inline_images.docx",
+        "sha256": "e7f289c4722968471fec2344d6cccb033cee2380b5958cf24f8467d86ee72ec8"
+      },
+      {
+        "name": "node-v26.15.0-linux-x64.tar.xz",
+        "url": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.xz",
+        "sha256": "8cca2e7a67e8e7d21ba7929638b18c5ad1c77a3229c1105b687dd1522b7c3fc6"
+      },
+      {
+        "name": "node-v24.24.0-linux-x64.tar.xz",
+        "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz",
+        "sha256": "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17"
+      },
+      {
+        "name": "electron-v44.12.2-linux-x64.zip",
+        "url": "https://github.com/electron/electron/releases/download/v44.12.2/electron-v44.12.2-linux-x64.zip",
+        "sha256": "4cd0f3ae7a1c95dde0320681628023804f56beed5b7d109c586964e267dc9936"
+      },
+      {
+        "name": "node-v22.24.0-linux-x64.tar.xz",
+        "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.xz",
+        "sha256": "d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2"
+      },
+      {
+        "name": "node-v20.20.2-linux-x64.tar.xz",
+        "url": "https://nodejs.org/dist/v20.20.2/node-v20.20.2-linux-x64.tar.xz",
+        "sha256": "df770b2a6f130ed8627c9782c988fda9669fa23898329a61a871e32f965e007d"
+      }
+    ]
+  }
+}
