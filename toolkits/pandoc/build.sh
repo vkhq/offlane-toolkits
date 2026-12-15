@@ -98,11 +98,22 @@ optimization: True
 shared: True
 library-for-ghci: False
 EOF
+# alex and happy, which make Haskell code from grammars while building (in
+# pandoc's own build they come with its Nix shell): built for this Linux,
+# from the versions cabal's plan names, with the Linux GHC on the PATH.
+command -v ghc >/dev/null || { echo "Building alex and happy needs a GHC for Linux (ghc)." >&2; exit 1; }
+command cabal update
+command cabal install --ignore-project --with-compiler=ghc --install-method=copy \
+  --installdir="$TOOLS/native/bin" --constraint='alex ==3.5.4.2' --constraint='happy ==2.2' \
+  alex happy
+export PATH="$TOOLS/native/bin:$PATH"
+alex --version
+happy --version | head -1
+
 cabal() {
   command cabal --with-compiler=wasm32-wasi-ghc --with-hc-pkg=wasm32-wasi-ghc-pkg \
     --with-hsc2hs=wasm32-wasi-hsc2hs --with-haddock=wasm32-wasi-haddock "$@"
 }
-cabal update
 
 # pandoc's cabal.project, without the Git packages it would fetch (they are
 # in the repository above), and the frozen plan, without its index-state

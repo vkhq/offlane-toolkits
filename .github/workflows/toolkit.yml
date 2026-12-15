@@ -100,6 +100,12 @@ jobs:
             command -v gpg >/dev/null || brew install gnupg
           else
             sudo apt-get update -q && sudo apt-get install -yq ninja-build
+            # pandoc builds alex and happy, its grammar tools, with a GHC
+            # for Linux.
+            if [ "$TOOLKIT" = pandoc ]; then
+              command -v ghc >/dev/null || sudo apt-get install -yq ghc
+              ghc --version
+            fi
           fi
           cmake --version | head -1
       - name: Fetch sources
