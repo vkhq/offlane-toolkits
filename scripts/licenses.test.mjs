@@ -216,6 +216,14 @@ test('a syntax definition that changes, or is new, stops the build until it is r
   assert.ok(problems((t) => { t.id = 'documents'; }).some((p) => p.includes('GPL-3.0-or-later isn’t')));
 });
 
+test('a definition’s licence is read from its <language> tag, not from one quoted in a comment', () => {
+  const text = '<?xml version="1.0"?>\n<!--\n- <language>\n-->\n<language name="X" license="MIT" author="A">\n</language>\n';
+  const read = definitionNotices(text);
+  assert.equal(read.stated, 'MIT');
+  assert.equal(read.name, 'X');
+  assert.equal(read.author, 'A');
+});
+
 test('a syntax definition with no licence stated anywhere is accepted in pandoc only', () => {
   const text = '<?xml version="1.0"?>\n<language name="X">\n</language>\n';
   const texts = new Map([['a.xml', text]]);
@@ -226,7 +234,7 @@ test('a syntax definition with no licence stated anywhere is accepted in pandoc 
     ],
   };
   const real = JSON.parse(readFileSync(path.join(ROOT, pandoc.copied.definitions), 'utf8'));
-  assert.equal(real.definitions.filter((d) => d.license === NONE_STATED).length, 30);
+  assert.equal(real.definitions.filter((d) => d.license === NONE_STATED).length, 29);
   // pandoc, with no licence texts for definitions, which this list needs none of.
   const bare = copy(pandoc);
   bare.licenses = bare.licenses.filter((e) => !e.definitions);

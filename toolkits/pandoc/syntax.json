@@ -374,10 +374,9 @@
     },
     {
       "file": "doxygenlua.xml",
-      "stated": null,
-      "license": "LicenseRef-no-licence-stated",
+      "stated": "MIT",
+      "license": "MIT",
       "from": "KDE syntax-highlighting v5.73.0, commit 63489e0ffd38870b8585f8072e7284682d2486e1 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/63489e0ffd38870b8585f8072e7284682d2486e1/data/syntax/doxygenlua.xml), unchanged",
-      "why": "States no licence. No licence is granted to it anywhere in KDE’s repository at that commit (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/63489e0ffd38870b8585f8072e7284682d2486e1/data/syntax/doxygenlua.xml): it has no REUSE.toml or .reuse/dep5, no .license file beside it, and no LICENSES folder. KDE’s README there says “The KSyntaxHighlighting framework is under MIT license. Ideally, use MIT license for your contributions, including new XML files.” (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/63489e0ffd38870b8585f8072e7284682d2486e1/README.md#L119), and the repository’s top-level COPYING is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/63489e0ffd38870b8585f8072e7284682d2486e1/COPYING); neither names the syntax definitions, so neither is taken as a licence given to this file.",
       "notices": []
     },
     {

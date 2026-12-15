@@ -209,7 +209,8 @@ export const licenseIds = (expression) =>
  *  itself: its stated licence, its author, and every copyright and licence
  *  line in its comments, as noticeLines reads them. */
 export function definitionNotices(xml) {
-  const language = xml.match(/<language\b[^>]*>/)?.[0] ?? '';
+  // The real <language> tag, not one quoted in a comment before it.
+  const language = xml.replace(/<!--[\s\S]*?-->/g, '').match(/<language\b[^>]*>/)?.[0] ?? '';
   const attribute = (name) => {
     const value = language.match(new RegExp(`\\b${name}\\s*=\\s*"([^"]*)"`))?.[1];
     return value
