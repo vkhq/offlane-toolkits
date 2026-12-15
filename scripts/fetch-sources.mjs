@@ -14,6 +14,7 @@
 // a source can name the dependency downloads its build would make
 // ("deps"): they are fetched and checked against the SHA-1s its own list
 // pins, so the build makes none and the source archive holds them all.
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import fs from 'node:fs/promises';
@@ -125,6 +126,57 @@ for (const source of toolkit.sources) {
   console.log(`${source.name} ${source.tag ?? ''} at ${tagged}`);
   if (source.deps) await dependencies(source, dir);
 }
+
+/**
+ * Files a toolkit takes as their makers publish them ("downloads"): each
+ * into sources/downloads/, checked against its pinned size and SHA-256.
+ * One with a "signature" is also checked against its makers' key, fetched
+ * from "key" and accepted only if it is the pinned fingerprint. "unzip"
+ * takes files out of a zip, beside it, into <file>.d/.
+ */
+async function download(item) {
+  const into = path.join(sources, 'downloads');
+  await fs.mkdir(into, { recursive: true });
+  const file = path.join(into, item.file);
+  run('curl', ['-fsSL', '--retry', '3', '-o', file, item.url]);
+  const bytes = readFileSync(file);
+  const sum = createHash('sha256').update(bytes).digest('hex');
+  if (bytes.length !== item.size || sum !== item.sha256) {
+    throw new Error(`${item.file} is ${bytes.length} bytes with SHA-256 ${sum}, not the pinned ${item.size} and ${item.sha256}.`);
+  }
+  if (item.signature) {
+    const { url, key, fingerprint } = item.signature;
+    const home = await fs.mkdtemp(path.join(sources, '.gnupg-'));
+    try {
+      const gpg = (...args) => read('gpg', ['--homedir', home, '--batch', '--no-tty', ...args], { stdio: ['ignore', 'pipe', 'pipe'] });
+      const keyFile = path.join(home, 'key.asc');
+      run('curl', ['-fsSL', '--retry', '3', '-o', keyFile, key]);
+      gpg('--import', keyFile);
+      const prints = gpg('--with-colons', '--fingerprint').split('\n')
+        .filter((l) => l.startsWith('fpr:')).map((l) => l.split(':')[9]);
+      if (!prints.includes(fingerprint)) throw new Error(`The key for ${item.file} isn't the pinned ${fingerprint}.`);
+      run('curl', ['-fsSL', '--retry', '3', '-o', `${file}.sig`, url]);
+      // Good only if the signature is valid and made by the pinned key (or
+      // one of its subkeys, which --status-fd names by their primary key).
+      const status = spawnSync('gpg', ['--homedir', home, '--batch', '--status-fd', '1', '--verify', `${file}.sig`, file], { encoding: 'utf8' });
+      const valid = status.stdout.split('\n').find((l) => l.startsWith('[GNUPG:] VALIDSIG '));
+      if (status.status !== 0 || !valid || valid.split(' ').at(-1) !== fingerprint) {
+        throw new Error(`${item.file}'s signature isn't good, or isn't by ${fingerprint}: ${status.stderr}`);
+      }
+      console.log(`  signature by ${fingerprint}: good`);
+    } finally {
+      await fs.rm(home, { recursive: true, force: true });
+    }
+  }
+  for (const member of item.unzip ?? []) {
+    const to = path.join(into, `${item.file}.d`);
+    await fs.mkdir(to, { recursive: true });
+    run('unzip', ['-q', '-o', file, member, '-d', to]);
+  }
+  console.log(`${item.file}: ${item.size} bytes, SHA-256 ${sum}`);
+}
+
+for (const item of toolkit.downloads ?? []) await download(item);
 
 const patches = path.join(ROOT, 'patches', id);
 if (existsSync(patches)) {

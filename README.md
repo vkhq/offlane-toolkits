@@ -14,6 +14,7 @@ Build scripts, pinned sources and CI for the toolkits that [Offlane](https://git
 | `translation` | Mozilla's translation engine (Bergamot 0.6.0, with Marian), as WebAssembly | Translate | builds |
 | `onnxruntime` | ONNX Runtime 1.31.1 (library, CPU only) and `ort-run` | Remove Background | builds; its source comes from Software Heritage's archive, as Microsoft's repository is gone |
 | `raw` | `offlane-raw`, made with LibRaw 0.22.3 and libjpeg-turbo 3.2.1 | camera RAW files, in the Media toolkit | builds |
+| `documents` | Stirling Office Convert 0.5.0 (without its PDF/A part), a Java 25 runtime made from Eclipse Temurin 25.0.5.1, the Carlito and Caladea fonts, and `office-convert` | Office files to PDF and back | builds |
 | `media` | FFmpeg and FFprobe | media tools | planned |
 
 Each is built for Apple silicon Macs (`mac-arm64`), macOS 12 or later, except `translation`, which is one WebAssembly build. The build scripts also know `mac-x64` (Intel Macs, built on an Intel runner); add it to a toolkit's `targets` to build it.
@@ -33,7 +34,7 @@ Models aren't built: they are copied unchanged from their makers. `models/<famil
 ## Layout
 
 ```text
-toolkits/<id>/      toolkit.json (sources, licences, checks), build.sh, check.sh, notices.txt
+toolkits/<id>/      toolkit.json (sources, downloads, licences, checks), build.sh, check.sh, notices.txt
 models/             <family>.json: every model file, pinned, with its licence
 patches/<id>/       any change made to upstream code, each saying why at its top
 licenses/           licence texts for parts whose project isn't fetched whole
@@ -54,7 +55,7 @@ node scripts/check.mjs whisper mac-arm64
 
 ## Publishing
 
-Run the **Toolkit** workflow from `main` with *publish* on. It builds every target, checks it, then, in the `release` environment (which needs approval), signs each Mac program with the Developer ID and the hardened runtime, notarizes it, and publishes `<toolkit>-<version>-r<build>` with a zip per target, the source archive, `manifest.json` and `SHA256SUMS`. A published build is never replaced: a rebuild gets the next build number.
+Run the **Toolkit** workflow from `main` with *publish* on. It builds every target, checks it, then, in the `release` environment (which needs approval), signs each Mac program and library with the Developer ID and the hardened runtime (with only the entitlements `toolkit.json` names, each file saying why: `documents`' `java` has `allow-jit`, for its JIT compiler), notarizes it, and publishes `<toolkit>-<version>-r<build>` with a zip per target, the source archive, `manifest.json` and `SHA256SUMS`. A published build is never replaced: a rebuild gets the next build number.
 
 The `release` environment's secrets: `APPLE_DEVELOPER_ID_P12` (the Developer ID Application certificate and its key, base64) and `APPLE_DEVELOPER_ID_P12_PASSWORD`; `APPLE_API_KEY_P8`, `APPLE_API_KEY_ID` and `APPLE_API_ISSUER` (an App Store Connect API key, for notarizing).
 
@@ -66,12 +67,16 @@ Each toolkit release carries its own licences: every zip includes a `licenses/` 
 
 What a toolkit may contain, and how that is kept true:
 
-- **Only these licences:** MIT, MIT-0, Apache-2.0 (with or without the LLVM exception), BSD-2-Clause, BSD-3-Clause, MPL-2.0, Zlib, libpng-2.0, BSL-1.0, Unlicense, CC0-1.0, NCSA and IJG; and a few older permissions, each read and named in `scripts/licenses.mjs`, that ask nothing, or only that their notice go with every copy (it does, word for word). Never GPL code. `scripts/licenses.mjs` refuses any other.
+- **Only these licences:** MIT, MIT-0, Apache-2.0 (with or without the LLVM exception), BSD-2-Clause, BSD-3-Clause, MPL-2.0, Zlib, libpng-2.0, BSL-1.0, Unlicense, CC0-1.0, NCSA and IJG; and a few older permissions, each read and named in `scripts/licenses.mjs`, that ask nothing, or only that their notice go with every copy (it does, word for word). Never GPL code, but for the one exception below. `scripts/licenses.mjs` refuses any other.
 - **LGPL 2.1 only in a program of its own,** never in a library that the app or another toolkit would link. Its zip says how to build the program again with another version of that library (`licenses/REBUILDING.txt`), and its source archive holds everything that needs. Only `raw` has any: LibRaw.
+- **A Java runtime under GPL-2.0 with the Classpath exception (`GPL-2.0-only WITH Classpath-exception-2.0`) only as a program of its own, in the `documents` toolkit only, never linked into anything.** It sits in a folder of its own (`runtime/`), which its entry in `toolkit.json` names; the entry covers no compiled file; every notice in the runtime's `legal/` folder is listed as reviewed, so a new one stops the build; and no program or library outside that folder links to anything but macOS. Its source is in the source archive beside the release. A GPL library anywhere else, the runtime's licence on anything but the runtime, and the runtime in any other toolkit are refused, and `scripts/licenses.test.mjs` shows it.
+- **OFL-1.1 for fonts only:** an entry under it lists the font files it covers (`.ttf`, `.otf`, `.ttc`) and nothing else, and every font staged must be listed.
+- **Every file in a Java archive is accounted for.** A toolkit that ships a jar lists every library in it (`toolkit.json`'s `jar`): which files are its, by package and path; its Maven description in the jar, at its version; its licence, and where that was settled. A file no library claims, a library the jar describes that isn't listed or is at another version, a licence that isn't allowed (a jar is linked into what loads it, so neither LGPL nor the runtime's licence), or a licence or notice file in the jar that isn't shipped stops the build. Each library's texts go into `licenses/jar/`.
+- **Files taken as their makers publish them** (`toolkit.json`'s `downloads`) are pinned by size and SHA-256, and those their makers sign are checked against the key whose fingerprint is pinned.
 - **Every compiled file is accounted for.** The build keeps the list of every file the compiler read; each must be covered by a licence in the toolkit's `toolkit.json`, or the build stops.
 - **Every notice has been read.** Every copyright or licence line in those files must be in the toolkit's `notices.txt`, so a new upstream version that brings in someone else's code stops the build until a person has read the new lines and listed the licence they need.
 - **Apache-2.0's NOTICE files** above any compiled file must be listed, so they are shipped.
-- **Each zip carries** every licence's full text, `licenses/NOTICES.txt` (every copyright line in the compiled code) and `SOURCE.md`; **each release carries** the complete source as built, so the source of MPL-2.0 code (Bergamot, Eigen) is always beside the binary.
+- **Each zip carries** every licence's full text, `licenses/NOTICES.txt` (every copyright line in the compiled code) and `SOURCE.md`; **each release carries** the complete source as built, so the source of MPL-2.0 code (Bergamot, Eigen, and Saxon-HE and Rhino in `documents`) and of the Java runtime is always beside the binary.
 - **Patches** in `patches/` are under the licence of the file they change.
 
 ## Contributing

@@ -1,0 +1,796 @@
+{
+  "id": "documents",
+  "name": "Stirling Office Convert",
+  "version": "0.5.0",
+  "summary": "Turns Word, Excel, PowerPoint, OpenDocument, RTF and CSV files into PDFs, and PDFs back into Word, PowerPoint and Excel files, on this Mac, with nothing sent anywhere. For the Documents toolkit.",
+  "targets": [
+    "mac-arm64"
+  ],
+  "files": [
+    "bin/office-convert",
+    "lib/office-convert.jar",
+    "runtime/bin/java",
+    "runtime/lib/server/libjvm.dylib",
+    "fonts/Carlito-Regular.ttf",
+    "fonts/Caladea-Regular.ttf"
+  ],
+  "notes": [
+    "office-convert, written for Offlane Toolkits (MIT), runs the converter: its commands are fixed, Java's flags are its own (at most 1 GB of memory), and before Java starts it is confined by macOS's sandbox, with no network at all and no other program. Java's temporary files go into a folder beside the output, removed when it ends.",
+    "Stirling Office Convert 0.5.0's own command-line jar, unchanged but for its PDF/A part, which is taken out: it needed JAXB and JavaBeans Activation, which are under CDDL-1.1 or GPL-2.0 with the Classpath exception, neither allowed here. Without it the toolkit can't make PDF/A copies; every other conversion is as its makers built it.",
+    "A Java 25 runtime made with jlink from Eclipse Temurin 25.0.5.1 (GPL-2.0 with the Classpath exception): java.base, java.desktop, java.xml, java.management, java.logging, jdk.charsets and jdk.localedata only, without debug information, manuals or headers. It is a program of its own: nothing links to it. Its source is in the source archive.",
+    "Carlito and Caladea (SIL Open Font License 1.1), with the same letter widths as Calibri and Cambria, drawn in their place. The converter reads only these fonts and the Liberation Sans it carries, never the Mac's own.",
+    "For Apple silicon Macs."
+  ],
+  "sources": [
+    {
+      "name": "Stirling Office Convert",
+      "url": "https://github.com/Stirling-Tools/Stirling-Office-Convert.git",
+      "tag": "v0.5.0",
+      "commit": "8409fb7dc7d1383e95b17d592ffa7b65f591ca04",
+      "dir": "stirling-office-convert"
+    }
+  ],
+  "downloads": [
+    {
+      "name": "Stirling Office Convert 0.5.0, its command-line jar",
+      "url": "https://github.com/Stirling-Tools/Stirling-Office-Convert/releases/download/v0.5.0/stirling-office-convert-cli.jar",
+      "file": "stirling-office-convert-cli.jar",
+      "size": 40360434,
+      "sha256": "923209c68e053e64638699d4953ae9647466fd465faaf6050ef49d6a2fc8377e",
+      "signature": {
+        "url": "https://github.com/Stirling-Tools/Stirling-Office-Convert/releases/download/v0.5.0/stirling-office-convert-cli.jar.asc",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x92ECB0BEE036225369E37458A7025D27797318D4",
+        "fingerprint": "92ECB0BEE036225369E37458A7025D27797318D4"
+      }
+    },
+    {
+      "name": "Eclipse Temurin 25.0.5.1+2, JDK for macOS on Apple silicon",
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+      "file": "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+      "size": 136452381,
+      "sha256": "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b",
+      "signature": {
+        "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz.sig",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x3B04D753C9050D9A5D343F39843C48A565F8F04B",
+        "fingerprint": "3B04D753C9050D9A5D343F39843C48A565F8F04B"
+      }
+    },
+    {
+      "name": "Eclipse Temurin 25.0.5.1+2, its source",
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk-sources_25.0.5.1_2.tar.gz",
+      "file": "OpenJDK25U-jdk-sources_25.0.5.1_2.tar.gz",
+      "size": 120729473,
+      "sha256": "3fb4af3a690f6c0f47462f3f813a8f09dc4a237f0c6ab462a764f15bc15313a7",
+      "signature": {
+        "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk-sources_25.0.5.1_2.tar.gz.sig",
+        "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x3B04D753C9050D9A5D343F39843C48A565F8F04B",
+        "fingerprint": "3B04D753C9050D9A5D343F39843C48A565F8F04B"
+      }
+    },
+    {
+      "name": "Saxon-HE 12.8, as Saxonica publishes it (its notices)",
+      "url": "https://raw.githubusercontent.com/Saxonica/Saxon-HE/45924081b69cabf8e55baafcfb1833f7c544b823/12/Java/SaxonHE12-8J.zip",
+      "file": "SaxonHE12-8J.zip",
+      "size": 7208886,
+      "sha256": "2ba851aec7925b882208182c48c936230205d558e335636bbe46626bd8003598",
+      "unzip": [
+        "notices/LICENSE.txt",
+        "notices/JAMESCLARK.txt"
+      ]
+    },
+    {
+      "name": "Saxon-HE 12.8, its source",
+      "url": "https://repo1.maven.org/maven2/net/sf/saxon/Saxon-HE/12.8/Saxon-HE-12.8-sources.jar",
+      "file": "Saxon-HE-12.8-sources.jar",
+      "size": 4754350,
+      "sha256": "995a335a4615132012516122cdfbc4f43db8d50bf5bee20df8a9c5c785fffad5"
+    },
+    {
+      "name": "Rhino 1.7.15.1, its source",
+      "url": "https://repo1.maven.org/maven2/org/mozilla/rhino/1.7.15.1/rhino-1.7.15.1-sources.jar",
+      "file": "rhino-1.7.15.1-sources.jar",
+      "size": 1012554,
+      "sha256": "bb6c4b860ea690199b5da29789244eba2f82c4ced9e11ffa4f1b23e386161e94"
+    },
+    {
+      "name": "TwelveMonkeys 3.15.2, its licence",
+      "url": "https://raw.githubusercontent.com/haraldk/TwelveMonkeys/7ac79a772a26e3a4fadbac97be8f7d3fbbb66c08/LICENSE.txt",
+      "file": "TwelveMonkeys-LICENSE.txt",
+      "size": 1516,
+      "sha256": "10e1e2688c74b337e0ca9e3a6a02e16319c3ee4cec79b768bca28ab8823ffde2"
+    },
+    {
+      "name": "XML Resolver 5.3.3, its licence",
+      "url": "https://raw.githubusercontent.com/xmlresolver/xmlresolver/26b72425df69ed51cd18c8f1303234ecb419dc2f/LICENSE.md",
+      "file": "xmlresolver-LICENSE.md",
+      "size": 10402,
+      "sha256": "59cca96c0f6a6a9b674787a1e96d01ef29782a3b245f2e5d7c0fa05d8e9e6ce7"
+    },
+    {
+      "name": "Carlito Regular",
+      "url": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/carlito/Carlito-Regular.ttf",
+      "file": "Carlito-Regular.ttf",
+      "size": 628032,
+      "sha256": "f6418f708baede9789daef5d458c0f53d2a888af9820e8062934e504fedc6595"
+    },
+    {
+      "name": "Carlito Bold",
+      "url": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/carlito/Carlito-Bold.ttf",
+      "file": "Carlito-Bold.ttf",
+      "size": 682468,
+      "sha256": "bb5d20f79b82599ec72983597437373a80f2d2085fa91fc144fd74e876a594db"
+    },
+    {
+      "name": "Carlito Italic",
+      "url": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/carlito/Carlito-Italic.ttf",
+      "file": "Carlito-Italic.ttf",
+      "size": 615236,
+      "sha256": "0b019225e58d702bfedcbd35c21696769f8ee115cb6343f84c2f240312450d1c"
+    },
+    {
+      "name": "Carlito Bold Italic",
+      "url": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/carlito/Carlito-BoldItalic.ttf",
+      "file": "Carlito-BoldItalic.ttf",
+      "size": 808508,
+      "sha256": "b32928186c119599e03ca6a1ffc680fdcb7fac95772f4b95d989cf6cd3861517"
+    },
+    {
+      "name": "Carlito, its licence",
+      "url": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/carlito/OFL.txt",
+      "file": "Carlito-OFL.txt",
+      "size": 4424,
+      "sha256": "58402f82a7c332a700294988fe7554fbb0a63a8d27ccc1ee3bbc640311990a00"
+    },
+    {
+      "name": "Caladea Regular",
+      "url": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/caladea/Caladea-Regular.ttf",
+      "file": "Caladea-Regular.ttf",
+      "size": 81600,
+      "sha256": "f1e899278b7b4491aba5b6a8253c4b04c050cc59b21865be5c37559a775153cd"
+    },
+    {
+      "name": "Caladea Bold",
+      "url": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/caladea/Caladea-Bold.ttf",
+      "file": "Caladea-Bold.ttf",
+      "size": 84492,
+      "sha256": "ae3cb2dcbc925809dd29d2a44e9802211cab66be541bacbfc9c08c74b27c3742"
+    },
+    {
+      "name": "Caladea Italic",
+      "url": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/caladea/Caladea-Italic.ttf",
+      "file": "Caladea-Italic.ttf",
+      "size": 83780,
+      "sha256": "4359a8e24f748b6447b1ff6d7a174febe70961d29f8bb8634b56dacd740a3deb"
+    },
+    {
+      "name": "Caladea Bold Italic",
+      "url": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/caladea/Caladea-BoldItalic.ttf",
+      "file": "Caladea-BoldItalic.ttf",
+      "size": 83356,
+      "sha256": "ccabaa7b7e2fdf253d2b1a5fa699dd8a3df8d835a9eb285ad82631a677eb76c0"
+    },
+    {
+      "name": "Caladea, its licence",
+      "url": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/caladea/OFL.txt",
+      "file": "Caladea-OFL.txt",
+      "size": 4393,
+      "sha256": "ccdab61d371d8c8683a128a92cd7d498dbdb1d37689f7cb21f1bf6b16658d213"
+    }
+  ],
+  "runtime": {
+    "modules": [
+      "java.base",
+      "java.desktop",
+      "java.xml",
+      "java.management",
+      "java.logging",
+      "jdk.charsets",
+      "jdk.localedata"
+    ]
+  },
+  "entitlements": {
+    "runtime/bin/java": "toolkits/documents/java.entitlements"
+  },
+  "licenses": [
+    {
+      "component": "office-convert (Offlane Toolkits)",
+      "license": "MIT",
+      "url": "https://github.com/vkhq/offlane-toolkits",
+      "file": "REPO/toolkits/documents/office-convert/LICENSE",
+      "covers": [
+        "REPO/toolkits/documents/office-convert/**"
+      ]
+    },
+    {
+      "component": "Stirling Office Convert",
+      "license": "MIT",
+      "url": "https://github.com/Stirling-Tools/Stirling-Office-Convert",
+      "file": "stirling-office-convert/LICENSE",
+      "as": "stirling-office-convert-LICENSE.txt"
+    },
+    {
+      "component": "Java runtime (Eclipse Temurin 25.0.5.1, OpenJDK)",
+      "license": "GPL-2.0-only WITH Classpath-exception-2.0",
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2",
+      "file": "STAGE/runtime/legal/java.base/LICENSE",
+      "as": "java-runtime-GPL-2.0-with-Classpath-exception.txt",
+      "runtime": "runtime",
+      "reviewed": [
+        "java.base/ADDITIONAL_LICENSE_INFO",
+        "java.base/ASSEMBLY_EXCEPTION",
+        "java.base/LICENSE",
+        "java.base/aes.md",
+        "java.base/c-libutl.md",
+        "java.base/cldr.md",
+        "java.base/icu.md",
+        "java.base/public_suffix.md",
+        "java.base/siphash.md",
+        "java.base/unicode.md",
+        "java.base/zlib.md",
+        "java.desktop/colorimaging.md",
+        "java.desktop/freetype.md",
+        "java.desktop/giflib.md",
+        "java.desktop/harfbuzz.md",
+        "java.desktop/jpeg.md",
+        "java.desktop/lcms.md",
+        "java.desktop/libpng.md",
+        "java.desktop/mesa3d.md",
+        "java.desktop/pipewire.md",
+        "java.desktop/xwd.md",
+        "java.xml/bcel.md",
+        "java.xml/dom.md",
+        "java.xml/jcup.md",
+        "java.xml/schema10part1.md",
+        "java.xml/schema10part2.md",
+        "java.xml/xalan.md",
+        "java.xml/xerces.md",
+        "java.xml/xhtml10.md",
+        "java.xml/xhtml10schema.md",
+        "java.xml/xhtml11.md",
+        "java.xml/xhtml11schema.md",
+        "java.xml/xmlspec.md",
+        "java.xml/xmlxsd.md",
+        "jdk.localedata/thaidict.md"
+      ]
+    },
+    {
+      "component": "Java runtime: OpenJDK's additional licence information",
+      "license": "GPL-2.0-only WITH Classpath-exception-2.0",
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2",
+      "file": "STAGE/runtime/legal/java.base/ADDITIONAL_LICENSE_INFO",
+      "as": "java-runtime-ADDITIONAL_LICENSE_INFO.txt",
+      "notices": true
+    },
+    {
+      "component": "Java runtime: OpenJDK's assembly exception",
+      "license": "GPL-2.0-only WITH Classpath-exception-2.0",
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2",
+      "file": "STAGE/runtime/legal/java.base/ASSEMBLY_EXCEPTION",
+      "as": "java-runtime-ASSEMBLY_EXCEPTION.txt",
+      "notices": true
+    },
+    {
+      "component": "Carlito",
+      "license": "OFL-1.1",
+      "url": "https://github.com/googlefonts/carlito",
+      "file": "downloads/Carlito-OFL.txt",
+      "as": "Carlito-OFL-1.1.txt",
+      "fonts": [
+        "fonts/Carlito-Regular.ttf",
+        "fonts/Carlito-Bold.ttf",
+        "fonts/Carlito-Italic.ttf",
+        "fonts/Carlito-BoldItalic.ttf"
+      ]
+    },
+    {
+      "component": "Caladea",
+      "license": "OFL-1.1",
+      "url": "https://github.com/huertatipografica/Caladea",
+      "file": "downloads/Caladea-OFL.txt",
+      "as": "Caladea-OFL-1.1.txt",
+      "fonts": [
+        "fonts/Caladea-Regular.ttf",
+        "fonts/Caladea-Bold.ttf",
+        "fonts/Caladea-Italic.ttf",
+        "fonts/Caladea-BoldItalic.ttf"
+      ]
+    }
+  ],
+  "jar": {
+    "file": "lib/office-convert.jar",
+    "remove": [
+      "stirling/software/officeconvert/pdfa/*",
+      "org/verapdf/*",
+      "javax/xml/bind/*",
+      "javax/activation/*",
+      "com/sun/xml/bind/*",
+      "com/sun/xml/txw2/*",
+      "com/sun/istack/*",
+      "javanet/staxutils/*",
+      "font/*",
+      "META-INF/services/javax.xml.bind.JAXBContext",
+      "META-INF/maven/org.verapdf/*",
+      "META-INF/maven/com.sun.istack/*",
+      "META-INF/maven/com.sun.xml.bind/*",
+      "META-INF/maven/org.glassfish.jaxb/*",
+      "META-INF/maven/javax.activation/*",
+      "META-INF/maven/javax.xml.bind/*",
+      "META-INF/licenses/javax.activation-api-1.2.0/*",
+      "META-INF/licenses/jaxb-api-2.4.0-b180830.0359/*",
+      "META-INF/licenses/jaxb-impl-2.3.2/*"
+    ],
+    "removed": "The PDF/A part: Stirling Office Convert's stirling.software.officeconvert.pdfa, which only the command line's --pdfa option uses (office-convert never passes it), and what only it needs, as jdeps shows: veraPDF 1.30.2 (with the font files its parser carries in font/), JAXB 2.3 (jaxb-api 2.4.0-b180830.0359, jaxb-impl and jaxb-runtime 2.3.2, jaxb-core and txw2 2.3.0.1, istack-commons-runtime 3.0.5), JavaBeans Activation 1.2.0 and stax-utils. jaxb-api, JavaBeans Activation and istack-commons are under CDDL-1.1 or GPL-2.0 with the Classpath exception (their licence files and POMs say so), neither allowed here.",
+    "libraries": [
+      {
+        "component": "Stirling Office Convert",
+        "license": "MIT",
+        "url": "https://github.com/Stirling-Tools/Stirling-Office-Convert",
+        "source": "Its repository's LICENSE at v0.5.0, and its README.",
+        "paths": [
+          "stirling/**",
+          "!stirling/software/officeconvert/topdf/docx/hyph/**",
+          "log4j2.simplelog.properties",
+          "log4j2.StatusLogger.properties",
+          "META-INF/MANIFEST.MF",
+          "META-INF/services/*"
+        ],
+        "texts": [
+          "META-INF/licenses/glyph-refs/NOTICE.txt",
+          "META-INF/licenses/hayro-jpeg2000/LICENSE.txt"
+        ],
+        "files": [
+          "stirling-office-convert/LICENSE"
+        ]
+      },
+      {
+        "component": "English hyphenation patterns (OpenOffice.org, from TeX's), in Stirling Office Convert",
+        "license": "LicenseRef-Keep-Notice",
+        "url": "https://github.com/Stirling-Tools/Stirling-Office-Convert/tree/v0.5.0/topdf/src/main/resources/stirling/software/officeconvert/topdf/docx/hyph",
+        "source": "The notice beside each file: “Unlimited copying, redistribution and modification of this file is permitted with this copyright and license information.” Shipped word for word.",
+        "paths": [
+          "stirling/software/officeconvert/topdf/docx/hyph/**"
+        ],
+        "texts": [
+          "stirling/software/officeconvert/topdf/docx/hyph/en_US.txt",
+          "stirling/software/officeconvert/topdf/docx/hyph/en_GB.txt"
+        ]
+      },
+      {
+        "component": "Apache POI 5.5.1 (poi, poi-ooxml, poi-ooxml-lite, poi-scratchpad)",
+        "license": "Apache-2.0",
+        "url": "https://poi.apache.org",
+        "source": "The LICENSE and NOTICE files Apache POI ships, in the jar; its resources are byte for byte those of Maven Central's POI 5.5.1 jars.",
+        "paths": [
+          "org/apache/poi/**",
+          "org/openxmlformats/**",
+          "com/microsoft/schemas/**",
+          "org/etsi/**",
+          "org/w3/x2000/**",
+          "font_metrics.properties"
+        ],
+        "texts": [
+          "META-INF/licenses/poi-5.5.1/LICENSE",
+          "META-INF/licenses/poi-5.5.1/NOTICE",
+          "META-INF/licenses/poi-ooxml-5.5.1/LICENSE",
+          "META-INF/licenses/poi-ooxml-5.5.1/NOTICE",
+          "META-INF/licenses/poi-ooxml-lite-5.5.1/LICENSE",
+          "META-INF/licenses/poi-ooxml-lite-5.5.1/NOTICE",
+          "META-INF/licenses/poi-scratchpad-5.5.1/LICENSE",
+          "META-INF/licenses/poi-scratchpad-5.5.1/NOTICE"
+        ]
+      },
+      {
+        "component": "Apache XMLBeans 5.3.0",
+        "license": "Apache-2.0",
+        "url": "https://xmlbeans.apache.org",
+        "source": "Its LICENSE and NOTICE, in the jar; its POM (no pom.properties) says XMLBeans 5.3.0.",
+        "paths": [
+          "org/apache/xmlbeans/**",
+          "META-INF/maven/org.apache.xmlbeans/**",
+          "META-INF/maven/plugin.xml"
+        ],
+        "texts": [
+          "META-INF/licenses/xmlbeans-5.3.0/LICENSE.txt",
+          "META-INF/licenses/xmlbeans-5.3.0/NOTICE.txt"
+        ]
+      },
+      {
+        "component": "Apache PDFBox 3.0.8 (pdfbox, pdfbox-io, fontbox) and JBIG2 ImageIO 3.0.5",
+        "license": "Apache-2.0 AND LicenseRef-Keep-Notice",
+        "url": "https://pdfbox.apache.org",
+        "source": "Their LICENSE and NOTICE files, in the jar: Apache-2.0, with Adobe's font metrics (AFM), whose notice asks only that it go with every copy.",
+        "paths": [
+          "org/apache/pdfbox/**",
+          "!org/apache/pdfbox/resources/ttf/*.ttf",
+          "org/apache/fontbox/**"
+        ],
+        "maven": [
+          "org.apache.pdfbox:pdfbox:3.0.8",
+          "org.apache.pdfbox:pdfbox-io:3.0.8",
+          "org.apache.pdfbox:fontbox:3.0.8",
+          "org.apache.pdfbox:jbig2-imageio:3.0.5"
+        ],
+        "texts": [
+          "META-INF/licenses/pdfbox-3.0.8/LICENSE",
+          "META-INF/licenses/pdfbox-3.0.8/NOTICE",
+          "META-INF/licenses/pdfbox-io-3.0.8/LICENSE",
+          "META-INF/licenses/pdfbox-io-3.0.8/NOTICE",
+          "META-INF/licenses/fontbox-3.0.8/LICENSE",
+          "META-INF/licenses/fontbox-3.0.8/NOTICE",
+          "META-INF/licenses/jbig2-imageio-3.0.5/LICENSE",
+          "META-INF/licenses/jbig2-imageio-3.0.5/NOTICE"
+        ]
+      },
+      {
+        "component": "Liberation Sans, in PDFBox",
+        "license": "OFL-1.1",
+        "url": "https://github.com/liberationfonts/liberation-fonts",
+        "source": "PDFBox's LICENSE, in the jar, which carries the font's licence in full.",
+        "paths": [
+          "org/apache/pdfbox/resources/ttf/*.ttf"
+        ],
+        "texts": [
+          "META-INF/licenses/pdfbox-3.0.8/LICENSE"
+        ]
+      },
+      {
+        "component": "Apache Commons Codec 1.20.0",
+        "license": "Apache-2.0",
+        "url": "https://commons.apache.org/proper/commons-codec/",
+        "source": "Its LICENSE and NOTICE, in the jar.",
+        "paths": [
+          "org/apache/commons/codec/**"
+        ],
+        "maven": [
+          "commons-codec:commons-codec:1.20.0"
+        ],
+        "texts": [
+          "META-INF/licenses/commons-codec-1.20.0/LICENSE.txt",
+          "META-INF/licenses/commons-codec-1.20.0/NOTICE.txt"
+        ]
+      },
+      {
+        "component": "Apache Commons Collections 4.5.0",
+        "license": "Apache-2.0",
+        "url": "https://commons.apache.org/proper/commons-collections/",
+        "source": "Its LICENSE and NOTICE, in the jar.",
+        "paths": [
+          "org/apache/commons/collections4/**"
+        ],
+        "maven": [
+          "org.apache.commons:commons-collections4:4.5.0"
+        ],
+        "texts": [
+          "META-INF/licenses/commons-collections4-4.5.0/LICENSE.txt",
+          "META-INF/licenses/commons-collections4-4.5.0/NOTICE.txt"
+        ]
+      },
+      {
+        "component": "Apache Commons Compress 1.28.0",
+        "license": "Apache-2.0",
+        "url": "https://commons.apache.org/proper/commons-compress/",
+        "source": "Its LICENSE and NOTICE, in the jar.",
+        "paths": [
+          "org/apache/commons/compress/**"
+        ],
+        "maven": [
+          "org.apache.commons:commons-compress:1.28.0"
+        ],
+        "texts": [
+          "META-INF/licenses/commons-compress-1.28.0/LICENSE.txt",
+          "META-INF/licenses/commons-compress-1.28.0/NOTICE.txt"
+        ]
+      },
+      {
+        "component": "Apache Commons IO 2.21.0",
+        "license": "Apache-2.0",
+        "url": "https://commons.apache.org/proper/commons-io/",
+        "source": "Its LICENSE and NOTICE, in the jar.",
+        "paths": [
+          "org/apache/commons/io/**"
+        ],
+        "maven": [
+          "commons-io:commons-io:2.21.0"
+        ],
+        "texts": [
+          "META-INF/licenses/commons-io-2.21.0/LICENSE.txt",
+          "META-INF/licenses/commons-io-2.21.0/NOTICE.txt"
+        ]
+      },
+      {
+        "component": "Apache Commons Lang 3.18.0",
+        "license": "Apache-2.0",
+        "url": "https://commons.apache.org/proper/commons-lang/",
+        "source": "Its LICENSE and NOTICE, in the jar.",
+        "paths": [
+          "org/apache/commons/lang3/**"
+        ],
+        "maven": [
+          "org.apache.commons:commons-lang3:3.18.0"
+        ],
+        "texts": [
+          "META-INF/licenses/commons-lang3-3.18.0/LICENSE.txt",
+          "META-INF/licenses/commons-lang3-3.18.0/NOTICE.txt"
+        ]
+      },
+      {
+        "component": "Apache Commons Logging 1.4.0",
+        "license": "Apache-2.0",
+        "url": "https://commons.apache.org/proper/commons-logging/",
+        "source": "Its LICENSE and NOTICE, in the jar.",
+        "paths": [
+          "org/apache/commons/logging/**"
+        ],
+        "maven": [
+          "commons-logging:commons-logging:1.4.0"
+        ],
+        "texts": [
+          "META-INF/licenses/commons-logging-1.4.0/LICENSE.txt",
+          "META-INF/licenses/commons-logging-1.4.0/NOTICE.txt"
+        ]
+      },
+      {
+        "component": "Apache Commons Math 3.6.1",
+        "license": "Apache-2.0 AND BSD-3-Clause",
+        "url": "https://commons.apache.org/proper/commons-math/",
+        "source": "Its LICENSE and NOTICE, in the jar: Apache-2.0, with parts under BSD licences that its LICENSE carries.",
+        "paths": [
+          "org/apache/commons/math3/**",
+          "assets/org/apache/commons/math3/**"
+        ],
+        "maven": [
+          "org.apache.commons:commons-math3:3.6.1"
+        ],
+        "texts": [
+          "META-INF/licenses/commons-math3-3.6.1/LICENSE.txt",
+          "META-INF/licenses/commons-math3-3.6.1/NOTICE.txt"
+        ]
+      },
+      {
+        "component": "Apache Log4j API 2.24.3",
+        "license": "Apache-2.0",
+        "url": "https://logging.apache.org/log4j/2.x/",
+        "source": "Its LICENSE and NOTICE, in the jar.",
+        "paths": [
+          "org/apache/logging/log4j/**",
+          "Log4j-charsets.properties"
+        ],
+        "maven": [
+          "org.apache.logging.log4j:log4j-api:2.24.3"
+        ],
+        "texts": [
+          "META-INF/licenses/log4j-api-2.24.3/LICENSE",
+          "META-INF/licenses/log4j-api-2.24.3/NOTICE"
+        ]
+      },
+      {
+        "component": "Jackson 2.21 (annotations, core, databind)",
+        "license": "Apache-2.0",
+        "url": "https://github.com/FasterXML/jackson",
+        "source": "Their LICENSE and NOTICE files, in the jar.",
+        "paths": [
+          "com/fasterxml/jackson/**",
+          "!com/fasterxml/jackson/core/internal/shaded/fdp/**"
+        ],
+        "maven": [
+          "com.fasterxml.jackson.core:jackson-annotations:2.21",
+          "com.fasterxml.jackson.core:jackson-core:2.21.1",
+          "com.fasterxml.jackson.core:jackson-databind:2.21.1"
+        ],
+        "texts": [
+          "META-INF/licenses/jackson-annotations-2.21/LICENSE",
+          "META-INF/licenses/jackson-annotations-2.21/NOTICE",
+          "META-INF/licenses/jackson-core-2.21.1/LICENSE",
+          "META-INF/licenses/jackson-core-2.21.1/NOTICE",
+          "META-INF/licenses/jackson-databind-2.21.1/LICENSE",
+          "META-INF/licenses/jackson-databind-2.21.1/NOTICE"
+        ]
+      },
+      {
+        "component": "FastDoubleParser, in Jackson core (with fast_float and bigint)",
+        "license": "MIT AND BSD-2-Clause",
+        "url": "https://github.com/wrandelshofer/FastDoubleParser",
+        "source": "Its LICENSE, NOTICE and third-party licences, in the jar: MIT, with fast_float (MIT) and bigint (BSD-2-Clause).",
+        "paths": [
+          "com/fasterxml/jackson/core/internal/shaded/fdp/**"
+        ],
+        "texts": [
+          "META-INF/FastDoubleParser-LICENSE",
+          "META-INF/FastDoubleParser-NOTICE",
+          "META-INF/thirdparty-LICENSE"
+        ]
+      },
+      {
+        "component": "curvesapi 1.08",
+        "license": "BSD-3-Clause",
+        "url": "https://github.com/virtuald/curvesapi",
+        "source": "The licence text Stirling Office Convert's build adds to the jar for it (its POM names BSD-3-Clause). The shrinker kept none of its code; its description and licence stay.",
+        "maven": [
+          "com.github.virtuald:curvesapi:1.08"
+        ],
+        "texts": [
+          "META-INF/licenses/curvesapi-1.08/LICENSE.txt"
+        ]
+      },
+      {
+        "component": "SparseBitSet 1.3",
+        "license": "Apache-2.0",
+        "url": "https://github.com/brettwooldridge/SparseBitSet",
+        "source": "The note in the jar, pointing to the Apache-2.0 text in PDFBox's LICENSE; its POM names Apache-2.0.",
+        "paths": [
+          "com/zaxxer/**"
+        ],
+        "maven": [
+          "com.zaxxer:SparseBitSet:1.3"
+        ],
+        "texts": [
+          "META-INF/licenses/SparseBitSet-1.3/LICENSE.txt"
+        ]
+      },
+      {
+        "component": "TwelveMonkeys ImageIO 3.15.2 (common-image, common-io, common-lang, imageio-core, imageio-metadata, imageio-webp)",
+        "license": "BSD-3-Clause",
+        "url": "https://github.com/haraldk/TwelveMonkeys",
+        "source": "No licence text in the jar: its repository's LICENSE.txt at twelvemonkeys-3.15.2, which its POMs name. Its ICC profile (profiles/) is byte for byte that of Maven Central's imageio-core 3.15.2.",
+        "paths": [
+          "com/twelvemonkeys/**",
+          "profiles/**"
+        ],
+        "maven": [
+          "com.twelvemonkeys.common:common-image:3.15.2",
+          "com.twelvemonkeys.common:common-io:3.15.2",
+          "com.twelvemonkeys.common:common-lang:3.15.2",
+          "com.twelvemonkeys.imageio:imageio-core:3.15.2",
+          "com.twelvemonkeys.imageio:imageio-metadata:3.15.2",
+          "com.twelvemonkeys.imageio:imageio-webp:3.15.2"
+        ],
+        "files": [
+          "downloads/TwelveMonkeys-LICENSE.txt"
+        ]
+      },
+      {
+        "component": "pdfbox-graphics2d 3.0.5",
+        "license": "Apache-2.0",
+        "url": "https://github.com/rototor/pdfbox-graphics2d",
+        "source": "The note in the jar, pointing to the Apache-2.0 text in PDFBox's LICENSE; its POM names Apache-2.0.",
+        "paths": [
+          "de/rototor/**"
+        ],
+        "maven": [
+          "de.rototor.pdfbox:graphics2d:3.0.5"
+        ],
+        "texts": [
+          "META-INF/licenses/graphics2d-3.0.5/LICENSE.txt"
+        ]
+      },
+      {
+        "component": "Brotli decoder 0.1.2",
+        "license": "MIT",
+        "url": "https://github.com/google/brotli",
+        "source": "Its licence, in the jar.",
+        "paths": [
+          "org/brotli/**"
+        ],
+        "maven": [
+          "org.brotli:dec:0.1.2"
+        ],
+        "texts": [
+          "META-INF/licenses/dec-0.1.2/LICENSE.txt"
+        ]
+      },
+      {
+        "component": "jsoup 1.23.2",
+        "license": "MIT",
+        "url": "https://jsoup.org",
+        "source": "Its licence, in the jar.",
+        "paths": [
+          "org/jsoup/**",
+          "META-INF/proguard/org.jsoup_jsoup.pro"
+        ],
+        "maven": [
+          "org.jsoup:jsoup:1.23.2"
+        ],
+        "texts": [
+          "META-INF/licenses/jsoup-1.23.2/LICENSE.txt",
+          "META-INF/jsoup/LICENSE"
+        ]
+      },
+      {
+        "component": "Rhino 1.7.15.1",
+        "license": "MPL-2.0 AND BSD-3-Clause",
+        "url": "https://github.com/mozilla/rhino",
+        "source": "Its LICENSE and NOTICE files, in the jar: MPL-2.0, with V8's number conversion code under BSD-3-Clause. Its source is in the source archive.",
+        "paths": [
+          "org/mozilla/**"
+        ],
+        "texts": [
+          "META-INF/licenses/rhino-1.7.15.1/LICENSE.txt",
+          "META-INF/licenses/rhino-1.7.15.1/NOTICE.txt",
+          "META-INF/licenses/rhino-1.7.15.1/NOTICE-tools.txt"
+        ]
+      },
+      {
+        "component": "Saxon-HE 12.8",
+        "license": "MPL-2.0 AND MIT",
+        "url": "https://github.com/Saxonica/Saxon-HE",
+        "source": "No licence text or Maven description in the jar. It is Saxon-HE 12.8: its resources (net/sf/saxon/data) are byte for byte those of Maven Central's Saxon-HE 12.8, whose POM names MPL-2.0; the licence is the notices/LICENSE.txt Saxonica ships with it, and notices/JAMESCLARK.txt (MIT) for the XPath parser Saxon's grew from. Its source is in the source archive.",
+        "paths": [
+          "net/sf/saxon/**"
+        ],
+        "files": [
+          "downloads/SaxonHE12-8J.zip.d/notices/LICENSE.txt",
+          "downloads/SaxonHE12-8J.zip.d/notices/JAMESCLARK.txt"
+        ]
+      },
+      {
+        "component": "XML Resolver 5.3.3 (with its data)",
+        "license": "Apache-2.0 AND LicenseRef-Keep-Notice",
+        "url": "https://github.com/xmlresolver/xmlresolver",
+        "source": "No Maven description or licence of its own in the jar: Saxon-HE 12.8 depends on XML Resolver 5.3.3 and its resources are byte for byte those of Maven Central's xmlresolver 5.3.3 and its data jar, whose POM names Apache-2.0; the licence is its repository's LICENSE.md at 5.3.3. The W3C's schemas and DTDs it carries are under the W3C's notice, in the jar, which asks only that it go with every copy.",
+        "paths": [
+          "org/xmlresolver/**"
+        ],
+        "texts": [
+          "org/xmlresolver/notices/w3c-license.txt"
+        ],
+        "files": [
+          "downloads/xmlresolver-LICENSE.md"
+        ]
+      }
+    ]
+  },
+  "check": {
+    "fixtures": [
+      {
+        "name": "documents-word.docx",
+        "url": "https://raw.githubusercontent.com/apache/poi/094968cfc3d48224db08f0b7f0a6fc341b035114/test-data/document/SampleDoc.docx",
+        "sha256": "ea2c517bd7be4628887eb97f630334b93b894f4522d2c0adae263e602d76df92"
+      },
+      {
+        "name": "documents-word97.doc",
+        "url": "https://raw.githubusercontent.com/apache/poi/094968cfc3d48224db08f0b7f0a6fc341b035114/test-data/document/SampleDoc.doc",
+        "sha256": "717585c0a88f20862c86220163dd03da87cd743970354c6b29add32725f2e833"
+      },
+      {
+        "name": "documents-slides.pptx",
+        "url": "https://raw.githubusercontent.com/apache/poi/094968cfc3d48224db08f0b7f0a6fc341b035114/test-data/slideshow/SampleShow.pptx",
+        "sha256": "bfb4b2f07c9233afd2f32aa5781d849d0c7d225bf03721a10becf487b481d828"
+      },
+      {
+        "name": "documents-slides97.ppt",
+        "url": "https://raw.githubusercontent.com/apache/poi/094968cfc3d48224db08f0b7f0a6fc341b035114/test-data/slideshow/SampleShow.ppt",
+        "sha256": "64275a6685b8f267827178037dcc59de927475e56385725916f4c6039c7ce7f6"
+      },
+      {
+        "name": "documents-sheet.xlsx",
+        "url": "https://raw.githubusercontent.com/apache/poi/094968cfc3d48224db08f0b7f0a6fc341b035114/test-data/spreadsheet/SampleSS.xlsx",
+        "sha256": "44f1b6ef310c370d4902ee3452e6174da25a67bdb09f47850d51b3287cb3db71"
+      },
+      {
+        "name": "documents-sheet97.xls",
+        "url": "https://raw.githubusercontent.com/apache/poi/094968cfc3d48224db08f0b7f0a6fc341b035114/test-data/spreadsheet/SampleSS.xls",
+        "sha256": "53c9bd7337aa79fedf29cef8d81ec47fff39f80e25da9d74bc354cfdf1c43b73"
+      },
+      {
+        "name": "documents-sheet.ods",
+        "url": "https://raw.githubusercontent.com/apache/poi/094968cfc3d48224db08f0b7f0a6fc341b035114/test-data/spreadsheet/SampleSS.ods",
+        "sha256": "a551ef35d3faddae4bf135960bde419f4a0140f9398c2218614b089ae8a4b46f"
+      },
+      {
+        "name": "documents-text.odt",
+        "url": "https://raw.githubusercontent.com/apache/tika/8e2ab0c58b62d74245b29689306ac6e1b79f36a1/tika-parsers/tika-parsers-standard/tika-parsers-standard-modules/tika-parser-miscoffice-module/src/test/resources/test-documents/testOpenOffice2.odt",
+        "sha256": "daee7b62602780f2599c19b3593a1e455a21e041959416304c112bdb136640bb"
+      },
+      {
+        "name": "documents-text.rtf",
+        "url": "https://raw.githubusercontent.com/apache/tika/8e2ab0c58b62d74245b29689306ac6e1b79f36a1/tika-parsers/tika-parsers-standard/tika-parsers-standard-modules/tika-parser-microsoft-module/src/test/resources/test-documents/testRTF.rtf",
+        "sha256": "c0f8456daa73640c7c9aeda5c7c2c70284ece2bc1df3ff902f8dc07f0f6ab465"
+      },
+      {
+        "name": "documents-table.csv",
+        "url": "https://raw.githubusercontent.com/apache/tika/8e2ab0c58b62d74245b29689306ac6e1b79f36a1/tika-parsers/tika-parsers-standard/tika-parsers-standard-package/src/test/resources/test-documents/testCSV.csv",
+        "sha256": "4e73e64a48d176abb8f697fa716bf52cd4d74b8a5ad5e62148923800140e1ef9"
+      }
+    ]
+  }
+}

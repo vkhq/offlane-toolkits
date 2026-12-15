@@ -1,0 +1,4 @@
+# Every copyright and licence line in the files compiled into this toolkit,
+# each read and matched to a licence in toolkit.json. Rewritten by
+# scripts/licenses.mjs --update-notices; review every new line.
+SPDX-License-Identifier: MIT
