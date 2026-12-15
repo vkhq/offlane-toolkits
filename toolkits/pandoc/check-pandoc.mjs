@@ -244,7 +244,7 @@ if (linuxX64) {
   }
 }
 
-console.log('\n== Time and memory of each conversion (wall time; of it, after pandoc.wasm was compiled; peak memory of the process; pandoc's WebAssembly memory)');
+console.log('\n== Time and memory of each conversion (wall time; of it, after pandoc.wasm was compiled; peak memory of the process; the WebAssembly memory)');
 console.log('| Runtime | Conversion | Result | Time | After compiling | Peak memory | Wasm memory |');
 console.log('| --- | --- | --- | ---: | ---: | ---: | ---: |');
 for (const r of rows) {
