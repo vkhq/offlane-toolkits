@@ -1,0 +1,270 @@
+# skylighting 0.15.0.1, without 12 of the syntax definitions it compiles in,
+# whose licences Offlane can't pass on:
+#   GPL-3.0-or-later: SystemVerilog.
+#   "GPL v2", which may mean version 2 only: R.
+#   The GNU Free Documentation License: Jira, MediaWiki.
+#   No licence stated, in the definition or anywhere in KDE's
+#   syntax-highlighting, where they come from: Eiffel, JavaScript, Makefile,
+#   Pike, Python, SQL (MySQL), SQL (PostgreSQL), Verilog.
+# Each is taken out of skylighting's modules and its syntaxMap, and its
+# module and the XML it was made from are removed, so neither pandoc.wasm
+# nor its source archive holds them. Code blocks in those languages are
+# converted without syntax colouring, as for any language skylighting
+# doesn't know. Should their makers state a licence that allows it, a later
+# version can put them back.
+#
+# Applies in sources/hackage (one folder per package). Under the licence of
+# the files it changes, skylighting's.
+# apply-in: .
+# remove: skylighting-0.15.0.1/src/Skylighting/Syntax/Systemverilog.hs
+# remove: skylighting-0.15.0.1/src/Skylighting/Syntax/R.hs
+# remove: skylighting-0.15.0.1/src/Skylighting/Syntax/Jira.hs
+# remove: skylighting-0.15.0.1/src/Skylighting/Syntax/Mediawiki.hs
+# remove: skylighting-0.15.0.1/src/Skylighting/Syntax/Eiffel.hs
+# remove: skylighting-0.15.0.1/src/Skylighting/Syntax/Javascript.hs
+# remove: skylighting-0.15.0.1/src/Skylighting/Syntax/Makefile.hs
+# remove: skylighting-0.15.0.1/src/Skylighting/Syntax/Pike.hs
+# remove: skylighting-0.15.0.1/src/Skylighting/Syntax/Python.hs
+# remove: skylighting-0.15.0.1/src/Skylighting/Syntax/SqlMysql.hs
+# remove: skylighting-0.15.0.1/src/Skylighting/Syntax/SqlPostgresql.hs
+# remove: skylighting-0.15.0.1/src/Skylighting/Syntax/Verilog.hs
+# remove: skylighting-core-0.15.0.1/xml/systemverilog.xml
+# remove: skylighting-core-0.15.0.1/xml/r.xml
+# remove: skylighting-core-0.15.0.1/xml/jira.xml
+# remove: skylighting-core-0.15.0.1/xml/mediawiki.xml
+# remove: skylighting-core-0.15.0.1/xml/eiffel.xml
+# remove: skylighting-core-0.15.0.1/xml/javascript.xml
+# remove: skylighting-core-0.15.0.1/xml/makefile.xml
+# remove: skylighting-core-0.15.0.1/xml/pike.xml
+# remove: skylighting-core-0.15.0.1/xml/python.xml
+# remove: skylighting-core-0.15.0.1/xml/sql-mysql.xml
+# remove: skylighting-core-0.15.0.1/xml/sql-postgresql.xml
+# remove: skylighting-core-0.15.0.1/xml/verilog.xml
+diff --git a/skylighting-0.15.0.1/skylighting.cabal b/skylighting-0.15.0.1/skylighting.cabal
+--- a/skylighting-0.15.0.1/skylighting.cabal
++++ b/skylighting-0.15.0.1/skylighting.cabal
+@@ -93,7 +93,6 @@
+                        Skylighting.Syntax.Doxygen
+                        Skylighting.Syntax.Doxygenlua
+                        Skylighting.Syntax.Dtd
+-                       Skylighting.Syntax.Eiffel
+                        Skylighting.Syntax.Elixir
+                        Skylighting.Syntax.ElixirEex
+                        Skylighting.Syntax.ElixirHeex
+@@ -126,10 +125,8 @@
+                        Skylighting.Syntax.J
+                        Skylighting.Syntax.Java
+                        Skylighting.Syntax.Javadoc
+-                       Skylighting.Syntax.Javascript
+                        Skylighting.Syntax.JavascriptReact
+                        Skylighting.Syntax.Jinja
+-                       Skylighting.Syntax.Jira
+                        Skylighting.Syntax.Json
+                        Skylighting.Syntax.Jsp
+                        Skylighting.Syntax.Julia
+@@ -144,13 +141,11 @@
+                        Skylighting.Syntax.Logfile
+                        Skylighting.Syntax.Lua
+                        Skylighting.Syntax.M4
+-                       Skylighting.Syntax.Makefile
+                        Skylighting.Syntax.Mandoc
+                        Skylighting.Syntax.Markdown
+                        Skylighting.Syntax.Mathematica
+                        Skylighting.Syntax.Matlab
+                        Skylighting.Syntax.Maxima
+-                       Skylighting.Syntax.Mediawiki
+                        Skylighting.Syntax.Mermaid
+                        Skylighting.Syntax.Meson
+                        Skylighting.Syntax.Metafont
+@@ -178,7 +173,6 @@
+                        Skylighting.Syntax.Pascal
+                        Skylighting.Syntax.Perl
+                        Skylighting.Syntax.Php
+-                       Skylighting.Syntax.Pike
+                        Skylighting.Syntax.Postscript
+                        Skylighting.Syntax.Povray
+                        Skylighting.Syntax.Powershell
+@@ -187,11 +181,9 @@
+                        Skylighting.Syntax.Pure
+                        Skylighting.Syntax.Purebasic
+                        Skylighting.Syntax.Purescript
+-                       Skylighting.Syntax.Python
+                        Skylighting.Syntax.Q
+                        Skylighting.Syntax.Qml
+                        Skylighting.Syntax.Quarto
+-                       Skylighting.Syntax.R
+                        Skylighting.Syntax.Racket
+                        Skylighting.Syntax.Raku
+                        Skylighting.Syntax.Rdoc
+@@ -216,12 +208,9 @@
+                        Skylighting.Syntax.Sparql
+                        Skylighting.Syntax.SpdxComments
+                        Skylighting.Syntax.Sql
+-                       Skylighting.Syntax.SqlMysql
+-                       Skylighting.Syntax.SqlPostgresql
+                        Skylighting.Syntax.Stan
+                        Skylighting.Syntax.Stata
+                        Skylighting.Syntax.Swift
+-                       Skylighting.Syntax.Systemverilog
+                        Skylighting.Syntax.Tcl
+                        Skylighting.Syntax.Tcsh
+                        Skylighting.Syntax.Terraform
+@@ -232,7 +221,6 @@
+                        Skylighting.Syntax.Toml
+                        Skylighting.Syntax.Typescript
+                        Skylighting.Syntax.Typst
+-                       Skylighting.Syntax.Verilog
+                        Skylighting.Syntax.Vhdl
+                        Skylighting.Syntax.Vue
+                        Skylighting.Syntax.Xml
+diff --git a/skylighting-0.15.0.1/src/Skylighting/Syntax.hs b/skylighting-0.15.0.1/src/Skylighting/Syntax.hs
+--- a/skylighting-0.15.0.1/src/Skylighting/Syntax.hs
++++ b/skylighting-0.15.0.1/src/Skylighting/Syntax.hs
+@@ -49,7 +49,6 @@
+ import qualified Skylighting.Syntax.Doxygen
+ import qualified Skylighting.Syntax.Doxygenlua
+ import qualified Skylighting.Syntax.Dtd
+-import qualified Skylighting.Syntax.Eiffel
+ import qualified Skylighting.Syntax.Elixir
+ import qualified Skylighting.Syntax.ElixirEex
+ import qualified Skylighting.Syntax.ElixirHeex
+@@ -82,10 +81,8 @@
+ import qualified Skylighting.Syntax.J
+ import qualified Skylighting.Syntax.Java
+ import qualified Skylighting.Syntax.Javadoc
+-import qualified Skylighting.Syntax.Javascript
+ import qualified Skylighting.Syntax.JavascriptReact
+ import qualified Skylighting.Syntax.Jinja
+-import qualified Skylighting.Syntax.Jira
+ import qualified Skylighting.Syntax.Json
+ import qualified Skylighting.Syntax.Jsp
+ import qualified Skylighting.Syntax.Julia
+@@ -100,13 +97,11 @@
+ import qualified Skylighting.Syntax.Logfile
+ import qualified Skylighting.Syntax.Lua
+ import qualified Skylighting.Syntax.M4
+-import qualified Skylighting.Syntax.Makefile
+ import qualified Skylighting.Syntax.Mandoc
+ import qualified Skylighting.Syntax.Markdown
+ import qualified Skylighting.Syntax.Mathematica
+ import qualified Skylighting.Syntax.Matlab
+ import qualified Skylighting.Syntax.Maxima
+-import qualified Skylighting.Syntax.Mediawiki
+ import qualified Skylighting.Syntax.Mermaid
+ import qualified Skylighting.Syntax.Meson
+ import qualified Skylighting.Syntax.Metafont
+@@ -134,7 +129,6 @@
+ import qualified Skylighting.Syntax.Pascal
+ import qualified Skylighting.Syntax.Perl
+ import qualified Skylighting.Syntax.Php
+-import qualified Skylighting.Syntax.Pike
+ import qualified Skylighting.Syntax.Postscript
+ import qualified Skylighting.Syntax.Povray
+ import qualified Skylighting.Syntax.Powershell
+@@ -143,11 +137,9 @@
+ import qualified Skylighting.Syntax.Pure
+ import qualified Skylighting.Syntax.Purebasic
+ import qualified Skylighting.Syntax.Purescript
+-import qualified Skylighting.Syntax.Python
+ import qualified Skylighting.Syntax.Q
+ import qualified Skylighting.Syntax.Qml
+ import qualified Skylighting.Syntax.Quarto
+-import qualified Skylighting.Syntax.R
+ import qualified Skylighting.Syntax.Racket
+ import qualified Skylighting.Syntax.Raku
+ import qualified Skylighting.Syntax.Rdoc
+@@ -172,12 +164,9 @@
+ import qualified Skylighting.Syntax.Sparql
+ import qualified Skylighting.Syntax.SpdxComments
+ import qualified Skylighting.Syntax.Sql
+-import qualified Skylighting.Syntax.SqlMysql
+-import qualified Skylighting.Syntax.SqlPostgresql
+ import qualified Skylighting.Syntax.Stan
+ import qualified Skylighting.Syntax.Stata
+ import qualified Skylighting.Syntax.Swift
+-import qualified Skylighting.Syntax.Systemverilog
+ import qualified Skylighting.Syntax.Tcl
+ import qualified Skylighting.Syntax.Tcsh
+ import qualified Skylighting.Syntax.Terraform
+@@ -188,7 +177,6 @@
+ import qualified Skylighting.Syntax.Toml
+ import qualified Skylighting.Syntax.Typescript
+ import qualified Skylighting.Syntax.Typst
+-import qualified Skylighting.Syntax.Verilog
+ import qualified Skylighting.Syntax.Vhdl
+ import qualified Skylighting.Syntax.Vue
+ import qualified Skylighting.Syntax.Xml
+@@ -248,7 +236,6 @@
+   ,  ("Doxygen", Skylighting.Syntax.Doxygen.syntax)
+   ,  ("DoxygenLua", Skylighting.Syntax.Doxygenlua.syntax)
+   ,  ("DTD", Skylighting.Syntax.Dtd.syntax)
+-  ,  ("Eiffel", Skylighting.Syntax.Eiffel.syntax)
+   ,  ("Elixir", Skylighting.Syntax.Elixir.syntax)
+   ,  ("Elixir/EEx", Skylighting.Syntax.ElixirEex.syntax)
+   ,  ("Elixir/HEEx", Skylighting.Syntax.ElixirHeex.syntax)
+@@ -281,10 +268,8 @@
+   ,  ("J", Skylighting.Syntax.J.syntax)
+   ,  ("Java", Skylighting.Syntax.Java.syntax)
+   ,  ("Javadoc", Skylighting.Syntax.Javadoc.syntax)
+-  ,  ("JavaScript", Skylighting.Syntax.Javascript.syntax)
+   ,  ("JavaScript React (JSX)", Skylighting.Syntax.JavascriptReact.syntax)
+   ,  ("Jinja", Skylighting.Syntax.Jinja.syntax)
+-  ,  ("Jira", Skylighting.Syntax.Jira.syntax)
+   ,  ("JSON", Skylighting.Syntax.Json.syntax)
+   ,  ("JSP", Skylighting.Syntax.Jsp.syntax)
+   ,  ("Julia", Skylighting.Syntax.Julia.syntax)
+@@ -299,13 +284,11 @@
+   ,  ("Log File (simplified)", Skylighting.Syntax.Logfile.syntax)
+   ,  ("Lua", Skylighting.Syntax.Lua.syntax)
+   ,  ("GNU M4", Skylighting.Syntax.M4.syntax)
+-  ,  ("Makefile", Skylighting.Syntax.Makefile.syntax)
+   ,  ("Troff Mandoc", Skylighting.Syntax.Mandoc.syntax)
+   ,  ("Markdown", Skylighting.Syntax.Markdown.syntax)
+   ,  ("Mathematica", Skylighting.Syntax.Mathematica.syntax)
+   ,  ("Matlab", Skylighting.Syntax.Matlab.syntax)
+   ,  ("Maxima", Skylighting.Syntax.Maxima.syntax)
+-  ,  ("MediaWiki", Skylighting.Syntax.Mediawiki.syntax)
+   ,  ("Mermaid", Skylighting.Syntax.Mermaid.syntax)
+   ,  ("Meson", Skylighting.Syntax.Meson.syntax)
+   ,  ("Metapost/Metafont", Skylighting.Syntax.Metafont.syntax)
+@@ -333,7 +316,6 @@
+   ,  ("Pascal", Skylighting.Syntax.Pascal.syntax)
+   ,  ("Perl", Skylighting.Syntax.Perl.syntax)
+   ,  ("PHP/PHP", Skylighting.Syntax.Php.syntax)
+-  ,  ("Pike", Skylighting.Syntax.Pike.syntax)
+   ,  ("PostScript", Skylighting.Syntax.Postscript.syntax)
+   ,  ("POV-Ray", Skylighting.Syntax.Povray.syntax)
+   ,  ("PowerShell", Skylighting.Syntax.Powershell.syntax)
+@@ -342,11 +324,9 @@
+   ,  ("Pure", Skylighting.Syntax.Pure.syntax)
+   ,  ("PureBasic", Skylighting.Syntax.Purebasic.syntax)
+   ,  ("PureScript", Skylighting.Syntax.Purescript.syntax)
+-  ,  ("Python", Skylighting.Syntax.Python.syntax)
+   ,  ("q", Skylighting.Syntax.Q.syntax)
+   ,  ("QML", Skylighting.Syntax.Qml.syntax)
+   ,  ("Quarto", Skylighting.Syntax.Quarto.syntax)
+-  ,  ("R Script", Skylighting.Syntax.R.syntax)
+   ,  ("Racket", Skylighting.Syntax.Racket.syntax)
+   ,  ("Raku", Skylighting.Syntax.Raku.syntax)
+   ,  ("R documentation", Skylighting.Syntax.Rdoc.syntax)
+@@ -371,12 +351,9 @@
+   ,  ("SPARQL", Skylighting.Syntax.Sparql.syntax)
+   ,  ("SPDX-Comments", Skylighting.Syntax.SpdxComments.syntax)
+   ,  ("SQL", Skylighting.Syntax.Sql.syntax)
+-  ,  ("SQL (MySQL)", Skylighting.Syntax.SqlMysql.syntax)
+-  ,  ("SQL (PostgreSQL)", Skylighting.Syntax.SqlPostgresql.syntax)
+   ,  ("Stan", Skylighting.Syntax.Stan.syntax)
+   ,  ("Stata", Skylighting.Syntax.Stata.syntax)
+   ,  ("Swift", Skylighting.Syntax.Swift.syntax)
+-  ,  ("SystemVerilog", Skylighting.Syntax.Systemverilog.syntax)
+   ,  ("Tcl/Tk", Skylighting.Syntax.Tcl.syntax)
+   ,  ("Tcsh", Skylighting.Syntax.Tcsh.syntax)
+   ,  ("Terraform", Skylighting.Syntax.Terraform.syntax)
+@@ -387,7 +364,6 @@
+   ,  ("TOML", Skylighting.Syntax.Toml.syntax)
+   ,  ("TypeScript", Skylighting.Syntax.Typescript.syntax)
+   ,  ("Typst", Skylighting.Syntax.Typst.syntax)
+-  ,  ("Verilog", Skylighting.Syntax.Verilog.syntax)
+   ,  ("VHDL", Skylighting.Syntax.Vhdl.syntax)
+   ,  ("Vue", Skylighting.Syntax.Vue.syntax)
+   ,  ("XML", Skylighting.Syntax.Xml.syntax)

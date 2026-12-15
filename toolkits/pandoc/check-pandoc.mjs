@@ -4,6 +4,9 @@
 // runs: each turns the pinned DOCX files into Markdown, HTML, ODT, RTF and
 // EPUB, and Markdown back into DOCX; check-output.py opens every result
 // with Python's own readers and finds its text, and pandoc reads each back.
+// Markdown with a Python code block (a language whose syntax definition
+// this build leaves out) must still convert, its code uncoloured, while
+// Haskell code is still coloured.
 // Damaged documents must end with pandoc's error, not hang or crash. Each
 // conversion runs in a process of its own, with a time limit; its time and
 // peak memory go in the log. Node.js 22 and 20 are tried too, and the log
@@ -193,6 +196,45 @@ for (const rt of runtimes) {
       checkOutput(rt, 'docx', 'docx', file, read(folder, 'out.docx'), writtenPhrases);
     }
     rmSync(folder, { recursive: true, force: true });
+  }
+
+  // Code blocks: one in Python, whose syntax definition this build leaves
+  // out, still converts (its code as it is, without colouring); one in
+  // Haskell is still coloured.
+  {
+    const code = '# Code\n\n```python\ndef greet(name):\n    return f"Hello, {name}!"\n```\n\n' +
+      '```haskell\nmain :: IO ()\nmain = putStrLn "Hello"\n```\n';
+    const html = convert(rt, 'markdown with code → html', {
+      from: 'markdown', to: 'html', 'input-files': ['in.md'], 'output-file': 'out.html', standalone: true,
+      metadata: { title: 'Code' },
+    }, { 'in.md': code });
+    if (!html.result.ok) fail(`${rt.name}: Markdown with a Python code block → html: ${html.result.stderr}`);
+    else {
+      const out = read(html.folder, 'out.html').toString('utf8');
+      const python = out.match(/<pre[^>]*class="[^"]*python[^"]*"[^>]*>([\s\S]*?)<\/pre>/)?.[1] ?? '';
+      const haskell = out.match(/<pre[^>]*class="[^"]*haskell[^"]*"[^>]*>([\s\S]*?)<\/pre>/)?.[1] ?? '';
+      const text = (s) => s.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+      if (!text(python).includes('def greet(name):') || !text(python).includes('return f"Hello, {name}!"')) {
+        fail(`${rt.name}: the Python code block lost its code: ${python.slice(0, 200)}`);
+      } else if (/<span class="(kw|fu|bu)"/.test(python)) {
+        fail(`${rt.name}: the Python code block is coloured, so Python's syntax definition is still in pandoc.wasm.`);
+      } else if (!/<span class="(kw|dt|fu)"/.test(haskell)) {
+        fail(`${rt.name}: the Haskell code block isn't coloured: ${haskell.slice(0, 200)}`);
+      } else {
+        console.log('  Python code block: converted, uncoloured; Haskell code block: coloured');
+      }
+    }
+    rmSync(html.folder, { recursive: true, force: true });
+    const docx = convert(rt, 'markdown with code → docx', {
+      from: 'markdown', to: 'docx', 'input-files': ['in.md'], 'output-file': 'out.docx',
+    }, { 'in.md': code });
+    if (!docx.result.ok) fail(`${rt.name}: Markdown with a Python code block → docx: ${docx.result.stderr}`);
+    else {
+      const file = path.join(outputs, 'code.docx');
+      writeFileSync(file, read(docx.folder, 'out.docx'));
+      checkOutput(rt, 'docx', 'docx', file, read(docx.folder, 'out.docx'), ['def greet(name):', 'putStrLn']);
+    }
+    rmSync(docx.folder, { recursive: true, force: true });
   }
 
   // Damaged documents: each must end with pandoc's error, in time.

@@ -49,10 +49,6 @@ const manifest = {
   version: toolkit.version,
   build: Number(build),
   commit,
-  // A copied toolkit: its makers' release file, as pinned.
-  ...(toolkit.copied
-    ? { copied: { url: toolkit.copied.url, size: toolkit.copied.size, sha256: toolkit.copied.sha256 } }
-    : {}),
   sources: toolkit.sources.map(({ name, url, tag, commit: c, hackage }) =>
     hackage ? { name, url, packages: hackage } : { name, url, tag, commit: c },
   ),
@@ -69,10 +65,7 @@ const mb = (bytes) => `${(bytes / 1e6).toFixed(1)} MB`;
 const notes = [
   `${toolkit.summary}`,
   '',
-  toolkit.copied
-    ? `${toolkit.name} ${toolkit.version}, build r${build}, copied unchanged from ${toolkit.copied.url} ` +
-      `and checked by this repository at ${commit || 'this commit'}.`
-    : `${toolkit.name} ${toolkit.version}, build r${build}, built by this repository at ${commit || 'this commit'}.`,
+  `${toolkit.name} ${toolkit.version}, build r${build}, built by this repository at ${commit || 'this commit'}.`,
   '',
   '| File | Size | SHA-256 |',
   '| --- | --- | --- |',

@@ -15,15 +15,13 @@
 // ("deps"): they are fetched and checked against the SHA-1s its own list
 // pins, so the build makes none and the source archive holds them all.
 //
-// A toolkit copied rather than built ("copied") has its makers' release
-// file fetched too, checked against its pinned size and SHA-256 and
-// unpacked into sources/<dir>; it never goes into the source archive.
-// Its sources are what that file was built from: Git sources as above,
-// Hackage packages ("hackage", each checked against its SHA-256, with the
-// revision of its .cabal file that Hackage served when it was built, if
-// Hackage has revised it: "revision", checked against "cabalSha256", put
-// in place of the one in its tarball, as cabal does), and patches its makers applied to a Git source ("patch", a file in another
-// source, applied as `patch -N -p1` in that source's folder).
+// A Haskell program's sources can also be Hackage packages ("hackage",
+// each checked against its SHA-256, with the revision of its .cabal file
+// that Hackage served when it was built, if Hackage has revised it:
+// "revision", checked against "cabalSha256", put in place of the one in
+// its tarball, as cabal does), and patches its makers applied to a Git
+// source ("patch", a file in another source, applied as `patch -N -p1` in
+// that source's folder).
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -110,17 +108,6 @@ function fetchPinned(url, file, pin) {
     throw new Error(`${url} is ${size} bytes, not the pinned ${pin.size}.`);
   }
   if (sha256(file) !== pin.sha256) throw new Error(`${url} isn't the file that was pinned.`);
-}
-
-if (toolkit.copied) {
-  const { url, dir } = toolkit.copied;
-  const into = path.join(sources, dir);
-  const file = `${into}.zip`;
-  await fs.mkdir(into);
-  fetchPinned(url, file, toolkit.copied);
-  run('unzip', ['-q', file, '-d', into]);
-  await fs.rm(file);
-  console.log(`${toolkit.name} ${toolkit.version}, copied from ${url}`);
 }
 
 for (const source of toolkit.sources) {
@@ -256,7 +243,26 @@ if (existsSync(patches)) {
     // A patch to a submodule says where it applies: "# apply-in: <path>".
     const text = readFileSync(path.join(patches, patch), 'utf8');
     const into = text.match(/^# apply-in: (\S+)$/m)?.[1] ?? '.';
-    run('git', ['-C', path.join(sources, dir, into), 'apply', path.join(patches, patch)]);
+    const where = path.join(sources, dir, into);
+    // A source fetched with Git is patched by Git; one that isn't (Hackage
+    // packages) by patch, as Git would take this repository's own checkout
+    // for it and skip every path.
+    if (existsSync(path.join(sources, dir, '.git'))) {
+      run('git', ['-C', where, 'apply', path.join(patches, patch)]);
+    } else {
+      run('patch', ['-p1', '--forward', '--batch', '-s', '-i', path.join(patches, patch)], { cwd: where });
+    }
+    // Files a patch takes out whole, rather than carry their text in the
+    // patch: "# remove: <path>", from where it applies. They are gone from
+    // the build and from the source archive alike.
+    for (const [, file] of text.matchAll(/^# remove: (\S+)$/gm)) {
+      const target = path.join(where, file);
+      if (!path.resolve(target).startsWith(path.resolve(where) + path.sep)) {
+        throw new Error(`${patch} removes ${file}, outside where it applies.`);
+      }
+      if (!existsSync(target)) throw new Error(`${patch} removes ${file}, which isn't there.`);
+      await fs.rm(target);
+    }
     console.log(`Applied ${patch}`);
   }
 }
