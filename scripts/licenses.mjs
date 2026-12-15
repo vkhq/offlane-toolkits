@@ -21,7 +21,9 @@
 // A toolkit copied rather than built ("copied" in toolkit.json) compiles
 // nothing, so 1, 3 and 4 become: every package its makers built into it
 // (copied.units) is covered by one of its licences, and every Haskell
-// package the copied program names is one of those.
+// package the copied program names is one of those. Data it holds under
+// licences of their own (copied.definitions, such as syntax definitions)
+// are listed one by one, each with its licence and its notices, read.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import fs from 'node:fs/promises';
@@ -77,20 +79,40 @@ export const mayRelink = (toolkit) =>
   toolkit.files.every((file) => file.startsWith('bin/'));
 
 /**
- * The one exception to "never GPL code": pandoc, under GPL-2.0-or-later, as
- * a separate download of its own, never linked into anything. Only in the
- * toolkit "pandoc", and only while it is pandoc's own program copied
- * unchanged from its makers' release (its one file, pandoc.wasm, for the
- * one target wasm), which Offlane runs as a program and links nothing to.
+ * The one exception to "never GPL code": pandoc's program, as its makers
+ * publish it, as a separate download of its own, never linked into
+ * anything. pandoc is GPL-2.0-or-later; the program as a whole is passed on
+ * under GPL-3.0-or-later, because some parts it holds (syntax definitions)
+ * are GPL-3.0-or-later. Only in the toolkit "pandoc", and only while it is
+ * pandoc's own program copied unchanged from its makers' release (its one
+ * file, pandoc.wasm, for the one target wasm), which Offlane runs as a
+ * program and links nothing to.
  *
- * With it, there only, the licences of the other parts pandoc's makers built
- * into that program which ALLOWED doesn't name, each read: ISC (Haskell
- * packages), WTFPL (dzslides, in pandoc's templates), CC-BY-SA-3.0 (the
- * citation styles and locales pandoc carries) and Unicode-3.0 (Unicode's
- * data). GPL-3.0, GPL-2.0-only, AGPL and any other licence are still
- * refused, in pandoc as everywhere.
+ * With it, there only, the licences of the parts pandoc's makers built into
+ * that program which ALLOWED doesn't name, each read: the GPL and LGPL
+ * versions its parts are under, every one of which can be passed on under
+ * GPL-3.0-or-later; GFDL (two syntax definitions); ISC (Haskell packages);
+ * WTFPL (dzslides, and a syntax definition); CC-BY-SA-3.0 (the citation
+ * styles and locales pandoc carries) and Unicode-3.0 (Unicode's data).
+ * GPL-2.0-only and GPL-3.0-only (which GPL-3.0-or-later can't hold), AGPL
+ * and any other licence are still refused, in pandoc as everywhere.
  */
-export const PANDOC = new Set(['GPL-2.0-or-later', 'ISC', 'WTFPL', 'CC-BY-SA-3.0', 'Unicode-3.0']);
+export const PANDOC = new Set([
+  'GPL-1.0-or-later',
+  'GPL-2.0-or-later',
+  'GPL-3.0-or-later',
+  'LGPL-2.0-only',
+  'LGPL-2.0-or-later',
+  'LGPL-2.1-only',
+  'LGPL-2.1-or-later',
+  'LGPL-3.0-only',
+  'LGPL-3.0-or-later',
+  'GFDL-1.1-or-later',
+  'ISC',
+  'WTFPL',
+  'CC-BY-SA-3.0',
+  'Unicode-3.0',
+]);
 
 /** Whether `toolkit` is pandoc, copied as a program of its own, and so may
  *  hold PANDOC's licences. */
@@ -161,6 +183,74 @@ export function copiedProblems(toolkit, bytes) {
     if (!listed.has(unit)) problems.push(`${unit} is in the program but not in toolkit.json's list of what it holds.`);
   }
   if (units.length === 0) problems.push('toolkit.json lists nothing the program holds.');
+  return problems;
+}
+
+/** The licence identifiers in an SPDX expression. */
+export const licenseIds = (expression) =>
+  (expression.match(/[A-Za-z0-9.+-]+/g) ?? []).filter((t) => !['AND', 'OR', 'WITH'].includes(t));
+
+/** What a data file a copied program holds (a syntax definition) says of
+ *  itself: its stated licence, its author, and every copyright and licence
+ *  line in its comments, as noticeLines reads them. */
+export function definitionNotices(xml) {
+  const language = xml.match(/<language\b[^>]*>/)?.[0] ?? '';
+  const attribute = (name) => {
+    const value = language.match(new RegExp(`\\b${name}\\s*=\\s*"([^"]*)"`))?.[1];
+    return value
+      ?.replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&amp;/g, '&');
+  };
+  const comments = [...xml.matchAll(/<!--([\s\S]*?)-->/g)].map((m) => m[1]).join('\n');
+  return {
+    name: attribute('name') ?? null,
+    stated: attribute('license') ?? null,
+    author: attribute('author') ?? null,
+    notices: [...noticeLines(comments)],
+  };
+}
+
+/** For a copied toolkit's list of data files, each under a licence of its
+ *  own (copied.definitions): the list names exactly the files there are
+ *  (`texts`, file name to contents), each as it states its licence and
+ *  with every notice it has, read; each licence it is listed under is
+ *  allowed; and a licence text is shipped for each. */
+export function definitionProblems(toolkit, list, texts) {
+  const problems = [];
+  const pandoc = isPandoc(toolkit);
+  const listed = new Map(list.definitions.map((d) => [d.file, d]));
+  const shipped = new Set(toolkit.licenses.flatMap((entry) => entry.definitions ?? []));
+  const used = new Set();
+  for (const file of texts.keys()) {
+    if (!listed.has(file)) problems.push(`${file} is in ${list.dir} but not in ${toolkit.copied.definitions}.`);
+  }
+  for (const [file, d] of listed) {
+    const text = texts.get(file);
+    if (text === undefined) {
+      problems.push(`${file} is in ${toolkit.copied.definitions} but not in ${list.dir}.`);
+      continue;
+    }
+    const read = definitionNotices(text);
+    if ((d.stated ?? null) !== read.stated) {
+      problems.push(`${file} now states its licence as “${read.stated}”, not “${d.stated}”: read it again.`);
+    }
+    const reviewed = new Set(d.notices ?? []);
+    for (const line of read.notices) {
+      if (!reviewed.has(line)) problems.push(`A notice no one has reviewed, in ${file}: “${line}”`);
+    }
+    if (!allowed(d.license, false, pandoc)) {
+      problems.push(`${file}: ${d.license} isn’t a licence Offlane allows.`);
+    }
+    for (const id of licenseIds(d.license)) {
+      used.add(id);
+      if (!shipped.has(id)) problems.push(`${file} is ${id}, and no licence text in toolkit.json is for it.`);
+    }
+  }
+  for (const id of shipped) {
+    if (!used.has(id)) problems.push(`A licence text is for ${id}, which nothing in ${list.dir} is under.`);
+  }
   return problems;
 }
 
@@ -242,6 +332,18 @@ async function main() {
     for (const file of toolkit.files) {
       problems.push(...copiedProblems(toolkit, readFileSync(path.join(stage, file))));
     }
+  }
+  // Data it holds with licences of their own: every file, read.
+  const definitions = toolkit.copied?.definitions
+    ? JSON.parse(readFileSync(path.join(ROOT, toolkit.copied.definitions), 'utf8'))
+    : null;
+  const definitionTexts = new Map();
+  if (definitions) {
+    const dir = path.join(sources, definitions.dir);
+    for (const file of readdirSync(dir).filter((f) => new RegExp(definitions.match).test(f)).sort()) {
+      definitionTexts.set(file, readFileSync(path.join(dir, file), 'utf8'));
+    }
+    problems.push(...definitionProblems(toolkit, definitions, definitionTexts));
   }
 
   // 1. Every compiled file covered.
@@ -376,6 +478,35 @@ async function main() {
     for (const name of readdirSync(out)) {
       for (const line of noticeLines(readFileSync(path.join(out, name), 'utf8'))) seen.set(line, name);
     }
+  }
+  // Each data file with a licence of its own: its licence, where it came
+  // from and its notices, as its authors wrote them.
+  if (definitions) {
+    const texts = new Map(
+      toolkit.licenses.flatMap((entry) =>
+        (entry.definitions ?? []).map((id) => [id, entry.as ?? `${slug(entry.component)}.txt`]),
+      ),
+    );
+    const sections = definitions.definitions.map((d) => {
+      const read = definitionNotices(definitionTexts.get(d.file));
+      for (const line of read.notices) seen.set(line, d.file);
+      return [
+        `## ${d.file}${read.name ? ` (${read.name})` : ''}`,
+        '',
+        `- Licence: ${d.license} (${licenseIds(d.license).map((id) => texts.get(id)).join(', ')})`,
+        `- As it states it: ${d.stated === null ? 'no licence attribute' : d.stated === '' ? 'an empty licence attribute' : `“${d.stated}”`}`,
+        ...(read.author ? [`- Author: ${read.author}`] : []),
+        `- From: ${d.from}`,
+        ...(d.why ? [`- ${d.why}`] : []),
+        ...(read.notices.length ? ['- Notices:', ...read.notices.map((l) => `  - ${l}`)] : []),
+        '',
+      ].join('\n');
+    });
+    await fs.writeFile(
+      path.join(out, definitions.as),
+      `# ${definitions.title}\n\n${definitions.about}\n\n${sections.join('\n')}`,
+    );
+    rows.push(`| ${definitions.title} | each its own, listed there | ${definitions.url} | ${definitions.as} |`);
   }
   const holders = [...seen.keys()]
     .filter((line) => /^(\(c\)|copyright\b|spdx-filecopyrighttext)/i.test(line))

@@ -195,13 +195,15 @@
       "zip-archive-0.5",
       "zlib-0.7.1.1",
       "zlib-clib-1.3.2"
-    ]
+    ],
+    "definitions": "toolkits/pandoc/syntax.json"
   },
   "notes": [
     "Copied, not built: pandoc.wasm is the file in pandoc-3.14-wasm.zip, from pandoc's 3.14 release, checked against its pinned size and SHA-256 and unchanged.",
     "pandoc's makers built it with GHC 9.14.1 for WebAssembly (haskell-wasm's build e8c751198a51, with GMP), its wasi-sdk 29.0 (LLVM 21.1.8 and wasi-libc), cabal-install 3.14.2.0 and wasm-opt, as pinned by ghc-wasm-meta ded427a58615, the toolchain pandoc 3.14's flake.lock names.",
     "Its Haskell packages are the ones cabal chose from Hackage at 2026-11-12T02:13:17Z, with pandoc's cabal.project; toolkits/pandoc/cabal.project.freeze pins each. Solving the same plan again gives package hashes identical to all 71 that pandoc.wasm names, so these are the sources it was built from.",
-    "pandoc is licensed under the GNU GPL, version 2 or later. It is a program of its own, run as one, and nothing links it.",
+    "pandoc is licensed under the GNU GPL, version 2 or later; the program as shipped, pandoc.wasm, is passed on under the GNU GPL, version 3 or later, because some of the parts its makers built into it are: two of the syntax definitions skylighting compiles in (j and systemverilog) are GPL-3.0-or-later, and every other part is under a licence that lets it be passed on under GPL-3.0-or-later. It is a program of its own, run as one, and nothing links it.",
+    "Each of the 195 syntax definitions skylighting compiles in is listed in licenses/SYNTAX.md with its licence, where it came from and its notices (toolkits/pandoc/syntax.json). 30 of them, from KDE’s syntax-highlighting, state no licence of their own, and none is stated for them anywhere in KDE’s repository other than the repository’s own licence, MIT; they are passed on under that: ada, c, coldfusion, cs, debiancontrol, desktop, diff, dot, doxygenlua, eiffel, idl, javascript, lua, makefile, matlab, noweb, objectivec, objectivecpp, opencl, pascal, php, pike, postscript, python, rest, sci, sgml, sql-mysql, verilog, vhdl.",
     "Runs in Node.js 24 and later, and in Electron 44 (its Node.js 24.23.0). Not in Node.js 22, which loads it but crashes on some documents, or Node.js 20 and earlier, whose WebAssembly lacks the exception handling it uses.",
     "No network features: pandoc.wasm is built without HTTP, and sees only the folder it is given."
   ],
@@ -353,6 +355,17 @@
       "commit": "f92b6f504e960abcc5522fd2abf3881968468bb8",
       "dir": "hslua",
       "patch": "pandoc/wasm/patches/lua.patch"
+    },
+    {
+      "name": "KDE syntax-highlighting (the licence texts of the syntax definitions in skylighting)",
+      "url": "https://invent.kde.org/frameworks/syntax-highlighting.git",
+      "tag": "v6.33.0",
+      "commit": "1e017a960bb58a5b67652e12e64c3d06fe177505",
+      "dir": "kde-syntax-highlighting",
+      "archive": [
+        "LICENSES",
+        "README.md"
+      ]
     },
     {
       "name": "Hackage packages",
@@ -1058,6 +1071,13 @@
     }
   ],
   "licenses": [
+    {
+      "component": "pandoc.wasm, as a whole: passed on under the GNU GPL, version 3 or later, as the GPL-3.0-or-later parts it holds ask",
+      "license": "GPL-3.0-or-later",
+      "url": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "file": "kde-syntax-highlighting/LICENSES/GPL-3.0-or-later.txt",
+      "as": "pandoc-wasm-GPL-3.0-or-later.txt"
+    },
     {
       "component": "pandoc (with pandoc-cli and pandoc-lua-engine)",
       "license": "GPL-2.0-or-later",
@@ -1995,7 +2015,7 @@
       "as": "semigroupoids.txt"
     },
     {
-      "component": "skylighting (with KDE's syntax definitions, each under the licence it names: LGPL, MIT, GPL and others)",
+      "component": "skylighting (its syntax definitions are each under their own licence: SYNTAX.md)",
       "license": "GPL-2.0-or-later",
       "url": "https://hackage.haskell.org/package/skylighting-0.15.0.1",
       "file": "hackage/skylighting-0.15.0.1/LICENSE",
@@ -2003,6 +2023,114 @@
         "skylighting"
       ],
       "as": "skylighting.txt"
+    },
+    {
+      "component": "Syntax definitions (SYNTAX.md) under MIT",
+      "license": "MIT",
+      "url": "https://invent.kde.org/frameworks/syntax-highlighting/-/tree/v6.33.0/LICENSES",
+      "file": "kde-syntax-highlighting/LICENSES/MIT.txt",
+      "definitions": [
+        "MIT"
+      ],
+      "as": "syntax-MIT.txt"
+    },
+    {
+      "component": "Syntax definitions (SYNTAX.md) under the GNU LGPL, version 2 (that version only, or later ones too)",
+      "license": "LGPL-2.0-or-later",
+      "url": "https://invent.kde.org/frameworks/syntax-highlighting/-/tree/v6.33.0/LICENSES",
+      "file": "kde-syntax-highlighting/LICENSES/LGPL-2.0-or-later.txt",
+      "definitions": [
+        "LGPL-2.0-only",
+        "LGPL-2.0-or-later"
+      ],
+      "as": "syntax-LGPL-2.0.txt"
+    },
+    {
+      "component": "Syntax definitions (SYNTAX.md) under the GNU LGPL, version 2.1 (that version only, or later ones too)",
+      "license": "LGPL-2.1-or-later",
+      "url": "https://invent.kde.org/frameworks/syntax-highlighting/-/tree/v6.33.0/LICENSES",
+      "file": "kde-syntax-highlighting/LICENSES/LGPL-2.1-or-later.txt",
+      "definitions": [
+        "LGPL-2.1-only",
+        "LGPL-2.1-or-later"
+      ],
+      "as": "syntax-LGPL-2.1.txt"
+    },
+    {
+      "component": "Syntax definitions (SYNTAX.md) under the GNU LGPL, version 3",
+      "license": "LGPL-3.0-only",
+      "url": "https://www.gnu.org/licenses/lgpl-3.0.html",
+      "file": "ghc/libraries/ghc-internal/gmp/gmp-tarballs/gmp-6.3.0-nodoc.tar.xz",
+      "inTar": "gmp-6.3.0/COPYING.LESSERv3",
+      "definitions": [
+        "LGPL-3.0-only"
+      ],
+      "as": "syntax-LGPL-3.0.txt"
+    },
+    {
+      "component": "Syntax definitions (SYNTAX.md) under the GNU GPL, version 2 or later, or any version",
+      "license": "GPL-2.0-or-later",
+      "url": "https://invent.kde.org/frameworks/syntax-highlighting/-/tree/v6.33.0/LICENSES",
+      "file": "kde-syntax-highlighting/LICENSES/GPL-2.0-only.txt",
+      "definitions": [
+        "GPL-1.0-or-later",
+        "GPL-2.0-or-later"
+      ],
+      "as": "syntax-GPL-2.0.txt"
+    },
+    {
+      "component": "Syntax definitions (SYNTAX.md) under the GNU GPL, version 3 or later",
+      "license": "GPL-3.0-or-later",
+      "url": "https://invent.kde.org/frameworks/syntax-highlighting/-/tree/v6.33.0/LICENSES",
+      "file": "kde-syntax-highlighting/LICENSES/GPL-3.0-or-later.txt",
+      "definitions": [
+        "GPL-3.0-or-later"
+      ],
+      "as": "syntax-GPL-3.0.txt"
+    },
+    {
+      "component": "Syntax definitions (SYNTAX.md) under the GNU Free Documentation License, any version (version 1.3 here)",
+      "license": "GFDL-1.1-or-later",
+      "url": "https://www.gnu.org/licenses/fdl-1.3.txt",
+      "file": "REPO/licenses/GFDL-1.3.txt",
+      "definitions": [
+        "GFDL-1.1-or-later"
+      ],
+      "as": "syntax-GFDL-1.3.txt"
+    },
+    {
+      "component": "Syntax definitions (SYNTAX.md) under the 3-clause BSD licence",
+      "license": "BSD-3-Clause",
+      "url": "https://invent.kde.org/frameworks/syntax-highlighting/-/tree/v6.33.0/LICENSES",
+      "file": "kde-syntax-highlighting/LICENSES/BSD-3-Clause.txt",
+      "definitions": [
+        "BSD-3-Clause"
+      ],
+      "as": "syntax-BSD-3-Clause.txt"
+    },
+    {
+      "component": "Syntax definitions (SYNTAX.md) under the WTFPL",
+      "license": "WTFPL",
+      "url": "https://www.wtfpl.net/txt/copying/",
+      "file": "REPO/licenses/WTFPL.txt",
+      "definitions": [
+        "WTFPL"
+      ],
+      "as": "syntax-WTFPL.txt"
+    },
+    {
+      "component": "Syntax definitions (SYNTAX.md) under the LLVM Release License (University of Illinois/NCSA)",
+      "license": "NCSA",
+      "url": "https://llvm.org/docs/DeveloperPolicy.html#legacy",
+      "file": "llvm-project/LICENSE.TXT",
+      "extract": {
+        "from": "^Legacy LLVM License",
+        "to": "SOFTWARE\\.$"
+      },
+      "definitions": [
+        "NCSA"
+      ],
+      "as": "syntax-LLVM-Release-License.txt"
     },
     {
       "component": "skylighting-core",
