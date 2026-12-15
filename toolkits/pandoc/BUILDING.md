@@ -49,6 +49,12 @@ for 64-bit Intel Linux, where this build runs:
 - Tools, nothing of which is in `pandoc.wasm`: cabal-install 3.14.2.0,
   binaryen (`wasm-opt`) version 133, and Node.js 26.10.0, in which GHC
   runs Template Haskell while compiling.
+- alex 3.5.4.2 and happy 2.2, which make Haskell code from grammars for
+  some packages (toml-parser, for one) while they build. pandoc's makers
+  have them from their Nix shell; `build.sh` builds them for Linux from
+  the versions in cabal's plan (`sources/hackage-plan/`), with the GHC for
+  Linux it finds (the runner's, or Ubuntu's `ghc` package). The code they
+  write comes from their own templates, in those sources.
 
 `build.sh` installs them as ghc-wasm-meta's `setup.sh` does, with the same
 settings, in the build folder.
@@ -82,10 +88,14 @@ list.
    `.cabal` file that Hackage's index held at that time (38 of them have
    been revised, mostly to allow newer versions of `base`; `toolkit.json`
    pins each revision's SHA-256) and skylighting as patched, and from the
-   six Git packages, with pandoc's patches applied;
-3. writes a `cabal.project` that is pandoc's, but takes those six packages
+   six Git packages, with pandoc's patches applied; `sources/hackage-plan/`
+   adds the 69 packages cabal's plan names that nothing links into
+   `pandoc.wasm` (pandoc-server's, test and benchmark libraries, alex and
+   happy), which cabal needs to settle the same plan;
+3. builds alex and happy for Linux from that repository;
+4. writes a `cabal.project` that is pandoc's, but takes those six packages
    from that repository rather than from Git, plus the frozen plan;
-4. runs `cabal build pandoc-cli` and `wasm-opt -Oz`, as pandoc's
+5. runs `cabal build pandoc-cli` and `wasm-opt -Oz`, as pandoc's
    `make pandoc.wasm` does.
 
 ## Syntax definitions taken out
@@ -102,6 +112,12 @@ sources, so neither `pandoc.wasm` nor the source archive holds them:
   SQL (MySQL), SQL (PostgreSQL), Verilog.
 
 pandoc converts code blocks in those languages without syntax colouring.
+So it does code in a language whose definition includes one of them by
+name, such as HTML with a script in it, LaTeX with a `pythoncode`
+environment or Markdown with a Python block: skylighting can't finish
+highlighting it, and pandoc warns that it could not highlight that block.
+The names stay in those definitions, and in pandoc's own tables of
+languages; only the definitions themselves are gone.
 `scripts/licenses.mjs` stops the build if `pandoc.wasm` still holds any of
 them (`cabal.removed` in `toolkit.json`). Every definition left is listed
 in `syntax.json`, with its licence, and in the release's
@@ -109,7 +125,8 @@ in `syntax.json`, with its licence, and in the release's
 
 ## Building it again
 
-From the source archive, on 64-bit Intel Linux with Node.js 24 or later:
+From the source archive, on 64-bit Intel Linux with Node.js 24 or later
+and a GHC for Linux (for alex and happy):
 put `sources/` at `work/pandoc/sources/` and run
 
 ```sh

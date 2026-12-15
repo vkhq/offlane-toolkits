@@ -199,11 +199,13 @@ for (const rt of runtimes) {
   }
 
   // Code blocks: one in Python, whose syntax definition this build leaves
-  // out, still converts (its code as it is, without colouring); one in
+  // out, still converts (its code as it is, without colouring); so does
+  // HTML with a script in it, whose definition needs JavaScript's; one in
   // Haskell is still coloured.
   {
     const code = '# Code\n\n```python\ndef greet(name):\n    return f"Hello, {name}!"\n```\n\n' +
-      '```haskell\nmain :: IO ()\nmain = putStrLn "Hello"\n```\n';
+      '```haskell\nmain :: IO ()\nmain = putStrLn "Hello"\n```\n\n' +
+      '```html\n<p>Hi</p>\n<script>let answer = 42;</script>\n```\n';
     const html = convert(rt, 'markdown with code → html', {
       from: 'markdown', to: 'html', 'input-files': ['in.md'], 'output-file': 'out.html', standalone: true,
       metadata: { title: 'Code' },
@@ -218,10 +220,12 @@ for (const rt of runtimes) {
         fail(`${rt.name}: the Python code block lost its code: ${python.slice(0, 200)}`);
       } else if (/<span class="(kw|fu|bu)"/.test(python)) {
         fail(`${rt.name}: the Python code block is coloured, so Python's syntax definition is still in pandoc.wasm.`);
+      } else if (!out.includes('&lt;script&gt;let answer = 42;&lt;/script&gt;')) {
+        fail(`${rt.name}: the HTML code block with a script lost its code.`);
       } else if (!/<span class="(kw|dt|fu)"/.test(haskell)) {
         fail(`${rt.name}: the Haskell code block isn't coloured: ${haskell.slice(0, 200)}`);
       } else {
-        console.log('  Python code block: converted, uncoloured; Haskell code block: coloured');
+        console.log('  Python code block, and HTML with a script: converted, uncoloured; Haskell code block: coloured');
       }
     }
     rmSync(html.folder, { recursive: true, force: true });

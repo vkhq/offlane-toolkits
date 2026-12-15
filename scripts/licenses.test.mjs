@@ -483,11 +483,16 @@ test('the 12 syntax definitions taken out of pandoc are listed, and none is left
     assert.equal(removedProblems(pandoc, left).length, 1, file);
   }
   // …or by its name, where nothing else in pandoc uses that name.
-  const systemVerilog = removed.find((d) => d.name === 'SystemVerilog');
-  assert.equal(systemVerilog.nameElsewhere, undefined);
-  for (const left of [Buffer.from(' SystemVerilog '), counted('SystemVerilog')]) {
+  const postgres = removed.find((d) => d.name === 'SQL (PostgreSQL)');
+  assert.equal(postgres.nameElsewhere, undefined);
+  for (const left of [Buffer.from(' SQL (PostgreSQL) '), counted('SQL (PostgreSQL)')]) {
     assert.equal(removedProblems(pandoc, Buffer.concat([clean, left])).length, 1);
   }
+  // A name that a definition left in uses only lets the name through, and
+  // only with a reason: SystemVerilog is still found by its file.
+  assert.ok(removed.find((d) => d.name === 'SystemVerilog').nameElsewhere);
+  assert.deepEqual(removedProblems(pandoc, Buffer.concat([clean, counted('SystemVerilog')])), []);
+  assert.equal(removedProblems(pandoc, Buffer.concat([clean, counted('systemverilog.xml')])).length, 1);
   // An entry that doesn't say why, or names nothing, stops it too.
   const vague = copy(pandoc);
   delete vague.cabal.removed[0].why;

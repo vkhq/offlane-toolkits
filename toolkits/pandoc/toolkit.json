@@ -16,54 +16,62 @@
       {
         "file": "systemverilog.xml",
         "name": "SystemVerilog",
-        "why": "States GPL-3.0-or-later."
+        "why": "States GPL-3.0-or-later.",
+        "nameElsewhere": "LaTeX’s syntax definition (latex.xml), which is left in, names it, to highlight code in it inside a LaTeX code environment."
       },
       {
         "file": "r.xml",
         "name": "R Script",
-        "why": "States “GPLv2” and “license: GPL v2”, which may mean version 2 only."
+        "why": "States “GPLv2” and “license: GPL v2”, which may mean version 2 only.",
+        "nameElsewhere": "The syntax definitions left in for Markdown, Org mode, Quarto, RDoc and R Markdown name it, to highlight R inside their code."
       },
       {
         "file": "jira.xml",
         "name": "Jira",
-        "why": "States the GNU Free Documentation License."
+        "why": "States the GNU Free Documentation License.",
+        "nameElsewhere": "pandoc reads and writes Jira’s markup, and names it."
       },
       {
         "file": "mediawiki.xml",
         "name": "MediaWiki",
-        "why": "States the GNU Free Documentation License."
+        "why": "States the GNU Free Documentation License.",
+        "nameElsewhere": "pandoc reads and writes MediaWiki’s markup, and names it."
       },
       {
         "file": "eiffel.xml",
         "name": "Eiffel",
-        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting."
+        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting.",
+        "nameElsewhere": "LaTeX’s syntax definition (latex.xml), which is left in, names it, to highlight code in it inside a LaTeX code environment; pandoc names it in its table of the languages LaTeX’s listings package knows."
       },
       {
         "file": "javascript.xml",
         "name": "JavaScript",
         "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting.",
-        "nameElsewhere": "Other syntax definitions left in pandoc refer to it by name, to highlight code in it embedded in theirs."
+        "nameElsewhere": "18 syntax definitions left in (HTML, Markdown, LaTeX, Vue and others) name it, to highlight JavaScript inside their code; pandoc names the language too."
       },
       {
         "file": "makefile.xml",
         "name": "Makefile",
-        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting."
+        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting.",
+        "nameElsewhere": "LaTeX’s syntax definition (latex.xml), which is left in, names it, to highlight code in it inside a LaTeX code environment."
       },
       {
         "file": "pike.xml",
         "name": "Pike",
-        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting."
+        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting.",
+        "nameElsewhere": "LaTeX’s syntax definition (latex.xml), which is left in, names it, to highlight code in it inside a LaTeX code environment; CMake’s syntax definition lists it among CMake’s modules."
       },
       {
         "file": "python.xml",
         "name": "Python",
         "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting.",
-        "nameElsewhere": "Other syntax definitions left in pandoc refer to it by name, to highlight code in it embedded in theirs."
+        "nameElsewhere": "The syntax definitions left in for LaTeX, Markdown, Org mode, Quarto and SAS name it, to highlight Python inside their code; pandoc names the language too."
       },
       {
         "file": "sql-mysql.xml",
         "name": "SQL (MySQL)",
-        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting."
+        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting.",
+        "nameElsewhere": "The syntax definitions left in for LaTeX, Markdown, Org mode, Perl and PHP name it, to highlight SQL inside their code."
       },
       {
         "file": "sql-postgresql.xml",
@@ -73,7 +81,8 @@
       {
         "file": "verilog.xml",
         "name": "Verilog",
-        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting."
+        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting.",
+        "nameElsewhere": "LaTeX’s syntax definition (latex.xml), which is left in, names it, to highlight code in it inside a LaTeX code environment; pandoc names it in its table of the languages LaTeX’s listings package knows."
       }
     ],
     "units": [
@@ -261,7 +270,7 @@
   "notes": [
     "Built here from source, on 64-bit Intel Linux: pandoc 3.14 with the Haskell packages cabal.project.freeze pins, compiled with GHC 9.14.1 for WebAssembly (haskell-wasm's build e8c751198a51, with GMP) and its wasi-sdk 29.0 (LLVM 21.1.8 and wasi-libc), as ghc-wasm-meta ded427a58615 (the toolchain pandoc 3.14's flake.lock names) pins them, then shrunk with wasm-opt -Oz, as pandoc's own release build does. toolkits/pandoc/BUILDING.md says how.",
     "Its Haskell packages are the ones cabal chose from Hackage at 2026-11-12T02:13:17Z for pandoc's own release build, with pandoc's cabal.project; toolkits/pandoc/cabal.project.freeze pins each, and the six pandoc takes from Git carry pandoc's own patches for WebAssembly.",
-    "Changed from pandoc's own build: skylighting, which pandoc highlights code with, leaves out 12 syntax definitions whose licences Offlane can't pass on (patches/pandoc/): SystemVerilog (GPL-3.0-or-later); R (“GPL v2”, which may mean version 2 only); Jira and MediaWiki (the GNU Free Documentation License); Eiffel, JavaScript, Makefile, Pike, Python, SQL (MySQL), SQL (PostgreSQL) and Verilog (no licence stated anywhere). Code blocks in those languages are converted without syntax colouring. The licence check stops if pandoc.wasm still holds any of them.",
+    "Changed from pandoc's own build: skylighting, which pandoc highlights code with, leaves out 12 syntax definitions whose licences Offlane can't pass on (patches/pandoc/): SystemVerilog (GPL-3.0-or-later); R (“GPL v2”, which may mean version 2 only); Jira and MediaWiki (the GNU Free Documentation License); Eiffel, JavaScript, Makefile, Pike, Python, SQL (MySQL), SQL (PostgreSQL) and Verilog (no licence stated anywhere). Code blocks in those languages are converted without syntax colouring; so is code in another language that embeds one of them (HTML with a script, LaTeX with a code environment in one of them, Markdown with a Python block), with pandoc’s warning that it could not highlight it. The licence check stops if pandoc.wasm still holds any of them.",
     "pandoc is licensed under the GNU GPL, version 2 or later; the program as shipped, pandoc.wasm, is passed on under the GNU GPL, version 3 or later, because one syntax definition skylighting compiles in, J's, is GPL-3.0-or-later; every other part that states a licence is under one that lets it be passed on under GPL-3.0-or-later (LGPL parts are carried under the GPL; some syntax definitions state no licence: see below). It is a program of its own, run as one, and nothing links it.",
     "Each of the 183 syntax definitions left is listed in licenses/SYNTAX.md with its licence, where it came from and its notices (toolkits/pandoc/syntax.json). 22 of them, from KDE’s syntax-highlighting, have no licence attribute and state no licence anywhere: they state none themselves, and KDE’s repository, at the commit each came from, grants none to them (no REUSE.toml, .reuse/dep5, .license file or licence note covers its syntax definitions; its README only asks that contributions be licensed under MIT). They are listed as no licence stated anywhere, not given one: ada, c, coldfusion, cs, debiancontrol, desktop, diff, dot, idl, lua, matlab, noweb, objectivec, objectivecpp, opencl, pascal, php, postscript, rest, sci, sgml, vhdl. In gd-script, only the additions its header names are under MIT; the rest has no licence stated anywhere.",
     "Runs in Node.js 24 and later, and in Electron 44 (its Node.js 24.23.0). Not in Node.js 22, which loads it but crashes on some documents, or Node.js 20 and earlier, whose WebAssembly lacks the exception handling it uses.",
