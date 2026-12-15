@@ -49,7 +49,13 @@ const manifest = {
   version: toolkit.version,
   build: Number(build),
   commit,
-  sources: toolkit.sources.map(({ name, url, tag, commit: c }) => ({ name, url, tag, commit: c })),
+  // A copied toolkit: its makers' release file, as pinned.
+  ...(toolkit.copied
+    ? { copied: { url: toolkit.copied.url, size: toolkit.copied.size, sha256: toolkit.copied.sha256 } }
+    : {}),
+  sources: toolkit.sources.map(({ name, url, tag, commit: c, hackage }) =>
+    hackage ? { name, url, packages: hackage } : { name, url, tag, commit: c },
+  ),
   licenses: toolkit.licenses.map(({ component, license }) => ({ component, license })),
   assets,
 };
@@ -63,14 +69,21 @@ const mb = (bytes) => `${(bytes / 1e6).toFixed(1)} MB`;
 const notes = [
   `${toolkit.summary}`,
   '',
-  `${toolkit.name} ${toolkit.version}, build r${build}, built by this repository at ${commit || 'this commit'}.`,
+  toolkit.copied
+    ? `${toolkit.name} ${toolkit.version}, build r${build}, copied unchanged from ${toolkit.copied.url} ` +
+      `and checked by this repository at ${commit || 'this commit'}.`
+    : `${toolkit.name} ${toolkit.version}, build r${build}, built by this repository at ${commit || 'this commit'}.`,
   '',
   '| File | Size | SHA-256 |',
   '| --- | --- | --- |',
   ...assets.map((a) => `| ${a.name} | ${mb(a.size)} | \`${a.sha256}\` |`),
   '',
   '**Sources:** ' +
-    toolkit.sources.map((s) => `${s.name} ${s.tag ?? ''} (${s.commit.slice(0, 12)})`).join(', ') +
+    toolkit.sources
+      .map((s) =>
+        s.hackage ? `${s.hackage.length} Hackage packages` : `${s.name} ${s.tag ?? ''} (${s.commit.slice(0, 12)})`,
+      )
+      .join(', ') +
     `. The source archive holds all of them as built, with the patches and scripts.`,
   '',
   '**Licences:** ' +
