@@ -131,6 +131,12 @@ test('a library must say where its licence was settled, and have its text', () =
   assert.ok(problems.some((p) => p.includes('"files"')));
 });
 
+test('a library listed for a jar must have something in it', () => {
+  const ghost = lib({ component: 'Ghost', paths: ['org/ghost/**'], maven: [], texts: [], files: ['x'] });
+  const { problems } = jarProblems({ libraries: [lib(), ghost] }, entries, poms);
+  assert.ok(problems.some((p) => p.startsWith('Ghost is listed')));
+});
+
 test('a notice in the runtime no one reviewed stops the build', () => {
   const files = [...runtimeEntry.reviewed, 'java.desktop/newlib.md'];
   assert.deepEqual(runtimeProblems(runtimeEntry, runtimeEntry.reviewed), []);

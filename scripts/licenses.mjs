@@ -194,7 +194,9 @@ export function jarProblems(spec, entries, poms) {
       problems.push(`${name}, in the jar, is a licence or notice that isn’t shipped: list it in a library’s "texts".`);
     }
   }
+  const owning = new Set(owners.values());
   for (const { library, texts } of libraries) {
+    if (!owning.has(library)) problems.push(`${library.component} is listed for the jar, but nothing in it is theirs.`);
     for (const text of texts) {
       if (!entries.includes(text)) problems.push(`${library.component}: ${text} isn’t in the jar.`);
     }
@@ -480,12 +482,8 @@ async function main() {
   // The libraries in a Java archive: their texts, from the archive itself
   // or as toolkit.json names them.
   if (jar) {
-    const used = new Set(jar.owners.values());
     await fs.mkdir(path.join(out, 'jar'), { recursive: true });
     for (const library of toolkit.jar.libraries) {
-      if (!used.has(library) && !(library.maven ?? []).length) {
-        throw new Error(`${library.component} is listed for the jar but nothing in it is theirs.`);
-      }
       const names = [];
       for (const text of library.texts ?? []) {
         const name = `jar/${slug(library.component)}--${slug(text)}.txt`;

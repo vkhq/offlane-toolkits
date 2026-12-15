@@ -7,7 +7,8 @@
 //   office-convert --version
 //   office-convert sandbox-profile        the confinement Java runs in
 //   office-convert check-network <port>   confines itself as for a
-//                                         conversion, then tries the network
+//                                         conversion, then tries the network:
+//                                         127.0.0.1:<port>, and a name lookup
 //
 // Every Java flag is fixed here; the environment is not passed on, so no
 // JAVA_TOOL_OPTIONS or the like reaches Java either. Before Java starts the
@@ -36,6 +37,7 @@
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <sys/wait.h>
+#include <netdb.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <unistd.h>
@@ -57,7 +59,7 @@ enum { kDone, kFailed, kUsage, kTooLong, kCantStart, kStopped };
 
 static char root[PATH_MAX];  // the toolkit's folder: bin/.. resolved
 static char java[PATH_MAX];
-static char profile[PATH_MAX * 2 + 256];
+static char profile[PATH_MAX * 2 + 512];
 static volatile sig_atomic_t stopped = 0;
 static volatile sig_atomic_t too_long = 0;
 static volatile pid_t child = 0;
@@ -115,6 +117,11 @@ static void make_profile(void) {
   quoted[j] = 0;
   snprintf(profile, sizeof profile,
            "(version 1)(allow default)(deny network*)"
+           // Names are looked up by a system service, over Mach messages,
+           // not sockets: that is refused too, so no lookup leaves the Mac.
+           "(deny mach-lookup (global-name \"com.apple.mDNSResponder\")"
+           " (global-name \"com.apple.mDNSResponderHelper\")"
+           " (global-name \"com.apple.dnssd.service\"))"
            "(deny process-exec*)(allow process-exec (literal \"%s\"))"
            "(deny process-fork)",
            quoted);
@@ -201,6 +208,19 @@ static int check_network(const char *port_text) {
   close(s);
   printf("NOT refused: connected to 127.0.0.1:%ld\n", port);
   return kFailed;
+}
+
+/** Tries a name lookup, after the connection was refused. */
+static int check_lookup(void) {
+  struct addrinfo *found = NULL;
+  int error = getaddrinfo("example.com", "443", NULL, &found);
+  if (error == 0) {
+    freeaddrinfo(found);
+    printf("NOT refused: looked up example.com\n");
+    return kFailed;
+  }
+  printf("refused: look up example.com: %s\n", gai_strerror(error));
+  return kDone;
 }
 
 static int convert(int to_pdf, const char *in, const char *out) {
@@ -323,9 +343,12 @@ static int convert(int to_pdf, const char *in, const char *out) {
     if (stat(out, &st) != 0 || st.st_size == 0) return fail(kFailed, "nothing was written", out);
     return kDone;
   }
-  // The converter: 1 a file failed or was skipped, 2 a mistake in its
-  // arguments (which are this program's, so a fault here too).
-  return code == 1 ? kFailed : fail(kCantStart, "the converter refused its arguments", NULL);
+  // The converter: 1 a file failed or was skipped; 2 a mistake in its
+  // arguments, which are this program's, so a fault here. Anything else
+  // (Java stopping on its own, out of memory) is a file it couldn't do.
+  if (code == 2) return fail(kCantStart, "the converter refused its arguments", NULL);
+  if (code != 1) fprintf(stderr, "office-convert: Java ended with status %d\n", code);
+  return kFailed;
 }
 
 int main(int argc, char **argv) {
@@ -343,7 +366,10 @@ int main(int argc, char **argv) {
     puts(profile);
     return kDone;
   }
-  if (argc == 3 && strcmp(argv[1], "check-network") == 0) return check_network(argv[2]);
+  if (argc == 3 && strcmp(argv[1], "check-network") == 0) {
+    int connect = check_network(argv[2]);
+    return connect == kDone ? check_lookup() : connect;
+  }
   int to_pdf = argc == 4 && strcmp(argv[1], "to-pdf") == 0;
   int from_pdf = argc == 4 && strcmp(argv[1], "from-pdf") == 0;
   // A path that looks like an option is a mistake: the converter would
