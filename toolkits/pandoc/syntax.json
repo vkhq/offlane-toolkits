@@ -37,7 +37,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit a22703c25934b7d1ff30e6b1dde47d94d1e2e19e (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a22703c25934b7d1ff30e6b1dde47d94d1e2e19e/data/syntax/ada.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a22703c25934b7d1ff30e6b1dde47d94d1e2e19e/data/syntax/ada.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a22703c25934b7d1ff30e6b1dde47d94d1e2e19e/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a22703c25934b7d1ff30e6b1dde47d94d1e2e19e/data/syntax/ada.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a22703c25934b7d1ff30e6b1dde47d94d1e2e19e/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -136,7 +136,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v6.14.0, commit a5d264f0d03099a9c84adea0017398f1ca65ac36 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/data/syntax/c.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/data/syntax/c.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/data/syntax/c.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -195,7 +195,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit eb211afa11f8cd491aded62e9b82334596cea77c (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/eb211afa11f8cd491aded62e9b82334596cea77c/data/syntax/coldfusion.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/eb211afa11f8cd491aded62e9b82334596cea77c/data/syntax/coldfusion.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/eb211afa11f8cd491aded62e9b82334596cea77c/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/eb211afa11f8cd491aded62e9b82334596cea77c/data/syntax/coldfusion.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/eb211afa11f8cd491aded62e9b82334596cea77c/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -249,7 +249,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v6.1.0, commit 91f60020045733ca55f4ea9290f0862874f3cd16 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/data/syntax/cs.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/data/syntax/cs.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/data/syntax/cs.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -301,7 +301,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit f8b28165b3a630d2537afc469f4a2278207f3089 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/debiancontrol.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/debiancontrol.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/debiancontrol.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -316,7 +316,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit f8b28165b3a630d2537afc469f4a2278207f3089 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/desktop.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/desktop.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/desktop.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -324,7 +324,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit f8b28165b3a630d2537afc469f4a2278207f3089 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/diff.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/diff.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/diff.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -362,7 +362,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v6.22.0, commit 0cc7de0d845b281013c07d197f6e4652f6266c9e (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/0cc7de0d845b281013c07d197f6e4652f6266c9e/data/syntax/dot.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/0cc7de0d845b281013c07d197f6e4652f6266c9e/data/syntax/dot.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/0cc7de0d845b281013c07d197f6e4652f6266c9e/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/0cc7de0d845b281013c07d197f6e4652f6266c9e/data/syntax/dot.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/0cc7de0d845b281013c07d197f6e4652f6266c9e/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -393,7 +393,7 @@
       "stated": "",
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit eb211afa11f8cd491aded62e9b82334596cea77c (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/eb211afa11f8cd491aded62e9b82334596cea77c/data/syntax/eiffel.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/eb211afa11f8cd491aded62e9b82334596cea77c/data/syntax/eiffel.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/eb211afa11f8cd491aded62e9b82334596cea77c/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/eb211afa11f8cd491aded62e9b82334596cea77c/data/syntax/eiffel.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/eb211afa11f8cd491aded62e9b82334596cea77c/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -500,7 +500,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v6.15.0, commit c2bee382c3ba7992331c38a6029de27da993299c (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/c2bee382c3ba7992331c38a6029de27da993299c/data/syntax/gd-script.xml), unchanged",
-      "why": "States no licence; its header says it takes python.xml’s licence (which states none: see below) and that its own changes are under MIT. States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/c2bee382c3ba7992331c38a6029de27da993299c/data/syntax/gd-script.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/c2bee382c3ba7992331c38a6029de27da993299c/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence; its header says it takes python.xml’s licence (which states none: see below) and that its own changes are under MIT. States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/c2bee382c3ba7992331c38a6029de27da993299c/data/syntax/gd-script.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/c2bee382c3ba7992331c38a6029de27da993299c/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -611,7 +611,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit f8b28165b3a630d2537afc469f4a2278207f3089 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/idl.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/idl.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/idl.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -680,7 +680,7 @@
       "stated": "",
       "license": "MIT",
       "from": "KDE syntax-highlighting v6.1.0, commit 91f60020045733ca55f4ea9290f0862874f3cd16 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/data/syntax/javascript.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/data/syntax/javascript.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/data/syntax/javascript.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -798,7 +798,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v6.17.0, commit 2b6a1d1da01558a26644a0a5b15bc6a718b6883b (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/2b6a1d1da01558a26644a0a5b15bc6a718b6883b/data/syntax/lua.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/2b6a1d1da01558a26644a0a5b15bc6a718b6883b/data/syntax/lua.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/2b6a1d1da01558a26644a0a5b15bc6a718b6883b/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/2b6a1d1da01558a26644a0a5b15bc6a718b6883b/data/syntax/lua.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/2b6a1d1da01558a26644a0a5b15bc6a718b6883b/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -818,7 +818,7 @@
       "stated": "",
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit dcb0ded3f59764f08bb1203df706e9373b5475d3 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/dcb0ded3f59764f08bb1203df706e9373b5475d3/data/syntax/makefile.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/dcb0ded3f59764f08bb1203df706e9373b5475d3/data/syntax/makefile.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/dcb0ded3f59764f08bb1203df706e9373b5475d3/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/dcb0ded3f59764f08bb1203df706e9373b5475d3/data/syntax/makefile.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/dcb0ded3f59764f08bb1203df706e9373b5475d3/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -854,7 +854,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit f8b28165b3a630d2537afc469f4a2278207f3089 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/matlab.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/matlab.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/matlab.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -997,7 +997,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit f8b28165b3a630d2537afc469f4a2278207f3089 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/noweb.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/noweb.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/noweb.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -1005,7 +1005,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v6.1.0, commit 91f60020045733ca55f4ea9290f0862874f3cd16 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/data/syntax/objectivec.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/data/syntax/objectivec.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/data/syntax/objectivec.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -1013,7 +1013,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v6.14.0, commit a5d264f0d03099a9c84adea0017398f1ca65ac36 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/data/syntax/objectivecpp.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/data/syntax/objectivecpp.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/data/syntax/objectivecpp.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -1060,7 +1060,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit f8b28165b3a630d2537afc469f4a2278207f3089 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/opencl.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/opencl.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/opencl.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -1075,7 +1075,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit f8b28165b3a630d2537afc469f4a2278207f3089 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/pascal.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/pascal.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/pascal.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -1094,7 +1094,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v6.23.0, commit 78ac66346eed4ac6bb7f03e19722dab6d4d849b6 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/78ac66346eed4ac6bb7f03e19722dab6d4d849b6/data/syntax/php.xml); skylighting made it highlight code that doesn’t begin with <?php",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/78ac66346eed4ac6bb7f03e19722dab6d4d849b6/data/syntax/php.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/78ac66346eed4ac6bb7f03e19722dab6d4d849b6/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/78ac66346eed4ac6bb7f03e19722dab6d4d849b6/data/syntax/php.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/78ac66346eed4ac6bb7f03e19722dab6d4d849b6/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -1102,7 +1102,7 @@
       "stated": "",
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit f8b28165b3a630d2537afc469f4a2278207f3089 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/pike.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/pike.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/pike.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -1110,7 +1110,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit f8b28165b3a630d2537afc469f4a2278207f3089 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/postscript.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/postscript.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/postscript.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -1182,7 +1182,7 @@
       "stated": "",
       "license": "MIT",
       "from": "KDE syntax-highlighting v6.26.0, commit ab806e2c047f96de0ac3a3490e4ba555836fc090 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/ab806e2c047f96de0ac3a3490e4ba555836fc090/data/syntax/python.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/ab806e2c047f96de0ac3a3490e4ba555836fc090/data/syntax/python.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/ab806e2c047f96de0ac3a3490e4ba555836fc090/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/ab806e2c047f96de0ac3a3490e4ba555836fc090/data/syntax/python.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/ab806e2c047f96de0ac3a3490e4ba555836fc090/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -1265,7 +1265,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit 77cc83cc1fd3ed3bf32a35d385c921b7ef0f4c84 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/77cc83cc1fd3ed3bf32a35d385c921b7ef0f4c84/data/syntax/rest.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/77cc83cc1fd3ed3bf32a35d385c921b7ef0f4c84/data/syntax/rest.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/77cc83cc1fd3ed3bf32a35d385c921b7ef0f4c84/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/77cc83cc1fd3ed3bf32a35d385c921b7ef0f4c84/data/syntax/rest.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/77cc83cc1fd3ed3bf32a35d385c921b7ef0f4c84/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": [
         "Copyright 2010 Matt Williams (matt@milliams.com)",
         "Copyright 2014 Matthew Woehlke (mw_triad@users.sourceforge.net)"
@@ -1373,7 +1373,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit f8b28165b3a630d2537afc469f4a2278207f3089 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/sci.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/sci.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/sci.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -1397,7 +1397,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v6.16.0, commit 7f1ece46e90dc1cf27a859df252922440f97d95b (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/7f1ece46e90dc1cf27a859df252922440f97d95b/data/syntax/sgml.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/7f1ece46e90dc1cf27a859df252922440f97d95b/data/syntax/sgml.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/7f1ece46e90dc1cf27a859df252922440f97d95b/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/7f1ece46e90dc1cf27a859df252922440f97d95b/data/syntax/sgml.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/7f1ece46e90dc1cf27a859df252922440f97d95b/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -1426,7 +1426,7 @@
       "stated": "",
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit f8b28165b3a630d2537afc469f4a2278207f3089 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/sql-mysql.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/sql-mysql.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/sql-mysql.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -1434,7 +1434,7 @@
       "stated": "",
       "license": "MIT",
       "from": "KDE syntax-highlighting v6.14.0, commit a5d264f0d03099a9c84adea0017398f1ca65ac36 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/data/syntax/sql-postgresql.xml), unchanged",
-      "why": "States an empty licence; its header says its modifications are under MIT, and the definition it was made from states none: see below. States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/data/syntax/sql-postgresql.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States an empty licence; its header says its modifications are under MIT, and the definition it was made from states none: see below. States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/data/syntax/sql-postgresql.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -1574,7 +1574,7 @@
       "stated": "",
       "license": "MIT",
       "from": "KDE syntax-highlighting v6.33.0, commit 6788203d8fe63557b979eb2a6954c37cfbb025a6 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/6788203d8fe63557b979eb2a6954c37cfbb025a6/data/syntax/verilog.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/6788203d8fe63557b979eb2a6954c37cfbb025a6/data/syntax/verilog.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/6788203d8fe63557b979eb2a6954c37cfbb025a6/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/6788203d8fe63557b979eb2a6954c37cfbb025a6/data/syntax/verilog.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/6788203d8fe63557b979eb2a6954c37cfbb025a6/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
@@ -1582,7 +1582,7 @@
       "stated": null,
       "license": "MIT",
       "from": "KDE syntax-highlighting v5.245.0, commit f8b28165b3a630d2537afc469f4a2278207f3089 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/vhdl.xml), unchanged",
-      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/vhdl.xml) other than the repository’s own licence, which is MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “The KSyntaxHighlighting framework is under MIT license”). Passed on under that.",
+      "why": "States no licence of its own, and none is stated for it anywhere in KDE’s repository (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/vhdl.xml) other than the licence its README asks every contribution to be under, MIT (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/LICENSES/MIT.txt; its README: “Contributions to KSyntaxHighlighting shall be licensed under MIT”). Passed on under that.",
       "notices": []
     },
     {
