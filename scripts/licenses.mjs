@@ -23,12 +23,13 @@
 //      licence texts are all shipped.
 //   8. GPL code is only pandoc, in the pandoc toolkit (see PANDOC).
 //
-// A toolkit copied rather than built ("copied" in toolkit.json) compiles
-// nothing, so 1, 3 and 4 become: every package its makers built into it
-// (copied.units) is covered by one of its licences, and every Haskell
-// package the copied program names is one of those. Data it holds under
-// licences of their own (copied.definitions, such as syntax definitions)
-// are listed one by one, each with its licence and its notices, read.
+// A Haskell program built with cabal ("cabal" in toolkit.json) leaves no
+// Ninja list, so 1, 3 and 4 become: every package linked into it
+// (cabal.units) is covered by one of its licences, and every Haskell
+// package the program names is one of those. Data it holds under licences
+// of their own (cabal.definitions, such as syntax definitions) are listed
+// one by one, each with its licence and its notices, read; and those taken
+// out of it (cabal.removed) must not be in the program.
 import { spawnSync } from 'node:child_process';
 import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
 import fs from 'node:fs/promises';
@@ -290,22 +291,23 @@ export function runtimeProblems(entry, legalFiles) {
 
 /**
  * The pandoc exception to "never GPL code" (the other is RUNTIME_LICENSES):
- * pandoc's program, as its makers publish it, as a separate download of its
- * own, never linked into anything. pandoc is GPL-2.0-or-later; the program
- * as a whole is passed on under GPL-3.0-or-later, because some parts it
- * holds (syntax definitions) are GPL-3.0-or-later. Only in the toolkit
- * "pandoc", and only while it is pandoc's own program copied unchanged from
- * its makers' release (its one file, pandoc.wasm, for the one target wasm),
- * which Offlane runs as a program and links nothing to.
+ * pandoc's program, built here from pandoc's source with cabal, as a
+ * separate download of its own, never linked into anything. pandoc is
+ * GPL-2.0-or-later; the program as a whole is passed on under
+ * GPL-3.0-or-later, because a part it holds (a syntax definition) is
+ * GPL-3.0-or-later. Only in the toolkit "pandoc", and only while it is that
+ * one program (its one file, pandoc.wasm, for the one target wasm), which
+ * Offlane runs as a program and links nothing to.
  *
- * With it, there only, the licences of the parts pandoc's makers built into
- * that program which ALLOWED doesn't name, each read: the GPL and LGPL
- * versions its parts are under, every one of which can be passed on under
- * GPL-3.0-or-later; GFDL (two syntax definitions); ISC (Haskell packages);
- * WTFPL (dzslides, and a syntax definition); CC-BY-SA-3.0 (the citation
- * styles and locales pandoc carries) and Unicode-3.0 (Unicode's data).
- * GPL-2.0-only and GPL-3.0-only (which GPL-3.0-or-later can't hold), AGPL
- * and any other licence are still refused, in pandoc as everywhere.
+ * With it, there only, the licences of the parts built into that program
+ * which ALLOWED doesn't name, each read: the GPL and LGPL versions its
+ * parts are under, every one of which can be passed on under
+ * GPL-3.0-or-later; ISC (Haskell packages); WTFPL (dzslides, and a syntax
+ * definition); CC-BY-SA-3.0 (the citation styles and locales pandoc
+ * carries) and Unicode-3.0 (Unicode's data). GPL-2.0-only and GPL-3.0-only
+ * (which GPL-3.0-or-later can't hold), the GNU FDL (the syntax definitions
+ * under it are taken out: see cabal.removed), AGPL and any other licence
+ * are refused, in pandoc as everywhere.
  */
 export const PANDOC = new Set([
   'GPL-1.0-or-later',
@@ -317,7 +319,6 @@ export const PANDOC = new Set([
   'LGPL-2.1-or-later',
   'LGPL-3.0-only',
   'LGPL-3.0-or-later',
-  'GFDL-1.1-or-later',
   'ISC',
   'WTFPL',
   'CC-BY-SA-3.0',
@@ -333,11 +334,11 @@ export const PANDOC = new Set([
  */
 export const NONE_STATED = 'LicenseRef-no-licence-stated';
 
-/** Whether `toolkit` is pandoc, copied as a program of its own, and so may
- *  hold PANDOC's licences. */
+/** Whether `toolkit` is pandoc, built with cabal as a program of its own,
+ *  and so may hold PANDOC's licences. */
 export const isPandoc = (toolkit) =>
   toolkit.id === 'pandoc' &&
-  Boolean(toolkit.copied) &&
+  Boolean(toolkit.cabal) &&
   !toolkit.relink &&
   JSON.stringify(toolkit.targets) === '["wasm"]' &&
   JSON.stringify(toolkit.files) === '["pandoc.wasm"]';
@@ -368,12 +369,12 @@ export function hashedUnits(bytes) {
   return [...found];
 }
 
-/** For a copied toolkit: every unit its makers built in is covered by a
- *  licence's "parts", every part is one of them, and every package the
- *  program (`bytes`) names is one of them. */
-export function copiedProblems(toolkit, bytes) {
+/** For a Haskell program built with cabal: every unit linked in is
+ *  covered by a licence's "parts", every part is one of them, and every
+ *  package the program (`bytes`) names is one of them. */
+export function unitProblems(toolkit, bytes) {
   const problems = [];
-  const units = toolkit.copied.units ?? [];
+  const units = toolkit.cabal.units ?? [];
   const unitName = (unit) => unit.replace(/-[0-9]+(\.[0-9]+)*$/, '');
   const names = new Set(units.map(unitName));
   const parts = new Set(toolkit.licenses.flatMap((entry) => entry.parts ?? []));
@@ -391,11 +392,48 @@ export function copiedProblems(toolkit, bytes) {
   return problems;
 }
 
+/**
+ * For a program that had syntax definitions taken out (cabal.removed):
+ * none of them may still be in it. skylighting compiles each definition
+ * into the program with its file's name right after that name's length,
+ * which nothing else holds: the program (`bytes`) must not. Its name (such
+ * as SystemVerilog) must not be there either, on its own or after its
+ * length, unless the entry says why other parts of the program use that
+ * name ("nameElsewhere": other definitions refer to it, or pandoc names
+ * the language).
+ */
+export function removedProblems(toolkit, bytes) {
+  const problems = [];
+  for (const d of toolkit.cabal?.removed ?? []) {
+    if (!d.file || !d.name || !d.why) {
+      problems.push(`A definition taken out must give its file, its name and why: ${JSON.stringify(d)}.`);
+      continue;
+    }
+    const counted = (text) => Buffer.concat([Buffer.from([Buffer.byteLength(text)]), Buffer.from(text)]);
+    const found = [d.file, ...(d.nameElsewhere ? [] : [d.name])].find(
+      (text) => bytes.includes(counted(text)) || (text === d.name && holdsWord(bytes, text)),
+    );
+    if (found) problems.push(`${d.file} (${d.name}) was taken out, but the program still holds “${found}”.`);
+  }
+  return problems;
+}
+
+/** Whether `bytes` holds `word` with no letter or digit right before or
+ *  after it (so "Verilog" isn't found in "SystemVerilog"). */
+function holdsWord(bytes, word) {
+  const needle = Buffer.from(word);
+  const isWordByte = (b) => b !== undefined && /[A-Za-z0-9]/.test(String.fromCharCode(b));
+  for (let at = bytes.indexOf(needle); at >= 0; at = bytes.indexOf(needle, at + 1)) {
+    if (!isWordByte(bytes[at - 1]) && !isWordByte(bytes[at + needle.length])) return true;
+  }
+  return false;
+}
+
 /** The licence identifiers in an SPDX expression. */
 export const licenseIds = (expression) =>
   (expression.match(/[A-Za-z0-9.+-]+/g) ?? []).filter((t) => !['AND', 'OR', 'WITH'].includes(t));
 
-/** What a data file a copied program holds (a syntax definition) says of
+/** What a data file a program holds (a syntax definition) says of
  *  itself: its stated licence, its author, and every copyright and licence
  *  line in its comments, as noticeLines reads them. */
 export function definitionNotices(xml) {
@@ -418,8 +456,8 @@ export function definitionNotices(xml) {
   };
 }
 
-/** For a copied toolkit's list of data files, each under a licence of its
- *  own (copied.definitions): the list names exactly the files there are
+/** For a program's list of data files, each under a licence of its own
+ *  (cabal.definitions): the list names exactly the files there are
  *  (`texts`, file name to contents), each as it states its licence and
  *  with every notice it has, read; each licence it is listed under is
  *  allowed; and a licence text is shipped for each. */
@@ -430,12 +468,12 @@ export function definitionProblems(toolkit, list, texts) {
   const shipped = new Set(toolkit.licenses.flatMap((entry) => entry.definitions ?? []));
   const used = new Set();
   for (const file of texts.keys()) {
-    if (!listed.has(file)) problems.push(`${file} is in ${list.dir} but not in ${toolkit.copied.definitions}.`);
+    if (!listed.has(file)) problems.push(`${file} is in ${list.dir} but not in ${toolkit.cabal.definitions}.`);
   }
   for (const [file, d] of listed) {
     const text = texts.get(file);
     if (text === undefined) {
-      problems.push(`${file} is in ${toolkit.copied.definitions} but not in ${list.dir}.`);
+      problems.push(`${file} is in ${toolkit.cabal.definitions} but not in ${list.dir}.`);
       continue;
     }
     const read = definitionNotices(text);
@@ -546,15 +584,18 @@ async function main() {
             : path.join(sources, name);
 
   const problems = licenseProblems(toolkit);
-  // A copied toolkit compiled nothing: what is in it is checked instead.
-  if (toolkit.copied) {
+  // A program built with cabal: the packages linked into it, and none of
+  // the data taken out of it.
+  if (toolkit.cabal) {
     for (const file of toolkit.files) {
-      problems.push(...copiedProblems(toolkit, readFileSync(path.join(stage, file))));
+      const bytes = readFileSync(path.join(stage, file));
+      problems.push(...unitProblems(toolkit, bytes));
+      problems.push(...removedProblems(toolkit, bytes));
     }
   }
   // Data it holds with licences of their own: every file, read.
-  const definitions = toolkit.copied?.definitions
-    ? JSON.parse(readFileSync(path.join(ROOT, toolkit.copied.definitions), 'utf8'))
+  const definitions = toolkit.cabal?.definitions
+    ? JSON.parse(readFileSync(path.join(ROOT, toolkit.cabal.definitions), 'utf8'))
     : null;
   const definitionTexts = new Map();
   if (definitions) {
@@ -563,6 +604,9 @@ async function main() {
       definitionTexts.set(file, readFileSync(path.join(dir, file), 'utf8'));
     }
     problems.push(...definitionProblems(toolkit, definitions, definitionTexts));
+    for (const { file } of toolkit.cabal.removed ?? []) {
+      if (definitionTexts.has(file)) problems.push(`${file} was taken out, but it is still in ${definitions.dir}.`);
+    }
   }
 
   // Fonts: each listed is there, and each font staged is listed.
@@ -617,7 +661,7 @@ async function main() {
   }
 
   // 1. Every compiled file covered.
-  const deps = toolkit.copied
+  const deps = toolkit.cabal
     ? []
     : depsFiles(readFileSync(path.join(build, 'deps.txt'), 'utf8'));
   const compiled = [];
@@ -767,9 +811,9 @@ async function main() {
     await fs.copyFile(path.join(ROOT, toolkit.relink), path.join(out, 'REBUILDING.txt'));
   }
   // Every copyright line in the compiled code, as it is written there: a
-  // binary carries its holders' notices, whatever the licence asks. A
-  // copied toolkit compiled nothing here: the lines of its licence texts.
-  if (toolkit.copied) {
+  // binary carries its holders' notices, whatever the licence asks. For a
+  // program built with cabal: the lines of its licence texts.
+  if (toolkit.cabal) {
     for (const name of readdirSync(out)) {
       for (const line of noticeLines(readFileSync(path.join(out, name), 'utf8'))) seen.set(line, name);
     }
@@ -813,7 +857,7 @@ async function main() {
     .sort();
   await fs.writeFile(
     path.join(out, 'NOTICES.txt'),
-    toolkit.copied
+    toolkit.cabal
       ? `Copyright notices in the licences of what ${toolkit.name} ${toolkit.version} holds.\n\n${holders.join('\n')}\n`
       : `Copyright notices in the source files compiled into ${toolkit.name} ${toolkit.version}.\n\n${holders.join('\n')}\n`,
   );
@@ -826,8 +870,9 @@ async function main() {
       `| Part | Licence | From | Text |\n| --- | --- | --- | --- |\n${rows.join('\n')}\n`,
   );
   console.log(
-    toolkit.copied
-      ? `${toolkit.licenses.length} licences, ${toolkit.copied.units.length} packages covered.`
+    toolkit.cabal
+      ? `${toolkit.licenses.length} licences, ${toolkit.cabal.units.length} packages covered, ` +
+          `${(toolkit.cabal.removed ?? []).length} syntax definitions taken out and not in it.`
       : `${toolkit.licenses.length} licences, ${compiled.length} compiled files covered` +
           (jar ? `, ${jar.entries.length} files in ${toolkit.jar.file} from ${toolkit.jar.libraries.length} libraries.` : '.'),
   );

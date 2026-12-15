@@ -2,19 +2,89 @@
   "id": "pandoc",
   "name": "pandoc",
   "version": "3.14",
-  "summary": "Turns documents into each other (Word, OpenDocument, RTF, HTML, Markdown, EPUB, plain text and more), for Offlane. pandoc's own WebAssembly build, run in Node.js: one build for every Mac.",
+  "summary": "Turns documents into each other (Word, OpenDocument, RTF, HTML, Markdown, EPUB, plain text and more), for Offlane. pandoc built here as WebAssembly, run in Node.js: one build for every Mac.",
   "targets": [
     "wasm"
   ],
   "files": [
     "pandoc.wasm"
   ],
-  "copied": {
-    "url": "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-wasm.zip",
-    "size": 17052352,
-    "sha256": "84e1023db1892cfdeb9ee518b8d95e6f6c667bbde7c99f24ec889a2099367ee5",
-    "dir": "release",
+  "cabal": {
     "building": "toolkits/pandoc/BUILDING.md",
+    "definitions": "toolkits/pandoc/syntax.json",
+    "removed": [
+      {
+        "file": "systemverilog.xml",
+        "name": "SystemVerilog",
+        "why": "States GPL-3.0-or-later.",
+        "nameElsewhere": "LaTeX’s syntax definition (latex.xml), which is left in, names it, to highlight code in it inside a LaTeX code environment."
+      },
+      {
+        "file": "r.xml",
+        "name": "R Script",
+        "why": "States “GPLv2” and “license: GPL v2”, which may mean version 2 only.",
+        "nameElsewhere": "The syntax definitions left in for Markdown, Org mode, Quarto, RDoc and R Markdown name it, to highlight R inside their code."
+      },
+      {
+        "file": "jira.xml",
+        "name": "Jira",
+        "why": "States the GNU Free Documentation License.",
+        "nameElsewhere": "pandoc reads and writes Jira’s markup, and names it."
+      },
+      {
+        "file": "mediawiki.xml",
+        "name": "MediaWiki",
+        "why": "States the GNU Free Documentation License.",
+        "nameElsewhere": "pandoc reads and writes MediaWiki’s markup, and names it."
+      },
+      {
+        "file": "eiffel.xml",
+        "name": "Eiffel",
+        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting.",
+        "nameElsewhere": "LaTeX’s syntax definition (latex.xml), which is left in, names it, to highlight code in it inside a LaTeX code environment; pandoc names it in its table of the languages LaTeX’s listings package knows."
+      },
+      {
+        "file": "javascript.xml",
+        "name": "JavaScript",
+        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting.",
+        "nameElsewhere": "18 syntax definitions left in (HTML, Markdown, LaTeX, Vue and others) name it, to highlight JavaScript inside their code; pandoc names the language too."
+      },
+      {
+        "file": "makefile.xml",
+        "name": "Makefile",
+        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting.",
+        "nameElsewhere": "LaTeX’s syntax definition (latex.xml), which is left in, names it, to highlight code in it inside a LaTeX code environment."
+      },
+      {
+        "file": "pike.xml",
+        "name": "Pike",
+        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting.",
+        "nameElsewhere": "LaTeX’s syntax definition (latex.xml), which is left in, names it, to highlight code in it inside a LaTeX code environment; CMake’s syntax definition lists it among CMake’s modules."
+      },
+      {
+        "file": "python.xml",
+        "name": "Python",
+        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting.",
+        "nameElsewhere": "The syntax definitions left in for LaTeX, Markdown, Org mode, Quarto and SAS name it, to highlight Python inside their code; pandoc names the language too."
+      },
+      {
+        "file": "sql-mysql.xml",
+        "name": "SQL (MySQL)",
+        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting.",
+        "nameElsewhere": "The syntax definitions left in for LaTeX, Markdown, Org mode, Perl and PHP name it, to highlight SQL inside their code."
+      },
+      {
+        "file": "sql-postgresql.xml",
+        "name": "SQL (PostgreSQL)",
+        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting."
+      },
+      {
+        "file": "verilog.xml",
+        "name": "Verilog",
+        "why": "States an empty licence, and no licence is stated for it anywhere in KDE’s syntax-highlighting.",
+        "nameElsewhere": "LaTeX’s syntax definition (latex.xml), which is left in, names it, to highlight code in it inside a LaTeX code environment; pandoc names it in its table of the languages LaTeX’s listings package knows."
+      }
+    ],
     "units": [
       "Glob-0.10.2",
       "JuicyPixels-3.3.9",
@@ -195,17 +265,117 @@
       "zip-archive-0.5",
       "zlib-0.7.1.1",
       "zlib-clib-1.3.2"
-    ],
-    "definitions": "toolkits/pandoc/syntax.json"
+    ]
   },
   "notes": [
-    "Copied, not built: pandoc.wasm is the file in pandoc-3.14-wasm.zip, from pandoc's 3.14 release, checked against its pinned size and SHA-256 and unchanged.",
-    "pandoc's makers built it with GHC 9.14.1 for WebAssembly (haskell-wasm's build e8c751198a51, with GMP), its wasi-sdk 29.0 (LLVM 21.1.8 and wasi-libc), cabal-install 3.14.2.0 and wasm-opt, as pinned by ghc-wasm-meta ded427a58615, the toolchain pandoc 3.14's flake.lock names.",
-    "Its Haskell packages are the ones cabal chose from Hackage at 2026-11-12T02:13:17Z, with pandoc's cabal.project; toolkits/pandoc/cabal.project.freeze pins each. Solving the same plan again gives package hashes identical to all 71 that pandoc.wasm names, so these are the sources it was built from.",
-    "pandoc is licensed under the GNU GPL, version 2 or later; the program as shipped, pandoc.wasm, is passed on under the GNU GPL, version 3 or later, because some of the parts its makers built into it are: two of the syntax definitions skylighting compiles in (j and systemverilog) are GPL-3.0-or-later, and every other part that states a licence is under one that lets it be passed on under GPL-3.0-or-later (some syntax definitions state none: see below). It is a program of its own, run as one, and nothing links it.",
-    "Each of the 195 syntax definitions skylighting compiles in is listed in licenses/SYNTAX.md with its licence, where it came from and its notices (toolkits/pandoc/syntax.json). 29 of them, from KDE’s syntax-highlighting, have no licence stated anywhere: they state none themselves, and KDE’s repository, at the commit each came from, grants none to them (no REUSE.toml, .reuse/dep5, .license file or licence note covers its syntax definitions; its README only asks that contributions be licensed under MIT). They are listed as no licence stated anywhere, not given one: ada, c, coldfusion, cs, debiancontrol, desktop, diff, dot, eiffel, idl, javascript, lua, makefile, matlab, noweb, objectivec, objectivecpp, opencl, pascal, php, pike, postscript, python, rest, sci, sgml, sql-mysql, verilog, vhdl. In two more, gd-script and sql-postgresql, only the additions their headers name are under MIT; the rest has no licence stated anywhere.",
+    "Built here from source, on 64-bit Intel Linux: pandoc 3.14 with the Haskell packages cabal.project.freeze pins, compiled with GHC 9.14.1 for WebAssembly (haskell-wasm's build e8c751198a51, with GMP) and its wasi-sdk 29.0 (LLVM 21.1.8 and wasi-libc), as ghc-wasm-meta ded427a58615 (the toolchain pandoc 3.14's flake.lock names) pins them, then shrunk with wasm-opt -Oz, as pandoc's own release build does. toolkits/pandoc/BUILDING.md says how.",
+    "Its Haskell packages are the ones cabal chose from Hackage at 2026-11-12T02:13:17Z for pandoc's own release build, with pandoc's cabal.project; toolkits/pandoc/cabal.project.freeze pins each, and the six pandoc takes from Git carry pandoc's own patches for WebAssembly.",
+    "Changed from pandoc's own build: skylighting, which pandoc highlights code with, leaves out 12 syntax definitions whose licences Offlane can't pass on (patches/pandoc/): SystemVerilog (GPL-3.0-or-later); R (“GPL v2”, which may mean version 2 only); Jira and MediaWiki (the GNU Free Documentation License); Eiffel, JavaScript, Makefile, Pike, Python, SQL (MySQL), SQL (PostgreSQL) and Verilog (no licence stated anywhere). Code blocks in those languages are converted without syntax colouring; so is code in another language that embeds one of them (HTML with a script, LaTeX with a code environment in one of them, Markdown with a Python block), with pandoc’s warning that it could not highlight it. The licence check stops if pandoc.wasm still holds any of them.",
+    "pandoc is licensed under the GNU GPL, version 2 or later; the program as shipped, pandoc.wasm, is passed on under the GNU GPL, version 3 or later, because one syntax definition skylighting compiles in, J's, is GPL-3.0-or-later; every other part that states a licence is under one that lets it be passed on under GPL-3.0-or-later (LGPL parts are carried under the GPL; some syntax definitions state no licence: see below). It is a program of its own, run as one, and nothing links it.",
+    "Each of the 183 syntax definitions left is listed in licenses/SYNTAX.md with its licence, where it came from and its notices (toolkits/pandoc/syntax.json). 22 of them, from KDE’s syntax-highlighting, have no licence attribute and state no licence anywhere: they state none themselves, and KDE’s repository, at the commit each came from, grants none to them (no REUSE.toml, .reuse/dep5, .license file or licence note covers its syntax definitions; its README only asks that contributions be licensed under MIT). They are listed as no licence stated anywhere, not given one: ada, c, coldfusion, cs, debiancontrol, desktop, diff, dot, idl, lua, matlab, noweb, objectivec, objectivecpp, opencl, pascal, php, postscript, rest, sci, sgml, vhdl. In gd-script, only the additions its header names are under MIT; the rest has no licence stated anywhere. So 23 of the definitions left state no licence; only the 12 taken out were removed for their licences.",
     "Runs in Node.js 24 and later, and in Electron 44 (its Node.js 24.23.0). Not in Node.js 22, which loads it but crashes on some documents, or Node.js 20 and earlier, whose WebAssembly lacks the exception handling it uses.",
     "No network features: pandoc.wasm is built without HTTP, and sees only the folder it is given."
+  ],
+  "downloads": [
+    {
+      "name": "GHC 9.14.1.20260731 for wasm32-wasi, with GMP, for 64-bit Intel Linux (haskell-wasm’s build of e8c751198a51, as ghc-wasm-meta ded427a58615 pins it)",
+      "url": "https://github.com/haskell-wasm/ghc-wasm-bindists/releases/download/20260731T193144/wasm32-wasi-ghc-9.14.tar.xz",
+      "file": "wasm32-wasi-ghc.tar.xz",
+      "size": 467171476,
+      "sha256": "b7dcc471472e56635c8624e4efa90b21b2491aa0277458a2dd113e04cef703a5"
+    },
+    {
+      "name": "wasi-sdk 29.0 (LLVM 21.1.8 and wasi-libc), for 64-bit Intel Linux, as ghc-wasm-meta ded427a58615 pins it",
+      "url": "https://github.com/haskell-wasm/ghc-wasm-bindists/releases/download/20251219T213239/wasi-sdk.tar.gz",
+      "file": "wasi-sdk.tar.gz",
+      "size": 187353375,
+      "sha256": "fa1b236d847fa6ab5abecb08b8c1807178818f68b33029845eb15157d5bdbe47"
+    },
+    {
+      "name": "libffi for wasm32-wasi, which ghc-wasm-meta ded427a58615 installs beside wasi-sdk",
+      "url": "https://github.com/haskell-wasm/ghc-wasm-bindists/releases/download/20250310T060803/libffi-wasm",
+      "file": "libffi-wasm.zip",
+      "size": 1822786,
+      "sha256": "526f4672ef732a5d29cc560bdd19809f2149a3338f295a2ad4d9d4da38a5234b"
+    },
+    {
+      "name": "cabal-install 3.14.2.0, for 64-bit Intel Linux (a build tool)",
+      "url": "https://downloads.haskell.org/cabal/cabal-install-3.14.2.0/cabal-install-3.14.2.0-x86_64-linux-alpine3_18.tar.xz",
+      "file": "cabal.tar.xz",
+      "size": 8648708,
+      "sha256": "7f7d7819e71dd198f47b108ce8d8a1450f38ea705f334c2e63e4d6301dc41319",
+      "checksums": {
+        "url": "https://downloads.haskell.org/cabal/cabal-install-3.14.2.0/SHA256SUMS",
+        "name": "cabal-install-3.14.2.0-x86_64-linux-alpine3_18.tar.xz",
+        "signature": {
+          "url": "https://downloads.haskell.org/cabal/cabal-install-3.14.2.0/SHA256SUMS.sig",
+          "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0xE9EC5616017C3EE26B33468CCE1ED8AE0B011D8C",
+          "fingerprint": "E9EC5616017C3EE26B33468CCE1ED8AE0B011D8C"
+        }
+      }
+    },
+    {
+      "name": "binaryen version 133 (wasm-opt), for 64-bit Intel Linux (a build tool)",
+      "url": "https://github.com/haskell-wasm/binaryen/releases/download/version_133/binaryen-version_133-x86_64-linux-static.tar.gz",
+      "file": "binaryen.tar.gz",
+      "size": 66007369,
+      "sha256": "3d42b9cd26deaab4e892dd14ab74e95f2df57184e8f325d94792138690746cc3"
+    },
+    {
+      "name": "Node.js 26.10.0, for 64-bit Intel Linux, which runs Template Haskell while compiling (a build tool)",
+      "url": "https://github.com/haskell-wasm/node-static/releases/download/v26.10.0/node-v26.10.0-linux-x64-static.tar.xz",
+      "file": "nodejs.tar.xz",
+      "size": 34301088,
+      "sha256": "1b5e55eaabcdb2de1f94906aa7909110a66e94a37552dbb74f43e86f80c0c393"
+    },
+    {
+      "name": "Node.js 26.10.0 source, which node-static builds the Node.js above from",
+      "url": "https://nodejs.org/dist/v26.10.0/node-v26.10.0.tar.xz",
+      "file": "nodejs-source.tar.xz",
+      "size": 62055788,
+      "sha256": "7b3a546d33cb7e15a43bdd7a57e0be5d5fd5ffc553e6e4c120033e66f0ba20c5",
+      "checksums": {
+        "url": "https://nodejs.org/dist/v26.10.0/SHASUMS256.txt",
+        "name": "node-v26.10.0.tar.xz",
+        "signature": {
+          "url": "https://nodejs.org/dist/v26.10.0/SHASUMS256.txt.sig",
+          "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x5BE8A3F6C8A5C01D106C0AD820B1A390B168D356",
+          "fingerprint": "5BE8A3F6C8A5C01D106C0AD820B1A390B168D356"
+        }
+      }
+    },
+    {
+      "name": "GHC 9.6.7 for 64-bit Intel Linux, which builds alex and happy, the grammar tools some packages need while they build (a build tool)",
+      "url": "https://downloads.haskell.org/ghc/9.6.7/ghc-9.6.7-x86_64-ubuntu22_04-linux.tar.xz",
+      "file": "ghc-linux.tar.xz",
+      "size": 212608696,
+      "sha256": "a1fa8c17692b229e3cb46515750f621e52d8914be999b61b50cb0b244eb03e6a",
+      "checksums": {
+        "url": "https://downloads.haskell.org/ghc/9.6.7/SHA256SUMS",
+        "name": "./ghc-9.6.7-x86_64-ubuntu22_04-linux.tar.xz",
+        "signature": {
+          "url": "https://downloads.haskell.org/ghc/9.6.7/SHA256SUMS.sig",
+          "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x8C961469C8FDC968718D6245AC7DE836C5DF907D",
+          "fingerprint": "8C961469C8FDC968718D6245AC7DE836C5DF907D"
+        }
+      }
+    },
+    {
+      "name": "GHC 9.6.7 source, which the GHC for Linux above was built from",
+      "url": "https://downloads.haskell.org/ghc/9.6.7/ghc-9.6.7-src.tar.xz",
+      "file": "ghc-linux-source.tar.xz",
+      "size": 31770824,
+      "sha256": "d053bf6ce1d588a75cfe8c9316269486e9d8fb89dcdf6fd92836fa2e3df61305",
+      "checksums": {
+        "url": "https://downloads.haskell.org/ghc/9.6.7/SHA256SUMS",
+        "name": "./ghc-9.6.7-src.tar.xz",
+        "signature": {
+          "url": "https://downloads.haskell.org/ghc/9.6.7/SHA256SUMS.sig",
+          "key": "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x8C961469C8FDC968718D6245AC7DE836C5DF907D",
+          "fingerprint": "8C961469C8FDC968718D6245AC7DE836C5DF907D"
+        }
+      }
+    }
   ],
   "sources": [
     {
@@ -245,6 +415,7 @@
         "packages"
       ],
       "submodules": [
+        "libraries/Cabal",
         "libraries/array",
         "libraries/binary",
         "libraries/bytestring",
@@ -255,36 +426,46 @@
         "libraries/file-io",
         "libraries/filepath",
         "libraries/ghc-internal/gmp/gmp-tarballs",
+        "libraries/haskeline",
+        "libraries/hpc",
         "libraries/mtl",
         "libraries/os-string",
         "libraries/parsec",
         "libraries/pretty",
         "libraries/process",
+        "libraries/semaphore-compat",
         "libraries/stm",
         "libraries/template-haskell-lift",
         "libraries/template-haskell-quasiquoter",
+        "libraries/terminfo",
         "libraries/text",
         "libraries/time",
         "libraries/transformers",
-        "libraries/unix"
+        "libraries/unix",
+        "libraries/xhtml",
+        "utils/hpc",
+        "utils/hsc2hs"
       ]
     },
     {
-      "name": "haskell-wasm/llvm-project (libc++, libc++abi, compiler-rt)",
+      "name": "haskell-wasm/llvm-project (LLVM, clang and lld, which compiled the C code, and libc++, libc++abi and compiler-rt)",
       "url": "https://gitlab.haskell.org/haskell-wasm/llvm-project.git",
       "tag": null,
       "commit": "abacb164cdfb155c778c9fd197682353415bce5b",
       "dir": "llvm-project",
       "archive": [
         "LICENSE.TXT",
+        "llvm",
+        "clang",
+        "clang-tools-extra",
+        "lld",
+        "libc",
         "libcxx",
         "libcxxabi",
         "compiler-rt",
         "runtimes",
         "cmake",
-        "llvm/cmake",
-        "llvm/utils/llvm-lit",
-        "llvm/LICENSE.TXT"
+        "third-party"
       ]
     },
     {
@@ -295,11 +476,14 @@
       "dir": "wasi-libc"
     },
     {
-      "name": "haskell-wasm/wasi-sdk (its build scripts)",
+      "name": "haskell-wasm/wasi-sdk (its build scripts, with GNU config's config.guess and config.sub)",
       "url": "https://gitlab.haskell.org/haskell-wasm/wasi-sdk.git",
       "tag": null,
       "commit": "881f679eed49fad24fe56609c1fea54f97580b37",
-      "dir": "wasi-sdk"
+      "dir": "wasi-sdk",
+      "submodules": [
+        "src/config"
+      ]
     },
     {
       "name": "haskell-wasm/ghc-wasm-meta (which toolchain was used)",
@@ -307,6 +491,54 @@
       "tag": null,
       "commit": "ded427a58615ce21597f945af25c778f9107e5f7",
       "dir": "ghc-wasm-meta"
+    },
+    {
+      "name": "haskell-wasm/libffi-wasm (libffi for wasm32-wasi, as installed beside the C library)",
+      "url": "https://github.com/haskell-wasm/libffi-wasm.git",
+      "tag": null,
+      "commit": "e2dbdd8ded953e7a4df42c192da65ab36b9f0345",
+      "dir": "libffi-wasm"
+    },
+    {
+      "name": "haskell-wasm/binaryen (wasm-opt, a build tool)",
+      "url": "https://github.com/haskell-wasm/binaryen.git",
+      "tag": "version_133",
+      "commit": "c974e7ef44952cf8b819ced76cf2ae46c85d6bce",
+      "dir": "binaryen"
+    },
+    {
+      "name": "haskell-wasm/node-static (how its Node.js was built from the source below)",
+      "url": "https://github.com/haskell-wasm/node-static.git",
+      "tag": "v26.10.0",
+      "commit": "9ca15000267d89fc69273c21ed7b16b084285813",
+      "dir": "node-static"
+    },
+    {
+      "name": "cabal-install 3.14.2.0 and its own packages (a build tool)",
+      "url": "https://hackage.haskell.org",
+      "dir": "hackage-tools",
+      "hackage": [
+        {
+          "name": "cabal-install",
+          "version": "3.14.2.0",
+          "sha256": "e8a13d7542040aad321465a576514267a753d02808a98ab17751243c131c7bdb"
+        },
+        {
+          "name": "cabal-install-solver",
+          "version": "3.14.2.0",
+          "sha256": "e11d1717f54f7585245859bb2c8305ab494e3fbb07fb359ac44eda35f366a114"
+        },
+        {
+          "name": "Cabal",
+          "version": "3.14.2.0",
+          "sha256": "a58ca2b17c250472ed4dac0ec0aa2c65173701cbfdfecca104713f73b4429432"
+        },
+        {
+          "name": "Cabal-syntax",
+          "version": "3.14.2.0",
+          "sha256": "9d5f39eadafffc1906558486f612dc21d2921d6a749319accefff982e9ae5985"
+        }
+      ]
     },
     {
       "name": "conduit (conduit-extra)",
@@ -368,7 +600,7 @@
       ]
     },
     {
-      "name": "Hackage packages",
+      "name": "Hackage packages (built into pandoc.wasm)",
       "url": "https://hackage.haskell.org",
       "dir": "hackage",
       "hackage": [
@@ -1144,11 +1376,399 @@
           "sha256": "539abc4151cac4710f4ea85c40c2ca888986016c0f63af62a3f4b62a306f49b2"
         }
       ]
+    },
+    {
+      "name": "Hackage packages cabal's plan needs but pandoc.wasm doesn't hold (pandoc-server's, test and benchmark libraries, build tools)",
+      "url": "https://hackage.haskell.org",
+      "dir": "hackage-plan",
+      "hackage": [
+        {
+          "name": "alex",
+          "version": "3.5.4.2",
+          "sha256": "df481dc960e2c59a30395f7335031fd4ef8773b8a42894a4f2320e00ff474418"
+        },
+        {
+          "name": "appar",
+          "version": "0.1.8",
+          "sha256": "c4ceeddc26525b58d82c41b6d3e32141371a200a6794aae185b6266ccc81631f"
+        },
+        {
+          "name": "attoparsec-aeson",
+          "version": "2.2.2.0",
+          "sha256": "fe9b2c23a16fe1ff8f41c329940cccc80aca7ac6a9ea314f7a77cf142d8f9edd",
+          "revision": 1,
+          "cabalSha256": "08948f45b892c5758d2c42e22fe2fbd41a4f6dc395fb0a43c2bf458a1f295736"
+        },
+        {
+          "name": "attoparsec-iso8601",
+          "version": "1.1.1.0",
+          "sha256": "34cdd1915581f337cdc36eb46f66d795c36837a9bf25958a643ca89f5ba2c97a",
+          "revision": 1,
+          "cabalSha256": "f45387275512f15c9d2c9a01aa5a60b176d77803483ea2ef37d2ee36e7d31232"
+        },
+        {
+          "name": "auto-update",
+          "version": "0.2.8",
+          "sha256": "cfe1f949514987d2ae3dfcd0c445d8c3bb55e951b3f90da443d0cf2bc337fe7d"
+        },
+        {
+          "name": "base-unicode-symbols",
+          "version": "0.2.4.2",
+          "sha256": "4364d6c403616e9ec0c240c4cb450c66af43ea8483d73c315e96f4ba3cb97062"
+        },
+        {
+          "name": "base64",
+          "version": "2.1",
+          "sha256": "9cf10b04af874d25a15535ca9ae0cb380241ddd3bf42e035f355c50a016bfe9c"
+        },
+        {
+          "name": "boring",
+          "version": "0.2.2.1",
+          "sha256": "a96edc1d8a782ca888068a9bc971452dc7fbed03b90e5e0d71bd733c5684e62d",
+          "revision": 1,
+          "cabalSha256": "8c7b59add33dd55096c462a2bdbf74f87493a5d683579189282490fb78c5e808"
+        },
+        {
+          "name": "bsb-http-chunked",
+          "version": "0.0.0.4",
+          "sha256": "148309e23eb8b261c1de374712372d62d8c8dc8ee504c392809c7ec33c0a0e7c",
+          "revision": 4,
+          "cabalSha256": "1cce7371c31b1d3cfa3eb155e2aecffc0ec212d1d8a7e7c8a3b00ef76818a43b"
+        },
+        {
+          "name": "byteorder",
+          "version": "1.0.4",
+          "sha256": "bd20bbb586947f99c38a4c93d9d0266f49f6fc581767b51ba568f6d5d52d2919"
+        },
+        {
+          "name": "call-stack",
+          "version": "0.4.0",
+          "sha256": "430bcf8a3404f7e55319573c0b807b1356946f0c8f289bb3d9afb279c636b87b"
+        },
+        {
+          "name": "cmdargs",
+          "version": "0.10.22",
+          "sha256": "b8b12e7f8795cf13037bb062d453b86c788eae62558586f59e9419aabe6e9bef"
+        },
+        {
+          "name": "constraints",
+          "version": "0.14.4",
+          "sha256": "808021e217c39eb4aaa76cf85abf43f4e5bf4396143d86bb2275068dd8bb6d39"
+        },
+        {
+          "name": "cookie",
+          "version": "0.4.6",
+          "sha256": "8c41a956c32b9733d525a53d43b0338a236a34d36658ecc4364c8249a6664baa"
+        },
+        {
+          "name": "cryptohash-md5",
+          "version": "0.11.101.0",
+          "sha256": "3b08db0ae39df2b44e83053ad30d7546a4c6200a852c22a240a7e03ae1080f05",
+          "revision": 6,
+          "cabalSha256": "2e42586d73bdb149bde829e37b6546d84e60d7fb49c93320633b71c25f4dee54"
+        },
+        {
+          "name": "crypton-asn1-encoding",
+          "version": "0.10.0",
+          "sha256": "49813a0ee253f628cb8102dd6857905609b52e490c73c554d7cdf0cbce2926d2"
+        },
+        {
+          "name": "crypton-asn1-parse",
+          "version": "0.10.0",
+          "sha256": "35c0f278d8fcb720b4ad89c2a7f256f7fb098b9f71a0aeb493a4c3c0fe7728d9"
+        },
+        {
+          "name": "crypton-asn1-types",
+          "version": "0.4.1",
+          "sha256": "61efc63877a0d3ddb992a793839d9427c1597e095a6e1f63c04e05fd3e4e302d"
+        },
+        {
+          "name": "crypton-pem",
+          "version": "0.3.0",
+          "sha256": "1fadab8cba74c6acd74873f06415b4a2a7c84b16b43425217a7beb0ec5830540"
+        },
+        {
+          "name": "crypton-x509",
+          "version": "1.10.1",
+          "sha256": "98aaa809e3ce3037d85d13b829181d09309e6746ea6bf034deb68b3b95ad8c2c"
+        },
+        {
+          "name": "data-default-class",
+          "version": "0.2.0.0",
+          "sha256": "0ae530c4fb0bd6c8a8ba399429ccd9c75f9c7696049117178f4ceeb2bd08d5b4"
+        },
+        {
+          "name": "dec",
+          "version": "0.0.6",
+          "sha256": "fb153694d1c7f8b271b20c4394b05f6d66d0211df78c3649dced878567b27f2d",
+          "revision": 2,
+          "cabalSha256": "bad2c5f159ee81d2c2fd11e7957d76c4f37f3a40c9866f76014b131575aa35fe"
+        },
+        {
+          "name": "easy-file",
+          "version": "0.2.6",
+          "sha256": "62e72d6a6f297ee7f23f7e8837d626e17c87119b4fffdfacc3f82eea4bfbd34f"
+        },
+        {
+          "name": "fast-logger",
+          "version": "3.2.9",
+          "sha256": "dcadac64ac1e950ba9e8d84faa6c953e2e63ee5d3f18d31212a7e542e1120dd9"
+        },
+        {
+          "name": "generics-sop",
+          "version": "0.5.1.4",
+          "sha256": "616a1c2176097469f9514e76d979fffdbc12d569f44fd01deb14377c7888797e",
+          "revision": 3,
+          "cabalSha256": "c97aa3bbf4a3660e8b39684b9136f20c3e15dc0e52e792e2daea34f2999e3467"
+        },
+        {
+          "name": "happy",
+          "version": "2.2",
+          "sha256": "2e9345c99a61bc29b5a1b9d5c1ea791cbea219499a4c01ed71f33c3af34a5eb0"
+        },
+        {
+          "name": "happy-lib",
+          "version": "2.2",
+          "sha256": "d2e0662b12b52008787c380b94acd4f6ed0a0af04bb0d433ed8c4ac00f1e3003"
+        },
+        {
+          "name": "haskell-lexer",
+          "version": "1.2.1",
+          "sha256": "9d76e1528106b1b32e6e465264e39381ca4b450b72a4b5331e7e5127640a1a41"
+        },
+        {
+          "name": "hsc2hs",
+          "version": "0.68.10",
+          "sha256": "6f4e34d788fe2ca7091ee0a10307ee8a7c060a1ba890f2bffad16a7d4d5cef76",
+          "revision": 5,
+          "cabalSha256": "39b25fd929b02b01a3fe59fec7ca8b2da6f0f9e282276b7a84e63a4702c4d725"
+        },
+        {
+          "name": "http-api-data",
+          "version": "0.5.1",
+          "sha256": "6166c64824e139a2727cc31af44d0077f66eb3921a20973bc6e98ff9fb77122b"
+        },
+        {
+          "name": "http-date",
+          "version": "0.0.13",
+          "sha256": "b62a2725d811cc527f240df39d084d72eb26054d1f0aae8efd04aa1f73e023ee"
+        },
+        {
+          "name": "http-media",
+          "version": "0.8.1.1",
+          "sha256": "1920adf31b15d167f60374fbfd0a53a1fbe7820fd7fd459beacf6eb00d03f183",
+          "revision": 3,
+          "cabalSha256": "e823948a5c0633eceda80260200040769b608b062f3297d095d33ac735605ee1"
+        },
+        {
+          "name": "http-semantics",
+          "version": "0.4.2",
+          "sha256": "888b61d4ae9b6473446e4922d38c1c35be499cb9c2c06ade9c3ef6f758571b07"
+        },
+        {
+          "name": "http2",
+          "version": "5.4.13",
+          "sha256": "5996e9c9fab97103685e20c7ebc881be12a6b87950343077084346ba9883e737",
+          "revision": 1,
+          "cabalSha256": "f82435d24dae7aa7537f4a03a9586353b748a2bd5dc1a5e95b4c196a42cc9196"
+        },
+        {
+          "name": "HUnit",
+          "version": "1.6.2.0",
+          "sha256": "b0b7538871ffc058486fc00740886d2f3172f8fa6869936bfe83a5e10bd744ab"
+        },
+        {
+          "name": "iproute",
+          "version": "1.8.0",
+          "sha256": "8e656a1bc45ec358f1e1eb2bfd5b5d177dc15a475c95fe861e4d3b5e81068355"
+        },
+        {
+          "name": "mmorph",
+          "version": "1.2.2",
+          "sha256": "dd6f2d2b3b6776544fc6fefe914c9ba4016ca911755383ec639d6ede417b9faf",
+          "revision": 2,
+          "cabalSha256": "a90c97c248a95ef40338edef735de07ba39c774d959f3b07a5488c21eb6d6f4f"
+        },
+        {
+          "name": "monad-control",
+          "version": "1.0.3.1",
+          "sha256": "ae0baea04d99375ef788140367179994a7178d400a8ce0d9026846546772713c"
+        },
+        {
+          "name": "network",
+          "version": "3.2.12.0",
+          "sha256": "c8f0128e57d41497ae9dc4e6416d45c684a7a8daaacc7ae9f54e04716386d919"
+        },
+        {
+          "name": "network-byte-order",
+          "version": "0.1.9",
+          "sha256": "fd779b780f2957a483453e9a7727b5e43b9d5ad6ecbc5624f2b0d48d5fcf305c"
+        },
+        {
+          "name": "network-control",
+          "version": "0.1.7",
+          "sha256": "05d40d381e5c72beefb209b7e82877b457fbca2880e60ed849bad480b6795b10"
+        },
+        {
+          "name": "old-locale",
+          "version": "1.0.0.7",
+          "sha256": "dbaf8bf6b888fb98845705079296a23c3f40ee2f449df7312f7f7f1de18d7b50",
+          "revision": 2,
+          "cabalSha256": "fa998be2c7e00cd26a6e9075bea790caaf3932caa3e9497ad69bc20380dd6911"
+        },
+        {
+          "name": "optparse-applicative",
+          "version": "0.19.0.0",
+          "sha256": "cf16aeefd821730c7738447fa7c6b7ada7ca1c9cc25400d64ef283294d345871",
+          "revision": 1,
+          "cabalSha256": "4c1dcbdbf2498f7cdd88826e876403db7f8d81931962060ec4c3a57a186c6cc3"
+        },
+        {
+          "name": "pretty-show",
+          "version": "1.10",
+          "sha256": "307f9086e0b063d439dc4f513e36a145e8a57f23de448aefae2a6c00f6da6fd2"
+        },
+        {
+          "name": "prettyprinter-ansi-terminal",
+          "version": "1.1.4",
+          "sha256": "912cd340d5c2583111e2eaeb9aa03b87551ca2e3dd78bbfd346756b9f1e6c9fe"
+        },
+        {
+          "name": "psqueues",
+          "version": "0.2.8.3",
+          "sha256": "10bcbe9aeb3ca00d72e86d940cf91b021b83f908885375120d4d51d0240ad076",
+          "revision": 2,
+          "cabalSha256": "f6e198749d4a344e852d31af8ef871b3acf1bf87075035e60d05200710891102"
+        },
+        {
+          "name": "recv",
+          "version": "0.1.3",
+          "sha256": "635fa5c6fc362e35121c4d335d5a4a94bbf8cda9ea3f77dd9984f7ae7c6478c5"
+        },
+        {
+          "name": "servant",
+          "version": "0.20.3.0",
+          "sha256": "f273e65c8f6cc6ddfa204c8d1d0bc5b7e258cec288ca5b2a2e57fadb31bf6602",
+          "revision": 7,
+          "cabalSha256": "4fe47ef2b2939c018cb0f87f3cd8ede0ae5365a275ad33e3deca109319d42a6f"
+        },
+        {
+          "name": "servant-server",
+          "version": "0.20.3.0",
+          "sha256": "30560af5d2597ae361711de8302617de3bfb3e01f10180ff48a331bbe8e49915",
+          "revision": 5,
+          "cabalSha256": "ee6423dfa89d155f7d691cecd49fe6ff08bb8ce348520d231c59d3ec55889e95"
+        },
+        {
+          "name": "simple-sendfile",
+          "version": "0.2.33",
+          "sha256": "a7db4ffcfcb86ae7ed46f5c97303bd6a4b488bc172ac9488380adf61278e489c"
+        },
+        {
+          "name": "singleton-bool",
+          "version": "0.1.8",
+          "sha256": "261bf3d2b93b519a7901266af43d7d454b65aac4ac8fb4e113c68de4db131473",
+          "revision": 2,
+          "cabalSha256": "94988e14281fa9c70714fbae5e32031f7008919c13b060ee16c714edb62858c0"
+        },
+        {
+          "name": "some",
+          "version": "1.1",
+          "sha256": "2304aa059ba4b6f3fd074a4bb69fd35af142df902ad4aa05f79e34bbd8a951bb"
+        },
+        {
+          "name": "sop-core",
+          "version": "0.5.0.2",
+          "sha256": "87bffd2254b98ded822d449fcd1c33dbd74d2ce96bf35e7a6714abc5a2297265",
+          "revision": 6,
+          "cabalSha256": "dbf339b71cc155a318c968e6ea81d8defa64b156fd249593ad1151a7d925bf14"
+        },
+        {
+          "name": "tasty",
+          "version": "1.5.5",
+          "sha256": "5fc49a9b762691afa187c4df0df10dc95af1af712f455d20039bc63afdf34722"
+        },
+        {
+          "name": "tasty-bench",
+          "version": "0.5.1",
+          "sha256": "9baf287e2d1fe757c910caaedf228fc25cdab8cafa2840d74e96e40ba2d4372a"
+        },
+        {
+          "name": "time-hourglass",
+          "version": "0.3.0",
+          "sha256": "9c7c7c74dda5033160328606cb3e8724201abadf9a140271c73c89a2612b9d22"
+        },
+        {
+          "name": "time-manager",
+          "version": "0.5.2",
+          "sha256": "49f8a076ff6f179581a050d59fe7b3fa5a4ad4d7332d74a38c171a3b94f46687"
+        },
+        {
+          "name": "transformers-base",
+          "version": "0.4.6.1",
+          "sha256": "b43de3b3b9d658d504e8a0309356602ddc53c8dad3fdbbc3359abcb5439b41d8"
+        },
+        {
+          "name": "unbounded-delays",
+          "version": "0.1.1.1",
+          "sha256": "59ad7e53bfe32ffbf0e703b31490d41d14c70e4745ed49e8adf592ed68dd6185"
+        },
+        {
+          "name": "unix-compat",
+          "version": "0.7.4.1",
+          "sha256": "3f9611624a100c75e672d900e63fe7a0e595615a34e6605662edaff151e44054"
+        },
+        {
+          "name": "unix-time",
+          "version": "0.6.0",
+          "sha256": "ac5018fafe765f6e2d3a49bb46db27a8e4cda9922e1bddc3261703a175cd555f"
+        },
+        {
+          "name": "vault",
+          "version": "0.3.2.0",
+          "sha256": "8ee4c8e71feb26841e667ee23e41d7a380f64c14703da93b3a4ea9164da79023"
+        },
+        {
+          "name": "wai",
+          "version": "3.2.5",
+          "sha256": "7add19f5371a1850f8d785db2401edb144dfb2755a7b1ac4d2337ebc771ed46a"
+        },
+        {
+          "name": "wai-app-static",
+          "version": "3.2.1",
+          "sha256": "27fb26a86b0b3849a59c4046bfdd446a28afee12b8e846c38c51f2ec67040474"
+        },
+        {
+          "name": "wai-cors",
+          "version": "0.2.7",
+          "sha256": "2597beb56ebd7148f9755ae2661c065a6c532e0a286717061861b149a51cfb81"
+        },
+        {
+          "name": "wai-extra",
+          "version": "3.1.18",
+          "sha256": "ee63740b8dd478b01196f8968603b1bc0ee00aa5502d17edae579abfd0f150f7"
+        },
+        {
+          "name": "wai-logger",
+          "version": "2.5.1",
+          "sha256": "1b869b66c1b4e24f4246f8ab5d54c744a36fab90028747a59095d591c2f11d36"
+        },
+        {
+          "name": "warp",
+          "version": "3.4.21",
+          "sha256": "fe5180d86d3c16bc611c9535395ca7189d5e23a8651d43e2f3c4dd24f3af6263"
+        },
+        {
+          "name": "word8",
+          "version": "0.1.4",
+          "sha256": "88d58024b15d3bb6dcc9d5a8185a0e420ce1b64a173f1d55527990dccd64d8d4"
+        }
+      ]
     }
   ],
   "licenses": [
     {
-      "component": "pandoc.wasm, as a whole: passed on under the GNU GPL, version 3 or later, as the GPL-3.0-or-later parts it holds ask",
+      "component": "pandoc.wasm, as a whole: passed on under the GNU GPL, version 3 or later, as the GPL-3.0-or-later syntax definition it holds (J) asks",
       "license": "GPL-3.0-or-later",
       "url": "https://www.gnu.org/licenses/gpl-3.0.html",
       "file": "kde-syntax-highlighting/LICENSES/GPL-3.0-or-later.txt",
@@ -1158,7 +1778,7 @@
       "component": "pandoc (with pandoc-cli and pandoc-lua-engine)",
       "license": "GPL-2.0-or-later",
       "url": "https://github.com/jgm/pandoc",
-      "file": "release/pandoc-3.14-wasm/COPYING.md",
+      "file": "pandoc/COPYING.md",
       "as": "pandoc-GPL-2.0-or-later.txt",
       "parts": [
         "pandoc",
@@ -1170,7 +1790,7 @@
       "component": "pandoc's copyright notices, and those of the code it took from others",
       "license": "GPL-2.0-or-later",
       "url": "https://github.com/jgm/pandoc",
-      "file": "release/pandoc-3.14-wasm/COPYRIGHT",
+      "file": "pandoc/COPYRIGHT",
       "notices": true,
       "as": "pandoc-COPYRIGHT.txt"
     },
@@ -1178,7 +1798,7 @@
       "component": "pandoc's templates",
       "license": "GPL-2.0-or-later OR BSD-3-Clause",
       "url": "https://github.com/jgm/pandoc",
-      "file": "release/pandoc-3.14-wasm/COPYRIGHT",
+      "file": "pandoc/COPYRIGHT",
       "extract": {
         "from": "^Pandoc's templates",
         "to": "^Copyright \\(c\\) 2014--"
@@ -1189,7 +1809,7 @@
       "component": "dzslides (its JavaScript and CSS, in pandoc's dzslides template)",
       "license": "WTFPL",
       "url": "https://github.com/paulrouget/dzslides",
-      "file": "release/pandoc-3.14-wasm/COPYRIGHT",
+      "file": "pandoc/COPYRIGHT",
       "extract": {
         "from": "^The dzslides template",
         "to": "^Released under the Do What"
@@ -2163,16 +2783,6 @@
         "GPL-3.0-or-later"
       ],
       "as": "syntax-GPL-3.0.txt"
-    },
-    {
-      "component": "Syntax definitions (SYNTAX.md) under the GNU Free Documentation License, any version (version 1.3 here)",
-      "license": "GFDL-1.1-or-later",
-      "url": "https://www.gnu.org/licenses/fdl-1.3.txt",
-      "file": "REPO/licenses/GFDL-1.3.txt",
-      "definitions": [
-        "GFDL-1.1-or-later"
-      ],
-      "as": "syntax-GFDL-1.3.txt"
     },
     {
       "component": "Syntax definitions (SYNTAX.md) under the 3-clause BSD licence",

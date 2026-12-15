@@ -9,10 +9,11 @@ import test from 'node:test';
 
 import { ROOT, readToolkit } from './lib.mjs';
 import {
+  ALLOWED,
   NONE_STATED,
+  PANDOC,
   RELINKABLE,
   allowed,
-  copiedProblems,
   definitionNotices,
   definitionProblems,
   entryContext,
@@ -21,7 +22,9 @@ import {
   jarProblems,
   licenseIds,
   licenseProblems,
+  removedProblems,
   runtimeProblems,
+  unitProblems,
 } from './licenses.mjs';
 
 const RUNTIME = 'GPL-2.0-only WITH Classpath-exception-2.0';
@@ -249,9 +252,9 @@ test('a GPL library is refused, even beside pandoc or named pandoc', () => {
   // Linked into something: a library beside the program.
   const library = copy(pandoc);
   library.files.push('lib/libpandoc.dylib');
-  // Built here, not pandoc's own program copied unchanged.
+  // Not the Haskell program built with cabal (built some other way).
   const built = copy(pandoc);
-  delete built.copied;
+  delete built.cabal;
   // A Mac build rather than the one WebAssembly program.
   const mac = copy(pandoc);
   mac.targets = ['mac-arm64'];
@@ -314,7 +317,6 @@ test('the licences of what is inside pandoc are allowed there only', () => {
     'LGPL-2.1-or-later',
     'LGPL-3.0-only',
     'LGPL-3.0-or-later',
-    'GFDL-1.1-or-later',
     'ISC',
     'WTFPL',
     'CC-BY-SA-3.0',
@@ -327,28 +329,75 @@ test('the licences of what is inside pandoc are allowed there only', () => {
   }
 });
 
+test('the pandoc exception names exactly the licences pandoc holds beyond the general list', () => {
+  const list = JSON.parse(readFileSync(path.join(ROOT, pandoc.cabal.definitions), 'utf8'));
+  // Each licence an expression names, "X WITH Y" as one.
+  const terms = (expression) =>
+    licenseIds(expression.replace(/(\S+) WITH (\S+)/g, '$1+WITH+$2')).map((id) => id.replace('+WITH+', ' WITH '));
+  const held = new Set([
+    ...pandoc.licenses.flatMap((e) => terms(e.license)),
+    ...list.definitions.flatMap((d) => terms(d.license)),
+  ]);
+  held.delete(NONE_STATED);
+  const beyond = [...held].filter((id) => !ALLOWED.has(id)).sort();
+  // Nothing it holds goes unnamed, and nothing named is unused.
+  assert.deepEqual(beyond, [...PANDOC].sort());
+});
+
+test('pandoc.wasm is passed on under GPL-3.0-or-later because of J, and that is said', () => {
+  const list = JSON.parse(readFileSync(path.join(ROOT, pandoc.cabal.definitions), 'utf8'));
+  const gpl3 = (expression) => licenseIds(expression).includes('GPL-3.0-or-later');
+  // The one part under GPL-3.0-or-later is J's syntax definition.
+  assert.deepEqual(list.definitions.filter((d) => gpl3(d.license)).map((d) => d.file), ['j.xml']);
+  // Its licence's text is shipped for it, and the only other entry under
+  // GPL-3.0-or-later is the program as a whole: no package is.
+  const entries = pandoc.licenses.filter((e) => gpl3(e.license));
+  assert.equal(entries.length, 2);
+  assert.deepEqual(entries[1].definitions, ['GPL-3.0-or-later']);
+  assert.equal(entries[0].parts, undefined);
+  assert.equal(entries[0].definitions, undefined);
+  // The licence list's first line says the program as a whole is passed on
+  // under it, and why; so do the notes and the README.
+  const whole = pandoc.licenses[0];
+  assert.equal(whole.license, 'GPL-3.0-or-later');
+  assert.match(whole.component, /^pandoc\.wasm, as a whole: .*GPL-3\.0-or-later syntax definition it holds \(J\)/);
+  assert.ok(pandoc.notes.some((n) => /pandoc\.wasm, is passed on under the GNU GPL, version 3 or later, because .*J's, is GPL-3\.0-or-later/.test(n)));
+  assert.match(readFileSync(path.join(ROOT, 'README.md'), 'utf8'), /pandoc\.wasm is passed on under GPL-3\.0-or-later because of J/);
+});
+
+test('the 23 syntax definitions in pandoc that state no licence are each marked so', () => {
+  const list = JSON.parse(readFileSync(path.join(ROOT, pandoc.cabal.definitions), 'utf8'));
+  const none = list.definitions.filter((d) => licenseIds(d.license).includes(NONE_STATED)).map((d) => d.file);
+  assert.deepEqual(none, [
+    'ada.xml', 'c.xml', 'coldfusion.xml', 'cs.xml', 'debiancontrol.xml', 'desktop.xml', 'diff.xml', 'dot.xml',
+    'gd-script.xml', 'idl.xml', 'lua.xml', 'matlab.xml', 'noweb.xml', 'objectivec.xml', 'objectivecpp.xml',
+    'opencl.xml', 'pascal.xml', 'php.xml', 'postscript.xml', 'rest.xml', 'sci.xml', 'sgml.xml', 'vhdl.xml',
+  ]);
+  for (const d of list.definitions.filter((x) => none.includes(x.file))) assert.ok(d.why, d.file);
+});
+
 test('everything inside pandoc is accounted for', () => {
-  const units = pandoc.copied.units;
+  const units = pandoc.cabal.units;
   // A program naming only listed packages passes.
   const named = Buffer.from(`\0aeson-2.3.2.0-${'a'.repeat(64)}\0texmath-0.13.3.5-${'b'.repeat(64)}\0`);
   assert.deepEqual(hashedUnits(named), ['aeson-2.3.2.0', 'texmath-0.13.3.5']);
-  assert.deepEqual(copiedProblems(pandoc, named), []);
+  assert.deepEqual(unitProblems(pandoc, named), []);
   // A package the list leaves out, found in the program, stops it.
   const unknown = Buffer.from(`\0readline-8.2-${'c'.repeat(64)}\0`);
-  assert.equal(copiedProblems(pandoc, unknown).length, 1);
+  assert.equal(unitProblems(pandoc, unknown).length, 1);
   // A package with no licence stops it.
   const uncovered = copy(pandoc);
   uncovered.licenses = uncovered.licenses.filter((e) => !(e.parts ?? []).includes('texmath'));
-  assert.ok(copiedProblems(uncovered, named).some((p) => p.startsWith('texmath ')));
+  assert.ok(unitProblems(uncovered, named).some((p) => p.startsWith('texmath ')));
   // So does a licence for a package that isn't there.
   const stale = copy(pandoc);
-  stale.copied.units = units.filter((u) => !u.startsWith('erf-'));
-  assert.ok(copiedProblems(stale, named).some((p) => p.startsWith('erf ')));
+  stale.cabal.units = units.filter((u) => !u.startsWith('erf-'));
+  assert.ok(unitProblems(stale, named).some((p) => p.startsWith('erf ')));
 });
 
 test("every syntax definition in pandoc is listed under an allowed licence, with its text", () => {
-  const list = JSON.parse(readFileSync(path.join(ROOT, pandoc.copied.definitions), 'utf8'));
-  assert.equal(list.definitions.length, 195);
+  const list = JSON.parse(readFileSync(path.join(ROOT, pandoc.cabal.definitions), 'utf8'));
+  assert.equal(list.definitions.length, 183);
   const shipped = new Set(pandoc.licenses.flatMap((e) => e.definitions ?? []));
   for (const d of list.definitions) {
     assert.equal(allowed(d.license, { pandoc: true, noneStated: true }), true, d.file);
@@ -421,8 +470,8 @@ test('a syntax definition with no licence stated anywhere is accepted in pandoc 
       { file: 'a.xml', stated: null, license: NONE_STATED, from: 'x', why: 'Looked for in x.', notices: [] },
     ],
   };
-  const real = JSON.parse(readFileSync(path.join(ROOT, pandoc.copied.definitions), 'utf8'));
-  assert.equal(real.definitions.filter((d) => d.license === NONE_STATED).length, 29);
+  const real = JSON.parse(readFileSync(path.join(ROOT, pandoc.cabal.definitions), 'utf8'));
+  assert.equal(real.definitions.filter((d) => d.license === NONE_STATED).length, 22);
   // pandoc, with no licence texts for definitions, which this list needs none of.
   const bare = copy(pandoc);
   bare.licenses = bare.licenses.filter((e) => !e.definitions);
@@ -449,4 +498,52 @@ test('a syntax definition with no licence stated anywhere is accepted in pandoc 
   const marked = copy(pandoc);
   marked.licenses.push(gpl(NONE_STATED));
   assert.equal(licenseProblems(marked).length, 1);
+});
+
+test('the GNU FDL is refused everywhere, pandoc too, now that no syntax definition there is under it', () => {
+  for (const expression of ['GFDL-1.1-or-later', 'GFDL-1.3-only', 'GFDL-1.3-or-later']) {
+    assert.equal(allowed(expression), false, expression);
+    assert.equal(allowed(expression, { pandoc: true, noneStated: true }), false, expression);
+    const toolkit = copy(pandoc);
+    toolkit.licenses.push(gpl(expression));
+    assert.equal(licenseProblems(toolkit).length, 1, expression);
+  }
+});
+
+test('the 12 syntax definitions taken out of pandoc are listed, and none is left in it', () => {
+  const removed = pandoc.cabal.removed;
+  assert.deepEqual(removed.map((d) => d.name).sort(), [
+    'Eiffel', 'JavaScript', 'Jira', 'Makefile', 'MediaWiki', 'Pike', 'Python', 'R Script',
+    'SQL (MySQL)', 'SQL (PostgreSQL)', 'SystemVerilog', 'Verilog',
+  ]);
+  const list = JSON.parse(readFileSync(path.join(ROOT, pandoc.cabal.definitions), 'utf8'));
+  for (const d of removed) {
+    assert.ok(d.why, d.file);
+    assert.ok(!list.definitions.some((l) => l.file === d.file), `${d.file} is still listed`);
+  }
+  // How skylighting puts a definition into the program: each text after
+  // its length.
+  const counted = (text) => Buffer.concat([Buffer.from([text.length]), Buffer.from(text)]);
+  const clean = Buffer.concat([Buffer.from('\0'), counted('Haskell'), counted('haskell.xml'), Buffer.from('JavaScript Python')]);
+  assert.deepEqual(removedProblems(pandoc, clean), []);
+  // A program that still holds one stops the check: by its file…
+  for (const file of ['systemverilog.xml', 'python.xml', 'r.xml', 'sql-postgresql.xml']) {
+    const left = Buffer.concat([clean, counted(file)]);
+    assert.equal(removedProblems(pandoc, left).length, 1, file);
+  }
+  // …or by its name, where nothing else in pandoc uses that name.
+  const postgres = removed.find((d) => d.name === 'SQL (PostgreSQL)');
+  assert.equal(postgres.nameElsewhere, undefined);
+  for (const left of [Buffer.from(' SQL (PostgreSQL) '), counted('SQL (PostgreSQL)')]) {
+    assert.equal(removedProblems(pandoc, Buffer.concat([clean, left])).length, 1);
+  }
+  // A name that a definition left in uses only lets the name through, and
+  // only with a reason: SystemVerilog is still found by its file.
+  assert.ok(removed.find((d) => d.name === 'SystemVerilog').nameElsewhere);
+  assert.deepEqual(removedProblems(pandoc, Buffer.concat([clean, counted('SystemVerilog')])), []);
+  assert.equal(removedProblems(pandoc, Buffer.concat([clean, counted('systemverilog.xml')])).length, 1);
+  // An entry that doesn't say why, or names nothing, stops it too.
+  const vague = copy(pandoc);
+  delete vague.cabal.removed[0].why;
+  assert.equal(removedProblems(vague, clean).length, 1);
 });

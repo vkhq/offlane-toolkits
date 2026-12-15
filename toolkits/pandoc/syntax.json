@@ -1,6 +1,6 @@
 {
   "title": "Syntax definitions in skylighting",
-  "about": "pandoc highlights code with skylighting, which compiles these syntax definitions into the program. Most come from KDE’s syntax-highlighting, some changed by skylighting; each is under the licence it states, read as listed. Where one states no licence, this says so and why it is passed on as it is.",
+  "about": "pandoc highlights code with skylighting, which compiles these syntax definitions into the program. Most come from KDE’s syntax-highlighting, some changed by skylighting; each is under the licence it states, read as listed, and those under the GNU LGPL are carried under the GNU GPL, as the LGPL allows. Where one states no licence, this says so and why it is passed on as it is. Twelve more that skylighting has are left out of this build, as their licences can't be passed on: SystemVerilog, R, Jira, MediaWiki, Eiffel, JavaScript, Makefile, Pike, Python, SQL (MySQL), SQL (PostgreSQL) and Verilog.",
   "url": "https://hackage.haskell.org/package/skylighting-core-0.15.0.1",
   "dir": "hackage/skylighting-core-0.15.0.1/xml",
   "match": "\\.xml$",
@@ -388,14 +388,6 @@
       "notices": []
     },
     {
-      "file": "eiffel.xml",
-      "stated": "",
-      "license": "LicenseRef-no-licence-stated",
-      "from": "KDE syntax-highlighting v5.245.0, commit eb211afa11f8cd491aded62e9b82334596cea77c (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/eb211afa11f8cd491aded62e9b82334596cea77c/data/syntax/eiffel.xml), unchanged",
-      "why": "States an empty licence. No licence is granted to it anywhere in KDE’s repository at that commit (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/eb211afa11f8cd491aded62e9b82334596cea77c/data/syntax/eiffel.xml): it has no REUSE.toml or .reuse/dep5, no .license file beside it, and its LICENSES folder holds only licence texts. KDE’s README there asks that “Contributions to KSyntaxHighlighting shall be licensed under MIT” (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/eb211afa11f8cd491aded62e9b82334596cea77c/README.md#L165), a rule for contributions, not a licence given to this file.",
-      "notices": []
-    },
-    {
       "file": "elixir-eex.xml",
       "stated": "MIT",
       "license": "MIT",
@@ -675,26 +667,10 @@
       ]
     },
     {
-      "file": "javascript.xml",
-      "stated": "",
-      "license": "LicenseRef-no-licence-stated",
-      "from": "KDE syntax-highlighting v6.1.0, commit 91f60020045733ca55f4ea9290f0862874f3cd16 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/data/syntax/javascript.xml), unchanged",
-      "why": "States an empty licence. No licence is granted to it anywhere in KDE’s repository at that commit (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/data/syntax/javascript.xml): it has no REUSE.toml or .reuse/dep5, no .license file beside it, and its LICENSES folder holds only licence texts. KDE’s README there asks that “Contributions to KSyntaxHighlighting shall be licensed under MIT” (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/91f60020045733ca55f4ea9290f0862874f3cd16/README.md#L165), a rule for contributions, not a licence given to this file.",
-      "notices": []
-    },
-    {
       "file": "jinja.xml",
       "stated": "MIT",
       "license": "MIT",
       "from": "KDE syntax-highlighting v6.21.0, commit 89f6ba47a767801bd1b61f7f77808dbc1c6b6182 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/89f6ba47a767801bd1b61f7f77808dbc1c6b6182/data/syntax/jinja.xml), unchanged",
-      "notices": []
-    },
-    {
-      "file": "jira.xml",
-      "stated": "FDL",
-      "license": "GFDL-1.1-or-later",
-      "from": "KDE syntax-highlighting v6.28.0, commit ccb31f722406d5b980ba57cf71a3ffab70a82847 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/ccb31f722406d5b980ba57cf71a3ffab70a82847/data/syntax/jira.xml), unchanged",
-      "why": "States “FDL” with no version: the GNU FDL lets any version be chosen.",
       "notices": []
     },
     {
@@ -813,14 +789,6 @@
       ]
     },
     {
-      "file": "makefile.xml",
-      "stated": "",
-      "license": "LicenseRef-no-licence-stated",
-      "from": "KDE syntax-highlighting v5.245.0, commit dcb0ded3f59764f08bb1203df706e9373b5475d3 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/dcb0ded3f59764f08bb1203df706e9373b5475d3/data/syntax/makefile.xml), unchanged",
-      "why": "States an empty licence. No licence is granted to it anywhere in KDE’s repository at that commit (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/dcb0ded3f59764f08bb1203df706e9373b5475d3/data/syntax/makefile.xml): it has no REUSE.toml or .reuse/dep5, no .license file beside it, and its LICENSES folder holds only licence texts. KDE’s README there asks that “Contributions to KSyntaxHighlighting shall be licensed under MIT” (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/dcb0ded3f59764f08bb1203df706e9373b5475d3/README.md#L165), a rule for contributions, not a licence given to this file.",
-      "notices": []
-    },
-    {
       "file": "mandoc.xml",
       "stated": "GPL",
       "license": "GPL-1.0-or-later",
@@ -867,14 +835,6 @@
         "General Public License for more details.",
         "You should have received a copy of the GNU General Public License"
       ]
-    },
-    {
-      "file": "mediawiki.xml",
-      "stated": "FDL",
-      "license": "GFDL-1.1-or-later",
-      "from": "KDE syntax-highlighting v6.16.0, commit 899cf8e08db4fb07810c36aa461a869669ab415e (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/899cf8e08db4fb07810c36aa461a869669ab415e/data/syntax/mediawiki.xml), unchanged",
-      "why": "States “FDL” with no version: the GNU FDL lets any version be chosen.",
-      "notices": []
     },
     {
       "file": "mermaid.xml",
@@ -1097,14 +1057,6 @@
       "notices": []
     },
     {
-      "file": "pike.xml",
-      "stated": "",
-      "license": "LicenseRef-no-licence-stated",
-      "from": "KDE syntax-highlighting v5.245.0, commit f8b28165b3a630d2537afc469f4a2278207f3089 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/pike.xml), unchanged",
-      "why": "States an empty licence. No licence is granted to it anywhere in KDE’s repository at that commit (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/pike.xml): it has no REUSE.toml or .reuse/dep5, no .license file beside it, and its LICENSES folder holds only licence texts. KDE’s README there asks that “Contributions to KSyntaxHighlighting shall be licensed under MIT” (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/README.md#L165), a rule for contributions, not a licence given to this file.",
-      "notices": []
-    },
-    {
       "file": "postscript.xml",
       "stated": null,
       "license": "LicenseRef-no-licence-stated",
@@ -1177,14 +1129,6 @@
       "notices": []
     },
     {
-      "file": "python.xml",
-      "stated": "",
-      "license": "LicenseRef-no-licence-stated",
-      "from": "KDE syntax-highlighting v6.26.0, commit ab806e2c047f96de0ac3a3490e4ba555836fc090 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/ab806e2c047f96de0ac3a3490e4ba555836fc090/data/syntax/python.xml), unchanged",
-      "why": "States an empty licence. No licence is granted to it anywhere in KDE’s repository at that commit (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/ab806e2c047f96de0ac3a3490e4ba555836fc090/data/syntax/python.xml): it has no REUSE.toml or .reuse/dep5, no .license file beside it, and its LICENSES folder holds only licence texts. KDE’s README there asks that “Contributions to KSyntaxHighlighting shall be licensed under MIT” (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/ab806e2c047f96de0ac3a3490e4ba555836fc090/README.md#L167), a rule for contributions, not a licence given to this file.",
-      "notices": []
-    },
-    {
       "file": "q.xml",
       "stated": "LGPLv2+",
       "license": "LGPL-2.0-or-later",
@@ -1207,17 +1151,6 @@
       "notices": [
         "(c) 2025 Thomas Friedrichsmeier (thomas.friedrichsmeier@kdemail.net)",
         "(c) 2014 Dirk Sarpe (dsarpe@posteo.de)"
-      ]
-    },
-    {
-      "file": "r.xml",
-      "stated": "GPLv2",
-      "license": "GPL-2.0-or-later",
-      "from": "KDE syntax-highlighting v5.245.0, commit ef856a14e35194f0ee532326dfa5042adbeea251 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/ef856a14e35194f0ee532326dfa5042adbeea251/data/syntax/r.xml), unchanged",
-      "why": "States “GPLv2” and, in a comment, “license: GPL v2”, without saying whether later versions may be used. It is read as GPL-2.0-or-later because RKWard, where it was made, marks its own syntax definition, which carries the same “GPL v2” line and two of the same holders, SPDX-License-Identifier: GPL-2.0-or-later (https://invent.kde.org/education/rkward/-/blob/ce302f04d90b9347fd0a0d80ef39e3f6bf161899/rkward/syntax/rkward.xml).",
-      "notices": [
-        "version 2.0: (c) 2006 Thomas Friedrichsmeier, Arne Henningsen, and the RKWard Team",
-        "license: GPL v2"
       ]
     },
     {
@@ -1421,22 +1354,6 @@
       "notices": []
     },
     {
-      "file": "sql-mysql.xml",
-      "stated": "",
-      "license": "LicenseRef-no-licence-stated",
-      "from": "KDE syntax-highlighting v5.245.0, commit f8b28165b3a630d2537afc469f4a2278207f3089 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/sql-mysql.xml), unchanged",
-      "why": "States an empty licence. No licence is granted to it anywhere in KDE’s repository at that commit (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/data/syntax/sql-mysql.xml): it has no REUSE.toml or .reuse/dep5, no .license file beside it, and its LICENSES folder holds only licence texts. KDE’s README there asks that “Contributions to KSyntaxHighlighting shall be licensed under MIT” (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/f8b28165b3a630d2537afc469f4a2278207f3089/README.md#L165), a rule for contributions, not a licence given to this file.",
-      "notices": []
-    },
-    {
-      "file": "sql-postgresql.xml",
-      "stated": "",
-      "license": "MIT AND LicenseRef-no-licence-stated",
-      "from": "KDE syntax-highlighting v6.14.0, commit a5d264f0d03099a9c84adea0017398f1ca65ac36 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/data/syntax/sql-postgresql.xml), unchanged",
-      "why": "States an empty licence; its header says one contributor’s additions are under MIT. So: those additions MIT, the rest no licence stated anywhere. No licence is granted to it anywhere in KDE’s repository at that commit (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/data/syntax/sql-postgresql.xml): it has no REUSE.toml or .reuse/dep5, no .license file beside it, and its LICENSES folder holds only licence texts. KDE’s README there asks that “Contributions to KSyntaxHighlighting shall be licensed under MIT” (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/a5d264f0d03099a9c84adea0017398f1ca65ac36/README.md#L167), a rule for contributions, not a licence given to this file.",
-      "notices": []
-    },
-    {
       "file": "sql.xml",
       "stated": "LGPL",
       "license": "LGPL-2.0-or-later",
@@ -1465,17 +1382,6 @@
       "license": "MIT",
       "from": "KDE syntax-highlighting v6.7.0, commit 4e76ba20fcaf3c0e6c079853fd4eec1540bbb81a (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/4e76ba20fcaf3c0e6c079853fd4eec1540bbb81a/data/syntax/swift.xml), unchanged",
       "notices": []
-    },
-    {
-      "file": "systemverilog.xml",
-      "stated": "GPLv3+",
-      "license": "GPL-3.0-or-later",
-      "from": "KDE syntax-highlighting v6.33.0, commit 6788203d8fe63557b979eb2a6954c37cfbb025a6 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/6788203d8fe63557b979eb2a6954c37cfbb025a6/data/syntax/systemverilog.xml), unchanged",
-      "notices": [
-        "it under the terms of the GNU General Public License as published by",
-        "GNU General Public License for more details.",
-        "You should have received a copy of the GNU General Public License"
-      ]
     },
     {
       "file": "tcl.xml",
@@ -1567,14 +1473,6 @@
         "SPDX-FileCopyrightText: 2024 Katalin Rebhan <me@dblsaiko.net>",
         "SPDX-License-Identifier: MIT"
       ]
-    },
-    {
-      "file": "verilog.xml",
-      "stated": "",
-      "license": "LicenseRef-no-licence-stated",
-      "from": "KDE syntax-highlighting v6.33.0, commit 6788203d8fe63557b979eb2a6954c37cfbb025a6 (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/6788203d8fe63557b979eb2a6954c37cfbb025a6/data/syntax/verilog.xml), unchanged",
-      "why": "States an empty licence. No licence is granted to it anywhere in KDE’s repository at that commit (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/6788203d8fe63557b979eb2a6954c37cfbb025a6/data/syntax/verilog.xml): it has no REUSE.toml or .reuse/dep5, no .license file beside it, and its LICENSES folder holds only licence texts. KDE’s README there asks that “Contributions to KSyntaxHighlighting shall be licensed under MIT” (https://invent.kde.org/frameworks/syntax-highlighting/-/blob/6788203d8fe63557b979eb2a6954c37cfbb025a6/README.md#L167), a rule for contributions, not a licence given to this file.",
-      "notices": []
     },
     {
       "file": "vhdl.xml",

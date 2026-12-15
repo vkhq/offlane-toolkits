@@ -15,23 +15,21 @@
 // ("deps"): they are fetched and checked against the SHA-1s its own list
 // pins, so the build makes none and the source archive holds them all.
 //
-// A toolkit copied rather than built ("copied") has its makers' release
-// file fetched too, checked against its pinned size and SHA-256 and
-// unpacked into sources/<dir>; it never goes into the source archive.
-// Its sources are what that file was built from: Git sources as above,
-// Hackage packages ("hackage", each checked against its SHA-256, with the
-// revision of its .cabal file that Hackage served when it was built, if
-// Hackage has revised it: "revision", checked against "cabalSha256", put
-// in place of the one in its tarball, as cabal does), and patches its makers applied to a Git source ("patch", a file in another
-// source, applied as `patch -N -p1` in that source's folder).
+// A Haskell program's sources can also be Hackage packages ("hackage",
+// each checked against its SHA-256, with the revision of its .cabal file
+// that Hackage served when it was built, if Hackage has revised it:
+// "revision", checked against "cabalSha256", put in place of the one in
+// its tarball, as cabal does), and patches its makers applied to a Git
+// source ("patch", a file in another source, applied as `patch -N -p1` in
+// that source's folder).
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 
 import { ROOT, dirs, read, readToolkit, run } from './lib.mjs';
+import { checkSignature, listedSha256 } from './signed.mjs';
 
 const id = process.argv[2];
 const toolkit = readToolkit(id);
@@ -112,17 +110,6 @@ function fetchPinned(url, file, pin) {
   if (sha256(file) !== pin.sha256) throw new Error(`${url} isn't the file that was pinned.`);
 }
 
-if (toolkit.copied) {
-  const { url, dir } = toolkit.copied;
-  const into = path.join(sources, dir);
-  const file = `${into}.zip`;
-  await fs.mkdir(into);
-  fetchPinned(url, file, toolkit.copied);
-  run('unzip', ['-q', file, '-d', into]);
-  await fs.rm(file);
-  console.log(`${toolkit.name} ${toolkit.version}, copied from ${url}`);
-}
-
 for (const source of toolkit.sources) {
   const dir = path.join(sources, source.dir);
   if (source.hackage) {
@@ -184,8 +171,9 @@ for (const source of toolkit.sources) {
  * Files a toolkit takes as their makers publish them ("downloads"): each
  * into sources/downloads/, checked against its pinned size and SHA-256.
  * One with a "signature" is also checked against its makers' key, fetched
- * from "key" and accepted only if it is the pinned fingerprint. "unzip"
- * takes files out of a zip, beside it, into <file>.d/.
+ * from "key" and accepted only if it is the pinned fingerprint; one with
+ * "checksums", against its makers' signed list of checksums, the same way.
+ * "unzip" takes files out of a zip, beside it, into <file>.d/.
  */
 async function download(item) {
   const into = path.join(sources, 'downloads');
@@ -202,32 +190,41 @@ async function download(item) {
   if (bytes.length !== item.size || sum !== item.sha256) {
     throw new Error(`${item.file} is ${bytes.length} bytes with SHA-256 ${sum}, not the pinned ${item.size} and ${item.sha256}.`);
   }
+  // Fetches a key as published, into a folder of its own.
+  const withKey = async (key, use) => {
+    const dir = await fs.mkdtemp(path.join(into, '.key-'));
+    try {
+      const keyFile = path.join(dir, 'key.asc');
+      fetchTo(keyFile, key);
+      return await use(keyFile);
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  };
   if (item.signature) {
     const { url, key, fingerprint } = item.signature;
-    // A short path of its own: gpg's sockets can't be deep in a folder on a
-    // Mac, and gpgv, which checks the signature, needs none.
-    const home = await fs.mkdtemp(path.join(os.tmpdir(), 'gnupg-'));
-    try {
-      const keyFile = path.join(home, 'key.asc');
-      fetchTo(keyFile, key);
-      const gpg = ['--homedir', home, '--batch', '--no-tty', '--no-autostart'];
-      const prints = read('gpg', [...gpg, '--with-colons', '--show-keys', keyFile]).split('\n')
-        .filter((l) => l.startsWith('fpr:')).map((l) => l.split(':')[9]);
-      if (!prints.includes(fingerprint)) throw new Error(`The key for ${item.file} isn't the pinned ${fingerprint}.`);
-      const keyring = path.join(home, 'key.gpg');
-      run('gpg', [...gpg, '--yes', '-o', keyring, '--dearmor', keyFile]);
-      fetchTo(`${file}.sig`, url);
-      // Good only if the signature is valid and made by the pinned key (or
-      // one of its subkeys, which --status-fd names by their primary key).
-      const status = spawnSync('gpgv', ['--keyring', keyring, '--status-fd', '1', `${file}.sig`, file], { encoding: 'utf8' });
-      const valid = status.stdout.split('\n').find((l) => l.startsWith('[GNUPG:] VALIDSIG '));
-      if (status.status !== 0 || !valid || valid.split(' ').at(-1) !== fingerprint) {
-        throw new Error(`${item.file}'s signature isn't good, or isn't by ${fingerprint}: ${status.stderr}`);
-      }
-      console.log(`  signature by ${fingerprint}: good`);
-    } finally {
-      await fs.rm(home, { recursive: true, force: true });
+    fetchTo(`${file}.sig`, url);
+    await withKey(key, (keyFile) =>
+      checkSignature({ file, signature: `${file}.sig`, keyFile, fingerprint, what: item.file }));
+    console.log(`  signature by ${fingerprint}: good`);
+  }
+  // A file its makers list in a signed list of checksums ("checksums":
+  // SHA256SUMS, SHASUMS256.txt): the list's signature must be good and by
+  // the pinned key, and the list must give the file, by its name there,
+  // the SHA-256 pinned above. The list and its signature are kept beside
+  // it, so the source archive carries them.
+  if (item.checksums) {
+    const { url, name, signature } = item.checksums;
+    const list = `${file}.sums`;
+    fetchTo(list, url);
+    fetchTo(`${list}.sig`, signature.url);
+    await withKey(signature.key, (keyFile) =>
+      checkSignature({ file: list, signature: `${list}.sig`, keyFile, fingerprint: signature.fingerprint, what: url }));
+    const listed = listedSha256(readFileSync(list, 'utf8'), name);
+    if (listed !== item.sha256) {
+      throw new Error(`${url}, signed by ${signature.fingerprint}, gives ${name} SHA-256 ${listed}, not the pinned ${item.sha256}.`);
     }
+    console.log(`  in ${url}, signed by ${signature.fingerprint}: good`);
   }
   for (const member of item.unzip ?? []) {
     const to = path.join(into, `${item.file}.d`);
@@ -256,7 +253,26 @@ if (existsSync(patches)) {
     // A patch to a submodule says where it applies: "# apply-in: <path>".
     const text = readFileSync(path.join(patches, patch), 'utf8');
     const into = text.match(/^# apply-in: (\S+)$/m)?.[1] ?? '.';
-    run('git', ['-C', path.join(sources, dir, into), 'apply', path.join(patches, patch)]);
+    const where = path.join(sources, dir, into);
+    // A source fetched with Git is patched by Git; one that isn't (Hackage
+    // packages) by patch, as Git would take this repository's own checkout
+    // for it and skip every path.
+    if (existsSync(path.join(sources, dir, '.git'))) {
+      run('git', ['-C', where, 'apply', path.join(patches, patch)]);
+    } else {
+      run('patch', ['-p1', '--forward', '--batch', '-s', '-i', path.join(patches, patch)], { cwd: where });
+    }
+    // Files a patch takes out whole, rather than carry their text in the
+    // patch: "# remove: <path>", from where it applies. They are gone from
+    // the build and from the source archive alike.
+    for (const [, file] of text.matchAll(/^# remove: (\S+)$/gm)) {
+      const target = path.join(where, file);
+      if (!path.resolve(target).startsWith(path.resolve(where) + path.sep)) {
+        throw new Error(`${patch} removes ${file}, outside where it applies.`);
+      }
+      if (!existsSync(target)) throw new Error(`${patch} removes ${file}, which isn't there.`);
+      await fs.rm(target);
+    }
     console.log(`Applied ${patch}`);
   }
 }

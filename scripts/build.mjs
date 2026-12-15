@@ -7,10 +7,9 @@
 //   node scripts/build.mjs <toolkit> <target>
 //
 // The toolkit's own build.sh does the building, with SOURCES, BUILD, STAGE
-// and TARGET set; it must use Ninja, so its deps can be listed. A toolkit
-// copied rather than built ("copied" in toolkit.json) compiles nothing: its
-// build.sh only takes its files from its makers' release, and licenses.mjs
-// accounts for what is in them instead.
+// and TARGET set; it must use Ninja, so its deps can be listed. A Haskell
+// program built with cabal ("cabal" in toolkit.json) has no Ninja files:
+// licenses.mjs accounts instead for every package linked into it.
 import { existsSync, readdirSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -31,9 +30,9 @@ run('bash', [path.join(ROOT, 'toolkits', id, 'build.sh')], {
   env: { ...process.env, SOURCES: sources, BUILD: build, STAGE: stage, TARGET: target },
 });
 
-if (toolkit.copied) {
+if (toolkit.cabal) {
   await checkFiles();
-  console.log(`Copied ${toolkit.name} ${toolkit.version} for ${target}.`);
+  console.log(`Built ${toolkit.name} ${toolkit.version} for ${target}.`);
   process.exit(0);
 }
 
