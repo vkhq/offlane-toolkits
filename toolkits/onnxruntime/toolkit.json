@@ -11,7 +11,7 @@
     "lib/libonnxruntime.1.31.1.dylib"
   ],
   "notes": [
-    "ONNX Runtime 1.31.1's library, CPU only: no Python, no telemetry, no XNNPACK, Core ML or WebGPU, no unit tests. Its source comes from Software Heritage's archive of github.com/microsoft/onnxruntime (the repository is no longer there), checked against the tree of the v1.31.1 commit.",
+    "ONNX Runtime 1.31.1's library, CPU only: no Python, no telemetry, no XNNPACK, Core ML or WebGPU, no unit tests. Its source comes from Software Heritage's archive of github.com/microsoft/onnxruntime (the repository is no longer there): the archive's bundle of the v1.31.1 commit's tree (swh:1:dir:09cbb8c89aa69e1c8dfbcc1779e36335f9b679fc), taken from this repository's copy of it (the release \"sources\") or else from the archive, and checked against that tree.",
     "Every library its build downloads is pinned by SHA-1 in its own cmake/deps.txt; they are fetched and checked first, so the build downloads nothing, and the source archive holds them.",
     "ort-run, written for Offlane Toolkits (MIT), runs a model on one float32 input and writes its first output.",
     "For Apple silicon Macs."
