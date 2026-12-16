@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Keeps this repository's copy of the sources it takes from Software
-# Heritage's archive (toolkit.json's "swh"): asks the archive for a
-# toolkit's bundles, checks each against its pinned tree, and adds it to
-# the release tagged "sources", where scripts/fetch-sources.mjs looks first.
+# Heritage's archive (toolkit.json's "swh"): for each of a toolkit's trees
+# that has no release swh-dir-<hash> yet, asks the archive for its bundle,
+# checks it against the pinned tree, and makes that release, with the
+# bundle as its one asset. scripts/fetch-sources.mjs looks there first. A
+# release that exists is never changed.
 #
 # Only by hand (Run workflow), only from main, and only in the "release"
 # environment, which asks for approval. The archive is asked with the
@@ -41,31 +43,42 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Which trees have no release yet
+        id: missing
+        run: |
+          all="$(node scripts/swh.mjs "$TOOLKIT")"
+          missing=()
+          for tag in $all; do
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "$tag exists already; it is left as it is."
+            else
+              missing+=("$tag")
+            fi
+          done
+          echo "tags=${missing[*]}" >> "$GITHUB_OUTPUT"
       - name: Fetch from Software Heritage and check
+        if: steps.missing.outputs.tags != ''
         env:
           SWH_TOKEN: ${{ secrets.SWH_TOKEN }}
-        run: node scripts/swh.mjs "$TOOLKIT" out/sources
-      - name: Add to the release "sources"
+          TAGS: ${{ steps.missing.outputs.tags }}
         run: |
-          # Releases here are immutable once published: the release is made
-          # with its first bundles, and a bundle already in it is left as it
-          # is (fetch-sources.mjs checks it each time it is used).
-          if ! gh release view sources >/dev/null 2>&1; then
+          read -r -a tags <<<"$TAGS"
+          node scripts/swh.mjs "$TOOLKIT" out/sources "${tags[@]}"
+      - name: Make a release for each
+        if: steps.missing.outputs.tags != ''
+        env:
+          TAGS: ${{ steps.missing.outputs.tags }}
+        run: |
+          # One release per tree, holding its bundle only: made once, never
+          # changed, as releases here are immutable once published.
+          for tag in $TAGS; do
+            hash="${tag#swh-dir-}"
+            file="out/sources/swh_1_dir_$hash.tar.gz"
             {
-              echo "Sources this repository builds from that only Software Heritage's archive still holds, as the archive's bundles (\`swh_1_dir_<hash>.tar.gz\`: the bundle of the directory \`swh:1:dir:<hash>\`)."
+              echo "Software Heritage's bundle of the directory \`swh:1:dir:$hash\`, for the \`$TOOLKIT\` toolkit, whose project's own repository is gone."
               echo
-              echo "\`scripts/fetch-sources.mjs\` takes a bundle from here first and checks its tree against the directory's hash before using it; if one is missing or is not that tree, it asks the archive instead."
+              echo "\`scripts/fetch-sources.mjs\` takes it from here first and checks its tree against that hash before using it; if it is missing or is not that tree, it asks Software Heritage instead."
             } > "$RUNNER_TEMP/notes.md"
-            gh release create sources out/sources/*.tar.gz --title "Sources kept from Software Heritage" \
+            gh release create "$tag" "$file" --title "swh:1:dir:$hash" \
               --notes-file "$RUNNER_TEMP/notes.md" --latest=false --target "$GITHUB_SHA"
-            exit 0
-          fi
-          have="$(gh release view sources --json assets --jq '.assets[].name')"
-          for file in out/sources/*.tar.gz; do
-            name="$(basename "$file")"
-            if grep -qxF "$name" <<<"$have"; then
-              echo "$name is in the copy already."
-            else
-              gh release upload sources "$file"
-            fi
           done

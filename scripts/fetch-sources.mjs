@@ -10,9 +10,9 @@
 //
 // A source can also come from Software Heritage's archive ("swh"), for a
 // project whose own repository is gone: the archive's bundle of it, from
-// this repository's copy (the release "sources") or else from the archive,
-// its tree checked against the archived directory's hash, which is the
-// commit's own Git tree hash (scripts/swh.mjs). And
+// this repository's copy (the release swh-dir-<hash>) or else from the
+// archive, its tree checked against the archived directory's hash, which
+// is the commit's own Git tree hash (scripts/swh.mjs). And
 // a source can name the dependency downloads its build would make
 // ("deps"): they are fetched and checked against the SHA-1s its own list
 // pins, so the build makes none and the source archive holds them all.

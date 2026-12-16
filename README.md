@@ -12,7 +12,7 @@ Build scripts, pinned sources and CI for the toolkits that [Offlane](https://git
 | `llama` | llama.cpp 1.1.0 (`llama-completion`, `llama-tokenize`) | Summarize | builds |
 | `tesseract` | Tesseract 5.5.5 with Leptonica 1.87.0 and libpng 1.6.59 | Extract Text | builds |
 | `translation` | Mozilla's translation engine (Bergamot 0.6.0, with Marian), as WebAssembly | Translate | builds |
-| `onnxruntime` | ONNX Runtime 1.31.1 (library, CPU only) and `ort-run` | Remove Background | builds; its source comes from Software Heritage's archive, as Microsoft's repository is gone (from this repository's copy of the archive's bundle, see below) |
+| `onnxruntime` | ONNX Runtime 1.31.1 (library, CPU only) and `ort-run` | Remove Background | builds; its source comes from Software Heritage's archive, as Microsoft's repository is gone (from this repository's copy of the archive's bundle, `swh-dir-<hash>`, see below) |
 | `raw` | `offlane-raw`, made with LibRaw 0.22.3 and libjpeg-turbo 3.2.1 | camera RAW files, in the Media toolkit | builds |
 | `documents` | Stirling Office Convert 0.5.0, a Java 25 runtime made from Eclipse Temurin 25.0.5.1, the Carlito and Caladea fonts, and `office-convert` | Office files to PDF and back, and PDF/A copies | builds |
 | `pandoc` | pandoc 3.14, as WebAssembly, without 12 syntax definitions whose licences Offlane can't pass on | converting documents (Word, OpenDocument, RTF, HTML, Markdown, EPUB and more) | builds |
@@ -41,7 +41,7 @@ patches/<id>/       any change made to upstream code, each saying why at its top
 licenses/           licence texts for parts whose project isn't fetched whole
 scripts/            fetch sources, build, check licences, check, sign, pack, notarize, publish
 .github/workflows/  toolkit.yml: a branch push builds only the toolkits it changes; publishes by hand from main
-                    sources.yml: copies sources from Software Heritage into the release "sources", by hand from main
+                    sources.yml: copies Software Heritage bundles into releases swh-dir-<hash>, by hand from main
 ```
 
 ## Building one
@@ -57,9 +57,17 @@ node scripts/check.mjs whisper mac-arm64
 
 ## Sources from Software Heritage
 
-A source whose own repository is gone is pinned by its Software Heritage directory (`toolkit.json`'s `swh`: the SWHID of the commit's tree, whose hash is the commit's own Git tree hash). `scripts/fetch-sources.mjs` takes the archive's bundle of that directory from this repository's own copy first, the release tagged `sources`, where each bundle is named by its SWHID (`swh_1_dir_<hash>.tar.gz`); if the copy is missing or isn't that tree, it asks the archive itself (`SWH_TOKEN`, a Software Heritage API token, if set). Either way the tree is checked against the pinned hash before anything is built from it, so the copy is trusted for nothing.
+A source whose own repository is gone is pinned by its Software Heritage directory (`toolkit.json`'s `swh`: the SWHID of the commit's tree, whose hash is the commit's own Git tree hash). This repository keeps a copy of the archive's bundle of each such tree: **one release per tree**, tagged `swh-dir-<hash>`, holding exactly one asset, the bundle, `swh_1_dir_<hash>.tar.gz`. Each is created once and never changed. `scripts/fetch-sources.mjs` takes the bundle from that release first; if it is missing or isn't that tree, it asks the archive itself (with `SWH_TOKEN`, a Software Heritage API token, if set). Either way the tree is checked against the pinned hash before anything is built from it, so the copy is trusted for nothing.
 
-The **Sources** workflow keeps the copy: run it from `main` for a toolkit, and in the `release` environment it asks the archive for the toolkit's bundles (with the `SWH_TOKEN` secret, if set), checks each, and adds it to `sources`. Releases are immutable once published, so the release is made with its first bundles and a bundle already in it is left as it is.
+The **Sources** workflow makes the copy: run it from `main` for a toolkit, and in the `release` environment, for each of its trees that has no `swh-dir-<hash>` release yet, it asks the archive for the bundle (with the `SWH_TOKEN` secret, if set), checks it, and creates that release with the bundle as its one asset. A release that exists already is left as it is; nothing is ever uploaded into one.
+
+To make one by hand, from a network Software Heritage answers: save the archive's bundle of the tree (`https://archive.softwareheritage.org/api/1/vault/flat/swh:1:dir:<hash>/raw/`, once the vault says it is `done`) as `swh_1_dir_<hash>.tar.gz`, and create its release:
+
+```sh
+gh release create swh-dir-<hash> swh_1_dir_<hash>.tar.gz --latest=false
+```
+
+The next fetch checks its tree, as it checks every bundle.
 
 ## Publishing
 

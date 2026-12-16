@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, before, beforeEach, test } from 'node:test';
 
-import { bundleName, fromArchive } from './swh.mjs';
+import { COPY, bundleName, fromArchive, releaseTag } from './swh.mjs';
 
 const LINK = 'c0bb220cb6e6f4e0fabb6f6db9efd53390ef5e56';
 
@@ -18,7 +18,8 @@ let server;
 let base;
 let source;
 
-/** Serves <folder>/copy as the copy's bundle and <folder>/swh as the
+/** Serves <folder>/copy as the copy's bundle (the one asset of the release
+ *  swh-dir-<hash>) and <folder>/swh as the
  *  vault's, when there; else answers as the vault now answers GitHub's
  *  runners (403), and the copy, 404. Logs each request to
  *  <folder>/asked.log. */
@@ -27,7 +28,7 @@ const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
 const [folder, directory] = process.argv.slice(1);
-const name = 'swh_1_dir_' + directory.slice(10) + '.tar.gz';
+const name = 'swh-dir-' + directory.slice(10) + '/swh_1_dir_' + directory.slice(10) + '.tar.gz';
 const server = http.createServer((request, response) => {
   fs.appendFileSync(path.join(folder, 'asked.log'),
     (request.method + ' ' + request.url + ' ' + (request.headers.authorization || '')).trim() + '\\n');
@@ -123,10 +124,21 @@ const fetchInto = async (name, options = {}) => {
   return { into, from };
 };
 
-test("a copy's bundle is named by its SWHID", () => {
-  assert.equal(bundleName(`swh:1:dir:${'0a'.repeat(20)}`), `swh_1_dir_${'0a'.repeat(20)}.tar.gz`);
-  assert.throws(() => bundleName('swh:1:rev:6af1a932e2286d5c58166085d24c68783033edee'), /isn't the SWHID of a directory/);
-  assert.throws(() => bundleName('swh:1:dir:../../x'), /isn't the SWHID of a directory/);
+test("a copy's bundle is named by its SWHID, in a release of its own", () => {
+  const hash = '0a'.repeat(20);
+  assert.equal(bundleName(`swh:1:dir:${hash}`), `swh_1_dir_${hash}.tar.gz`);
+  assert.equal(releaseTag(`swh:1:dir:${hash}`), `swh-dir-${hash}`);
+  for (const name of [bundleName, releaseTag]) {
+    assert.throws(() => name('swh:1:rev:6af1a932e2286d5c58166085d24c68783033edee'), /isn't the SWHID of a directory/);
+    assert.throws(() => name('swh:1:dir:../../x'), /isn't the SWHID of a directory/);
+  }
+  assert.equal(COPY, 'https://github.com/vkhq/offlane-toolkits/releases/download');
+});
+
+test("onnxruntime's copy is the release of its tree", () => {
+  const r = spawnSync(process.execPath, [path.join(import.meta.dirname, 'swh.mjs'), 'onnxruntime'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(r.stdout, 'swh-dir-09cbb8c89aa69e1c8dfbcc1779e36335f9b679fc\n');
 });
 
 test('the source comes from the copy, checked, without asking Software Heritage', async () => {
@@ -136,7 +148,9 @@ test('the source comes from the copy, checked, without asking Software Heritage'
   const { into, from } = await fetchInto('from-copy');
   assert.equal(from, 'copy');
   assert.equal(readFileSync(path.join(into, 'README.md'), 'utf8'), FILES['README.md']);
-  assert.ok(!asked().some((a) => a.includes('/swh/')), asked().join('\n'));
+  // From the release of its tree, and nowhere else.
+  const hash = source.swh.directory.slice(10);
+  assert.deepEqual(asked(), [`GET /copy/swh-dir-${hash}/swh_1_dir_${hash}.tar.gz`]);
   assert.ok(!existsSync(`${into}.tar.gz`));
 });
 

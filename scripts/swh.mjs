@@ -5,19 +5,24 @@
 //
 // A source is fetched as the archive's bundle of a directory (its "flat"
 // vault bundle: a .tar.gz holding one folder named by the directory's
-// SWHID), from this repository's own copy first: an asset of the release
-// tagged "sources", named by that SWHID (swh_1_dir_<hash>.tar.gz). If the
-// copy is missing, or isn't the pinned tree, it comes from the archive
-// itself. Either way its tree is checked against the directory's hash,
-// which is the commit's own Git tree hash, so the copy is trusted for
-// nothing.
+// SWHID), from this repository's own copy first: one release per tree,
+// tagged swh-dir-<hash>, whose one asset is the bundle, named by that SWHID
+// (swh_1_dir_<hash>.tar.gz). If the copy is missing, or isn't the pinned
+// tree, it comes from the archive itself. Either way its tree is checked
+// against the directory's hash, which is the commit's own Git tree hash,
+// so the copy is trusted for nothing.
 //
-//   node scripts/swh.mjs <toolkit> <folder>
+//   node scripts/swh.mjs <toolkit>
 //
-// fetches each of a toolkit's archived sources from Software Heritage into
-// <folder>, as the bundle the copy holds, checked: for the workflow that
-// keeps the copy. The archive asks for SWH_TOKEN (a Software Heritage API
-// token), if set.
+// prints the release tag of each of a toolkit's archived sources, one a
+// line; and
+//
+//   node scripts/swh.mjs <toolkit> <folder> [<tag>...]
+//
+// fetches those sources (or only the ones whose tags are given) from
+// Software Heritage into <folder>, as the bundles their releases hold,
+// checked: for the workflow that keeps the copy. The archive asks for
+// SWH_TOKEN (a Software Heritage API token), if set.
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
@@ -27,7 +32,7 @@ import { fileURLToPath } from 'node:url';
 import { read, readToolkit, run } from './lib.mjs';
 
 export const SWH = 'https://archive.softwareheritage.org/api/1';
-export const COPY = 'https://github.com/vkhq/offlane-toolkits/releases/download/sources';
+export const COPY = 'https://github.com/vkhq/offlane-toolkits/releases/download';
 
 /** The hash an SWHID of a directory names. */
 function hashOf(directory) {
@@ -39,6 +44,10 @@ function hashOf(directory) {
 /** The name of a directory's bundle in the copy: its SWHID, with the colons
  *  that release assets can't hold made underscores. */
 export const bundleName = (directory) => `swh_1_dir_${hashOf(directory)}.tar.gz`;
+
+/** The tag of the release that holds a directory's bundle, and nothing
+ *  else: made once, never changed. */
+export const releaseTag = (directory) => `swh-dir-${hashOf(directory)}`;
 
 /** Asks the archive for a directory's bundle, waits until it is made, and
  *  downloads it to `file`. */
@@ -120,7 +129,7 @@ export async function unpackChecked(tarball, { directory, gitlinks = {} }, dir) 
 export async function fromArchive(source, dir, { copy = COPY, swh = SWH, token, wait } = {}) {
   const { directory } = source.swh;
   const tarball = `${dir}.tar.gz`;
-  const url = `${copy}/${bundleName(directory)}`;
+  const url = `${copy}/${releaseTag(directory)}/${bundleName(directory)}`;
   try {
     run('curl', ['-fsSL', '--retry', '3', '-o', tarball, url]);
     const tree = await unpackChecked(tarball, source.swh, dir);
@@ -141,21 +150,29 @@ export async function fromArchive(source, dir, { copy = COPY, swh = SWH, token, 
   }
 }
 
-// node scripts/swh.mjs <toolkit> <folder>: the bundles for the copy.
+// node scripts/swh.mjs <toolkit> [<folder> [<tag>...]]: the copy's tags,
+// or its bundles.
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [id, folder] = process.argv.slice(2);
-  if (!id || !folder) throw new Error('Usage: node scripts/swh.mjs <toolkit> <folder>');
+  const [id, folder, ...tags] = process.argv.slice(2);
+  if (!id) throw new Error('Usage: node scripts/swh.mjs <toolkit> [<folder> [<tag>...]]');
   const archived = readToolkit(id).sources.filter((s) => s.swh);
   if (archived.length === 0) throw new Error(`${id} has no source from Software Heritage.`);
+  if (!folder) {
+    for (const source of archived) console.log(releaseTag(source.swh.directory));
+    process.exit(0);
+  }
+  const unknown = tags.filter((tag) => !archived.some((s) => releaseTag(s.swh.directory) === tag));
+  if (unknown.length > 0) throw new Error(`${id} has no source from Software Heritage for ${unknown.join(', ')}.`);
   await fs.mkdir(folder, { recursive: true });
   for (const source of archived) {
+    if (tags.length > 0 && !tags.includes(releaseTag(source.swh.directory))) continue;
     const file = path.join(folder, bundleName(source.swh.directory));
     await fromSoftwareHeritage(source.swh.directory, file);
     const check = await fs.mkdtemp(path.join(folder, '.check-'));
     try {
       const tree = await unpackChecked(file, source.swh, path.join(check, 'tree'));
       const { size } = await fs.stat(file);
-      console.log(`${path.basename(file)}: ${source.name} ${source.tag ?? ''}, tree ${tree}, ${size} bytes`);
+      console.log(`${path.basename(file)}: ${source.name} ${source.tag ?? ''}, tree ${tree}, ${size} bytes, for ${releaseTag(source.swh.directory)}`);
     } finally {
       await fs.rm(check, { recursive: true, force: true });
     }
