@@ -213,8 +213,9 @@ for (const [from, level, made] of [
 // rows land in. Stirling Office Convert 0.5.0 (and 0.6.0) reads a top row of
 // close words as a sentence laid over the table, so the header comes out as
 // one cell, "Plant Qty Price", above the data. That is the converter's to
-// fix, not an option's, so this is logged, not judged: the log shows
-// whether a newer converter keeps each header word in its own cell.
+// fix, not an option's (a report is being sent to the converter's makers),
+// so this is logged, not judged: the log shows whether a newer converter
+// keeps each header word in its own cell.
 {
   const html = path.join(WORK, 'ruled-table.html');
   fs.writeFileSync(html, [
