@@ -89,6 +89,15 @@ export async function unpackChecked(tarball, { directory, gitlinks = {} }, dir) 
   } finally {
     await fs.rm(unpacked, { recursive: true, force: true });
   }
+  // No Git tree holds a ".git" (Git refuses one, in any case), and one in
+  // the bundle would be read by the git commands below (its config can
+  // name commands git runs), so a bundle holding one is refused unread.
+  const dotGit = (await fs.readdir(dir, { recursive: true }))
+    .find((entry) => path.basename(entry).toLowerCase() === '.git');
+  if (dotGit !== undefined) {
+    await fs.rm(dir, { recursive: true, force: true });
+    throw new Error(`The bundle holds ${dotGit}, which no Git tree can.`);
+  }
   // The tree as Git would hash it: no line-ending changes, and the
   // submodules as links, as the archive records them.
   const git = (...args) => run('git', ['-C', dir, ...args], { stdio: ['ignore', 'ignore', 'inherit'] });

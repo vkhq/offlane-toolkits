@@ -168,6 +168,19 @@ test('nothing gets through that is not the pinned tree', async () => {
   serve('copy', bundle(`swh:1:dir:${'1'.repeat(40)}`, FILES));
   serve('swh', null);
   await assert.rejects(fetchInto('other-folder'), /answered 403/);
+  // A bundle holding a .git, whose config would have git run a command.
+  for (const where of ['.git', 'src/.GIT']) {
+    const ran = path.join(dir, 'ran');
+    serve('copy', bundle(source.swh.directory, {
+      ...FILES,
+      [`${where}/config`]: `[core]\n\tfsmonitor = "touch '${ran}'; false"\n`,
+      [`${where}/HEAD`]: 'ref: refs/heads/main\n',
+    }));
+    serve('swh', null);
+    await assert.rejects(fetchInto('dot-git'), /answered 403/);
+    assert.ok(!existsSync(ran), `git ran the command a bundle's ${where}/config names`);
+    assert.ok(!existsSync(path.join(dir, 'dot-git')));
+  }
   // No copy, and the archive refuses.
   serve('copy', null);
   await assert.rejects(fetchInto('refused'), /answered 403 .*no SWH_TOKEN/);
