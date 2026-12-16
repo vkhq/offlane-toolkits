@@ -68,7 +68,9 @@ export async function fromSoftwareHeritage(directory, file, { swh = SWH, token =
     input: token ? `Authorization: Bearer ${token}\n` : '',
     stdio: ['pipe', 'inherit', 'inherit'],
   });
-  if (result.status !== 0) throw new Error(`Downloading ${state.fetch_url} failed (${result.status ?? result.signal}).`);
+  if (result.status !== 0) {
+    throw new Error(`Software Heritage refused the bundle, ${state.fetch_url}${token ? '' : ' (no SWH_TOKEN was given)'}.`);
+  }
 }
 
 /** Unpacks a bundle into `dir` and checks that its tree, as Git would hash
