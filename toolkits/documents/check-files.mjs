@@ -7,7 +7,9 @@
 //   2. Every pinned test file becomes a PDF that macOS's PDFKit opens, with
 //      pages; PDFs become DOCX, PPTX and XLSX files that hold their parts
 //      and become PDFs with pages again. PDFs become PDF/A copies that
-//      say so in their metadata, with pages.
+//      say so in their metadata, with pages. A ruled HTML table becomes a
+//      PDF, then an Excel file; whether its header row keeps a cell per
+//      word is logged (the converter keeps it as one cell; see below).
 //   3. A damaged and an empty file fail with exit 1, well within the time
 //      limit: nothing hangs. No temporary files are left.
 //   4. The network is refused: to office-convert as it confines itself
@@ -77,6 +79,32 @@ function time(command, args, { limit = HANG } = {}) {
 }
 
 const tool = (...args) => time(TOOL, args);
+
+/** The first sheet of an Excel file, as rows of the values filled in, top to bottom. */
+function sheetRows(file) {
+  const part = (name) => spawnSync('unzip', ['-p', file, name], { encoding: 'utf8' }).stdout ?? '';
+  const unescape = (s) =>
+    s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  const strings = [...part('xl/sharedStrings.xml').matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) =>
+    unescape([...m[1].matchAll(/<t(?:\s[^>]*)?>([^<]*)<\/t>/g)].map((t) => t[1]).join('')),
+  );
+  const rows = [];
+  for (const row of part('xl/worksheets/sheet1.xml').matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)) {
+    const values = [];
+    for (const cell of row[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const type = cell[1].match(/\bt="([^"]+)"/)?.[1];
+      const body = cell[2] ?? '';
+      const v = body.match(/<v>([^<]*)<\/v>/)?.[1];
+      const value =
+        type === 's' ? strings[Number(v)]
+        : type === 'inlineStr' ? unescape([...body.matchAll(/<t(?:\s[^>]*)?>([^<]*)<\/t>/g)].map((t) => t[1]).join(''))
+        : v === undefined ? undefined : unescape(v);
+      if (value !== undefined && value !== '') values.push(value);
+    }
+    if (values.length) rows.push(values);
+  }
+  return rows;
+}
 
 // PDFKit, from a small Swift program built once.
 const pdfpages = path.join(WORK, 'pdfpages');
@@ -176,6 +204,48 @@ for (const [from, level, made] of [
     seconds: result.seconds,
     peak: result.peak,
     note: result.code === 0 ? `PDF/A-${part ?? '?'}${(conformance ?? '?').toLowerCase()}, ${count} page${count === 1 ? '' : 's'}` : `exit ${result.code}: ${result.err.trim().split('\n').at(-1)}`,
+  });
+}
+
+// A table ruled round every cell (an HTML table with border=1 and
+// border-collapse, made a PDF by office-convert itself), whose header's cells
+// are only as wide as their words, made an Excel file: which cells its first
+// rows land in. Stirling Office Convert 0.5.0 (and 0.6.0) reads a top row of
+// close words as a sentence laid over the table, so the header comes out as
+// one cell, "Plant Qty Price", above the data. That is the converter's to
+// fix, not an option's, so this is logged, not judged: the log shows
+// whether a newer converter keeps each header word in its own cell.
+{
+  const html = path.join(WORK, 'ruled-table.html');
+  fs.writeFileSync(html, [
+    '<!DOCTYPE html>',
+    '<html><head><meta charset="utf-8"><title>Plants</title>',
+    '<style>table { border-collapse: collapse }</style></head>',
+    '<body><table border="1">',
+    '<tr><th>Plant</th><th>Qty</th><th>Price</th></tr>',
+    '<tr><td>Fig</td><td>2</td><td>4.5</td></tr>',
+    '<tr><td>Yew</td><td>3</td><td>2.2</td></tr>',
+    '<tr><td>Oak</td><td>1</td><td>6.0</td></tr>',
+    '</table></body></html>',
+    '',
+  ].join('\n'));
+  const pdf = path.join(OUT, 'ruled-table.pdf');
+  const made = await tool('to-pdf', html, pdf);
+  record('a ruled HTML table → PDF', made.code === 0 && pages(pdf) > 0, {
+    seconds: made.seconds,
+    peak: made.peak,
+    note: made.code === 0 ? `${pages(pdf)} page` : `exit ${made.code}: ${made.err.trim().split('\n').at(-1)}`,
+  });
+  const xlsx = path.join(OUT, 'ruled-table.xlsx');
+  const result = made.code === 0 ? await tool('from-pdf', pdf, xlsx) : made;
+  const rows = result.code === 0 ? sheetRows(xlsx) : [];
+  const split = rows.some((r) => r.join('|') === 'Plant|Qty|Price');
+  record('that PDF → XLSX: the header row in cells of its own (logged only: the converter’s to fix)', result.code === 0, {
+    seconds: result.seconds,
+    peak: result.peak,
+    note: result.code === 0
+      ? `${split ? 'split' : 'NOT split'}; ${rows.slice(0, 3).map((r) => r.map((v) => JSON.stringify(v)).join(' ')).join(' / ')}`
+      : `exit ${result.code}`,
   });
 }
 
