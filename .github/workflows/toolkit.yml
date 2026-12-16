@@ -129,13 +129,22 @@ jobs:
           path: compiled-${{ matrix.toolkit }}-${{ matrix.target }}.txt
           if-no-files-found: ignore
           retention-days: 7
-      # A tarball, as artifacts would lose the programs' permissions.
+      # A tarball, as artifacts would lose the programs' permissions, and
+      # the SHA-256 of every file in it, which publishing checks before it
+      # signs or packs anything: what is published is what was built here.
       - name: Keep the build
-        run: tar -czf "stage-$TOOLKIT-$TARGET.tgz" -C "work/$TOOLKIT" "stage-$TARGET"
+        run: |
+          tar -czf "stage-$TOOLKIT-$TARGET.tgz" -C "work/$TOOLKIT" "stage-$TARGET"
+          (cd "work/$TOOLKIT" && find "stage-$TARGET" -type f | LC_ALL=C sort | while IFS= read -r f; do
+            shasum -a 256 "$f"
+          done) > "stage-$TOOLKIT-$TARGET.sha256"
+          cat "stage-$TOOLKIT-$TARGET.sha256"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: stage-${{ matrix.toolkit }}-${{ matrix.target }}
-          path: stage-${{ matrix.toolkit }}-${{ matrix.target }}.tgz
+          path: |
+            stage-${{ matrix.toolkit }}-${{ matrix.target }}.tgz
+            stage-${{ matrix.toolkit }}-${{ matrix.target }}.sha256
           retention-days: 7
 
   source:
@@ -181,10 +190,17 @@ jobs:
           pattern: "*-${{ inputs.toolkit }}*"
           path: artifacts
           merge-multiple: true
+      # The build jobs' files, unchanged: each is checked against the
+      # SHA-256 its build job wrote, before anything signs or packs it.
       - name: Unpack the builds
         run: |
           mkdir -p "work/$TOOLKIT" out
-          for f in artifacts/stage-*.tgz; do tar -xzf "$f" -C "work/$TOOLKIT"; done
+          for f in artifacts/stage-*.tgz; do
+            tar -xzf "$f" -C "work/$TOOLKIT"
+            sums="${f%.tgz}.sha256"
+            [ -s "$sums" ] || { echo "No SHA-256 list for $f." >&2; exit 1; }
+            (cd "work/$TOOLKIT" && shasum -a 256 -c "$GITHUB_WORKSPACE/$sums")
+          done
           mv artifacts/*-source.tar.gz out/
       - name: Signing certificate
         env:
@@ -222,9 +238,18 @@ jobs:
           NOTARY_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           NOTARY_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
         run: |
-          command -v gpg >/dev/null || brew install gnupg
-          node scripts/fetch-sources.mjs "$TOOLKIT"
-          for target in $(node -e "console.log(require('./toolkits/$TOOLKIT/toolkit.json').targets.join(' '))"); do
+          targets="$(node -e "console.log(require('./toolkits/$TOOLKIT/toolkit.json').targets.join(' '))")"
+          # Sources only for checking the Mac programs again here, signed
+          # (some checks read sample files from them). A WebAssembly build
+          # is neither signed nor run here: it is packed as its build job
+          # made it, and nothing is fetched, patched or built for it.
+          mac=false
+          for target in $targets; do [ "$target" = wasm ] || mac=true; done
+          if [ "$mac" = true ]; then
+            command -v gpg >/dev/null || brew install gnupg
+            node scripts/fetch-sources.mjs "$TOOLKIT"
+          fi
+          for target in $targets; do
             if [ "$target" != wasm ]; then
               node scripts/sign.mjs "$TOOLKIT" "$target"
               # Intel programs can't run here; their check ran on Intel.
