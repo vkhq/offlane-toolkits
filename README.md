@@ -12,7 +12,7 @@ Build scripts, pinned sources and CI for the toolkits that [Offlane](https://git
 | `llama` | llama.cpp 1.1.0 (`llama-completion`, `llama-tokenize`) | Summarize | builds |
 | `tesseract` | Tesseract 5.5.5 with Leptonica 1.87.0 and libpng 1.6.59 | Extract Text | builds |
 | `translation` | Mozilla's translation engine (Bergamot 0.6.0, with Marian), as WebAssembly | Translate | builds |
-| `onnxruntime` | ONNX Runtime 1.31.1 (library, CPU only) and `ort-run` | Remove Background | builds; its source comes from Software Heritage's archive, as Microsoft's repository is gone |
+| `onnxruntime` | ONNX Runtime 1.31.1 (library, CPU only) and `ort-run` | Remove Background | builds; its source comes from Software Heritage's archive, as Microsoft's repository is gone, or, when the archive refuses it, from this toolkit's first published source archive, checked against the same Git tree |
 | `raw` | `offlane-raw`, made with LibRaw 0.22.3 and libjpeg-turbo 3.2.1 | camera RAW files, in the Media toolkit | builds |
 | `documents` | Stirling Office Convert 0.5.0, a Java 25 runtime made from Eclipse Temurin 25.0.5.1, the Carlito and Caladea fonts, and `office-convert` | Office files to PDF and back, and PDF/A copies | builds |
 | `pandoc` | pandoc 3.14, as WebAssembly, without 12 syntax definitions whose licences Offlane can't pass on | converting documents (Word, OpenDocument, RTF, HTML, Markdown, EPUB and more) | builds |

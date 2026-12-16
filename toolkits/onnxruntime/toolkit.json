@@ -11,7 +11,7 @@
     "lib/libonnxruntime.1.31.1.dylib"
   ],
   "notes": [
-    "ONNX Runtime 1.31.1's library, CPU only: no Python, no telemetry, no XNNPACK, Core ML or WebGPU, no unit tests. Its source comes from Software Heritage's archive of github.com/microsoft/onnxruntime (the repository is no longer there), checked against the tree of the v1.31.1 commit.",
+    "ONNX Runtime 1.31.1's library, CPU only: no Python, no telemetry, no XNNPACK, Core ML or WebGPU, no unit tests. Its source comes from Software Heritage's archive of github.com/microsoft/onnxruntime (the repository is no longer there), checked against the tree of the v1.31.1 commit. When the archive won't give it, the same tree is taken from this toolkit's first published source archive (onnxruntime-1.31.1-r1), pinned by size and SHA-256, and checked against the same tree.",
     "Every library its build downloads is pinned by SHA-1 in its own cmake/deps.txt; they are fetched and checked first, so the build downloads nothing, and the source archive holds them.",
     "ort-run, written for Offlane Toolkits (MIT), runs a model on one float32 input and writes its first output.",
     "For Apple silicon Macs."
@@ -30,6 +30,12 @@
           "cmake/external/emsdk": "c0bb220cb6e6f4e0fabb6f6db9efd53390ef5e56",
           "cmake/external/libprotobuf-mutator": "7a2ed51a6b682a83e345ff49fc4cfd7ca47550db",
           "cmake/external/onnx": "2bb50465112feca9003e1ed654d77f01ff1415ca"
+        },
+        "copy": {
+          "url": "https://github.com/vkhq/offlane-toolkits/releases/download/onnxruntime-1.31.1-r1/onnxruntime-1.31.1-r1-source.tar.gz",
+          "size": 330990634,
+          "sha256": "1812ba14ff4e5d83d5be91c3ef1c0c41e6fbb90d2f42f84d2709f6b927344c4e",
+          "path": "onnxruntime-1.31.1-r1-source/sources/onnxruntime"
         }
       },
       "deps": {

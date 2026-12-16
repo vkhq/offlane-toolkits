@@ -10,7 +10,9 @@
 //
 // A source can also come from Software Heritage's archive ("swh"), for a
 // project whose own repository is gone: its tree is checked against the
-// archived directory's hash, which is the commit's own Git tree hash. And
+// archived directory's hash, which is the commit's own Git tree hash. If
+// the archive refuses it, the same tree can come from a source archive
+// this repository already published ("copy"), checked the same way. And
 // a source can name the dependency downloads its build would make
 // ("deps"): they are fetched and checked against the SHA-1s its own list
 // pins, so the build makes none and the source archive holds them all.
@@ -30,6 +32,7 @@ import path from 'node:path';
 
 import { ROOT, dirs, read, readToolkit, run } from './lib.mjs';
 import { checkSignature, listedSha256 } from './signed.mjs';
+import { checkTree, fromCopy } from './tree.mjs';
 
 const id = process.argv[2];
 const toolkit = readToolkit(id);
@@ -40,41 +43,60 @@ await fs.mkdir(sources, { recursive: true });
 
 const SWH = 'https://archive.softwareheritage.org/api/1';
 
-/** Fetches an archived directory into `dir` and checks its tree hash. */
+/** Fetches an archived directory into `dir`. */
 async function fromArchive(source, dir) {
-  const { directory, gitlinks = {} } = source.swh;
+  const { directory } = source.swh;
   const hash = directory.replace(/^swh:1:dir:/, '');
   const cook = `${SWH}/vault/flat/swh:1:dir:${hash}/`;
-  let state = await (await fetch(cook, { method: 'POST' })).json();
+  const ask = async (method) => {
+    const response = await fetch(cook, { method });
+    if (!response.ok) throw new Error(`The archive answered ${response.status} ${response.statusText}.`);
+    return response.json();
+  };
+  let state = await ask('POST');
   for (let i = 0; state.status !== 'done'; i++) {
     if (state.status === 'failed' || i > 180) {
       throw new Error(`The archive couldn't make ${source.name}'s source: ${state.progress_message ?? state.status}`);
     }
     await new Promise((resolve) => setTimeout(resolve, 10_000));
-    state = await (await fetch(cook)).json();
+    state = await ask('GET');
   }
   const tarball = `${dir}.tar.gz`;
-  run('curl', ['-fsSL', '--retry', '3', '-o', tarball, state.fetch_url]);
-  const unpacked = `${dir}.unpacked`;
-  await fs.mkdir(unpacked);
-  run('tar', ['-xzf', tarball, '-C', unpacked]);
-  await fs.rename(path.join(unpacked, directory), dir);
-  await fs.rm(unpacked, { recursive: true });
-  await fs.rm(tarball);
-  // The tree as Git would hash it: no line-ending changes, and the
-  // submodules as links, as the archive records them.
-  const git = (...args) => run('git', ['-C', dir, ...args], { stdio: ['ignore', 'ignore', 'inherit'] });
-  git('init', '--quiet');
-  await fs.writeFile(path.join(dir, '.git', 'info', 'attributes'), '* -text -filter -diff\n');
-  git('-c', 'core.autocrlf=false', 'add', '-A', '-f');
-  for (const [where, commit] of Object.entries(gitlinks)) {
-    git('update-index', '--add', '--cacheinfo', `160000,${commit},${where}`);
+  try {
+    run('curl', ['-fsSL', '--retry', '3', '-o', tarball, state.fetch_url]);
+    await fromCopy(tarball, directory, dir);
+  } finally {
+    await fs.rm(tarball, { force: true });
   }
-  const tree = read('git', ['-C', dir, 'write-tree']).trim();
-  if (tree !== hash) {
-    throw new Error(`${source.name} from the archive is tree ${tree}, not the pinned ${hash}.`);
+}
+
+/**
+ * Fetches an archived source and checks its tree hash. If the archive
+ * won't give it, the same tree is taken from a source archive this
+ * repository published ("copy": its URL, size, SHA-256 and the folder in
+ * it), and checked against the same hash: it is the pinned tree either way.
+ */
+async function archived(source, dir) {
+  const { directory, gitlinks = {}, copy } = source.swh;
+  const hash = directory.replace(/^swh:1:dir:/, '');
+  let from = 'Software Heritage';
+  try {
+    await fromArchive(source, dir);
+  } catch (error) {
+    if (!copy) throw error;
+    console.log(`Software Heritage didn't give ${source.name}'s source (${error.message.split('\n')[0]}); taking it from ${copy.url}.`);
+    await fs.rm(dir, { recursive: true, force: true });
+    const tarball = `${dir}.copy.tar.gz`;
+    try {
+      fetchPinned(copy.url, tarball, copy);
+      await fromCopy(tarball, copy.path, dir);
+    } finally {
+      await fs.rm(tarball, { force: true });
+    }
+    from = copy.url;
   }
-  console.log(`${source.name} ${source.tag ?? ''} from Software Heritage, tree ${tree}`);
+  const tree = await checkTree(dir, hash, gitlinks, `${source.name} from ${from}`);
+  console.log(`${source.name} ${source.tag ?? ''} from ${from}, tree ${tree}`);
 }
 
 /** Fetches the downloads a build's own list names, into the mirror layout
@@ -132,7 +154,7 @@ for (const source of toolkit.sources) {
     continue;
   }
   if (source.swh) {
-    await fromArchive(source, dir);
+    await archived(source, dir);
     if (source.deps) await dependencies(source, dir);
     continue;
   }
