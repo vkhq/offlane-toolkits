@@ -16,6 +16,9 @@
 // a source can name the dependency downloads its build would make
 // ("deps"): they are fetched and checked against the SHA-1s its own list
 // pins, so the build makes none and the source archive holds them all.
+// A submodule whose host is often out of reach can name a mirror of the
+// same repository ("mirrors"), used only when its host fails, and only
+// for the pinned commit with the pinned tree.
 //
 // A Haskell program's sources can also be Hackage packages ("hackage",
 // each checked against its SHA-256, with the revision of its .cabal file
@@ -32,6 +35,7 @@ import path from 'node:path';
 
 import { ROOT, dirs, read, readToolkit, run } from './lib.mjs';
 import { checkSignature, listedSha256 } from './signed.mjs';
+import { fetchSubmodule } from './submodule.mjs';
 import { checkTree, fromCopy } from './tree.mjs';
 
 const id = process.argv[2];
@@ -173,7 +177,15 @@ for (const source of toolkit.sources) {
     );
   }
   git('-c', 'advice.detachedHead=false', 'checkout', '--quiet', tagged);
-  if (source.submodules?.length) {
+  // A submodule with a mirror ("mirrors": its pinned commit and tree, and
+  // the mirror's URL) is fetched on its own, from the mirror if its own
+  // host fails (scripts/submodule.mjs).
+  const mirrors = source.mirrors ?? {};
+  for (const where of Object.keys(mirrors)) {
+    if (!source.submodules?.includes(where)) throw new Error(`${source.name} mirrors ${where}, which it doesn't fetch.`);
+  }
+  const direct = (source.submodules ?? []).filter((where) => !mirrors[where]);
+  if (direct.length) {
     git(
       'submodule',
       'update',
@@ -182,9 +194,10 @@ for (const source of toolkit.sources) {
       '--depth',
       '1',
       '--',
-      ...source.submodules,
+      ...direct,
     );
   }
+  for (const [where, pin] of Object.entries(mirrors)) await fetchSubmodule(dir, where, pin);
   console.log(`${source.name} ${source.tag ?? ''} at ${tagged}`);
   if (source.deps) await dependencies(source, dir);
 }

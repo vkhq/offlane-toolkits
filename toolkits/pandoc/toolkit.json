@@ -483,7 +483,14 @@
       "dir": "wasi-sdk",
       "submodules": [
         "src/config"
-      ]
+      ],
+      "mirrors": {
+        "src/config": {
+          "commit": "a2287c3041a3f2a204eb942e09c015eab00dc7dd",
+          "tree": "41093876ef6ea2a9640abf7344954181478bd5ae",
+          "mirror": "https://github.com/autotools-mirror/config.git"
+        }
+      }
     },
     {
       "name": "haskell-wasm/ghc-wasm-meta (which toolchain was used)",
