@@ -15,7 +15,7 @@ Build scripts, pinned sources and CI for the toolkits that [Offlane](https://git
 | `onnxruntime` | ONNX Runtime 1.31.1 (library, CPU only) and `ort-run` | Remove Background | builds; its source comes from Software Heritage's archive, as Microsoft's repository is gone, or, when the archive refuses it, from this toolkit's first published source archive, checked against the same Git tree |
 | `raw` | `offlane-raw`, made with LibRaw 0.22.3 and libjpeg-turbo 3.2.1 | camera RAW files, in the Media toolkit | builds |
 | `documents` | Stirling Office Convert 0.5.0, a Java 25 runtime made from Eclipse Temurin 25.0.5.1, the Carlito and Caladea fonts, and `office-convert` | Office files to PDF and back, and PDF/A copies | builds |
-| `pandoc` | pandoc 3.14, as WebAssembly, without 12 syntax definitions whose licences Offlane can't pass on | converting documents (Word, OpenDocument, RTF, HTML, Markdown, EPUB and more) | builds; GNU config, a submodule of wasi-sdk's build scripts, comes from Savannah or, when Savannah refuses it or doesn't answer, from a GitHub mirror, checked against the same commit and Git tree |
+| `pandoc` | pandoc 3.14, as WebAssembly, without 12 syntax definitions whose licences Offlane can't pass on | converting documents (Word, OpenDocument, RTF, HTML, Markdown, EPUB and more) | builds; the toolchain's sources come from gitlab.haskell.org or, when it refuses them or doesn't answer, from this repository's copies of the same commits (see below), all but GHC's so far; GNU config, a submodule of wasi-sdk's build scripts, comes from Savannah or, when Savannah fails, from a GitHub mirror, checked against the same commit and Git tree |
 | `media` | FFmpeg and FFprobe | media tools | planned |
 
 Each is built for Apple silicon Macs (`mac-arm64`), macOS 12 or later, except `translation` and `pandoc`, each one WebAssembly build for every Mac. `pandoc` is built on Linux, from pandoc's source, its pinned Haskell packages and the WebAssembly toolchain pandoc's own build uses (`toolkits/pandoc/BUILDING.md`); it runs in Node.js 24 or later, and in Electron 44's Node.js. The build scripts also know `mac-x64` (Intel Macs, built on an Intel runner); add it to a toolkit's `targets` to build it.
@@ -53,6 +53,19 @@ node scripts/build.mjs whisper mac-arm64
 node scripts/licenses.mjs whisper mac-arm64
 node scripts/check.mjs whisper mac-arm64
 ```
+
+## Copies of sources
+
+A Git source whose host is often out of reach can name this repository's own copy of its pinned commit (`toolkit.json`'s `copy`, next to the source): a tarball on the **Source copies** release (tag `sources`), pinned by size and SHA-256, with the commit's Git tree hash, the commit each submodule the commit records is linked to (`gitlinks`), and the tree of each submodule the source fetches (`submodules`). `scripts/fetch-sources.mjs` fetches the source from its own host first; only when the host refuses it or doesn't answer in time does it take the copy, check it against its size and SHA-256, unpack it and check the folder against the commit's tree and each submodule against its own. Anything else is refused, and the log names where each source came from. A host that gives another commit than the pinned one is refused too, and never replaced by the copy.
+
+`scripts/source-copy.mjs` makes a copy from any host that has the pinned commit (such as a mirror; the commits are Git's own hashes, and the copy is checked against the tree all the same), as Git stores it, the same file each time, and checks it as a fetch would:
+
+```sh
+node scripts/source-copy.mjs pandoc wasi-sdk https://github.com/haskell-wasm/wasi-sdk.git src/config=https://github.com/autotools-mirror/config.git
+gh release upload sources out/wasi-sdk-<commit>.tar.gz
+```
+
+If it prints another size or SHA-256 than `toolkit.json` pins (another tar or gzip can pack the same tree into other bytes), its tree is still the pinned one: pin the new size and SHA-256 with it.
 
 ## Publishing
 

@@ -3,38 +3,10 @@
 // host refuses it or doesn't answer in time, from a mirror of the same
 // repository: at the very commit the project pins, with the pinned Git
 // tree, whichever host gave it.
-import { spawn } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { read, run } from './lib.mjs';
-
-/**
- * Runs a program as `run` does, but gives up after `timeout` ms. It runs
- * in a process group of its own, so that what it started (Git's transport
- * to the host) is stopped with it, rather than hold on to the output.
- */
-function runFor(command, args, { timeout, env }) {
-  return new Promise((resolve, reject) => {
-    const child = spawn(command, args, { stdio: 'inherit', env, detached: true });
-    const timer = setTimeout(() => {
-      try {
-        process.kill(-child.pid, 'SIGKILL');
-      } catch {
-        // Already gone.
-      }
-    }, timeout);
-    child.on('error', (error) => {
-      clearTimeout(timer);
-      reject(error);
-    });
-    child.on('exit', (code, signal) => {
-      clearTimeout(timer);
-      if (code === 0) resolve();
-      else reject(new Error(`${command} ${args.join(' ')} failed (${signal ? `no answer in ${timeout / 1000} s` : code}).`));
-    });
-  });
-}
+import { read, refuse, run, runFor } from './lib.mjs';
 
 /** The commit `dir`'s checked-out tree records for the submodule at `where`. */
 function recorded(dir, where) {
@@ -61,11 +33,11 @@ function declared(dir, where) {
 function check(sub, pin, from) {
   const at = (rev) => read('git', ['-C', sub, 'rev-parse', '--verify', rev]).trim();
   const commit = at('HEAD^{commit}');
-  if (commit !== pin.commit) throw new Error(`${from} gave commit ${commit}, not the pinned ${pin.commit}.`);
+  if (commit !== pin.commit) throw refuse(`${from} gave commit ${commit}, not the pinned ${pin.commit}.`);
   const tree = at('HEAD^{tree}');
-  if (tree !== pin.tree) throw new Error(`${from} gave tree ${tree}, not the pinned ${pin.tree}.`);
+  if (tree !== pin.tree) throw refuse(`${from} gave tree ${tree}, not the pinned ${pin.tree}.`);
   const changed = read('git', ['-C', sub, 'status', '--porcelain', '--ignored']).trim();
-  if (changed) throw new Error(`${from}'s checkout isn't its commit as committed:\n${changed}`);
+  if (changed) throw refuse(`${from}'s checkout isn't its commit as committed:\n${changed}`);
 }
 
 /**
@@ -83,7 +55,7 @@ export async function fetchSubmodule(dir, where, pin, { timeout = 300_000 } = {}
   if (!pin.mirror) throw new Error(`${where} has no mirror.`);
   const wanted = recorded(dir, where);
   if (wanted !== pin.commit) {
-    throw new Error(`${dir} records ${where} at ${wanted}, not the pinned ${pin.commit}.`);
+    throw refuse(`${dir} records ${where} at ${wanted}, not the pinned ${pin.commit}.`);
   }
   const { name, url } = declared(dir, where);
   const sub = path.join(dir, where);
@@ -103,7 +75,7 @@ export async function fetchSubmodule(dir, where, pin, { timeout = 300_000 } = {}
     run('git', ['-C', sub, 'init', '--quiet']);
     await runFor('git', ['-C', sub, 'fetch', '--quiet', '--depth', '1', pin.mirror, pin.commit], options);
     const got = read('git', ['-C', sub, 'rev-parse', '--verify', 'FETCH_HEAD^{commit}']).trim();
-    if (got !== pin.commit) throw new Error(`${pin.mirror} gave commit ${got}, not the pinned ${pin.commit}.`);
+    if (got !== pin.commit) throw refuse(`${pin.mirror} gave commit ${got}, not the pinned ${pin.commit}.`);
     run('git', ['-C', sub, '-c', 'advice.detachedHead=false', 'checkout', '--quiet', got]);
     from = pin.mirror;
   }

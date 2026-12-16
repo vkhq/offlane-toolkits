@@ -2,6 +2,7 @@
 // A source tree checked against the Git tree hash of the commit it is
 // pinned to, wherever it was fetched from.
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 
 import { read, run } from './lib.mjs';
@@ -20,6 +21,32 @@ export async function treeHash(dir, gitlinks = {}) {
     git('update-index', '--add', '--cacheinfo', `160000,${commit},${where}`);
   }
   return read('git', ['-C', dir, 'write-tree']).trim();
+}
+
+/**
+ * The Git tree hash of `dir`, as treeHash, but with each folder in
+ * `gitlinks` recorded as a link to its pinned commit whatever it holds (a
+ * submodule's files are checked against its own tree), and with Git's
+ * own files kept outside `dir`, which is left as it is.
+ */
+export async function treeWithLinks(dir, gitlinks = {}) {
+  const gitDir = await fs.mkdtemp(path.join(os.tmpdir(), 'tree-'));
+  try {
+    const git = (...args) =>
+      read('git', ['--git-dir', gitDir, '--work-tree', dir, '-c', 'core.autocrlf=false', ...args], {
+        maxBuffer: 1 << 30,
+      });
+    git('init', '--quiet');
+    await fs.writeFile(path.join(gitDir, 'info', 'attributes'), '* -text -filter -diff\n');
+    const skip = Object.keys(gitlinks).map((where) => `:(exclude,literal)${where}`);
+    git('add', '-A', '-f', '--', '.', ...skip);
+    for (const [where, commit] of Object.entries(gitlinks)) {
+      git('update-index', '--add', '--cacheinfo', `160000,${commit},${where}`);
+    }
+    return git('write-tree').trim();
+  } finally {
+    await fs.rm(gitDir, { recursive: true, force: true });
+  }
 }
 
 /** Stops unless `dir` is the pinned tree. */

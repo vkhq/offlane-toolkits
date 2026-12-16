@@ -466,14 +466,32 @@
         "runtimes",
         "cmake",
         "third-party"
-      ]
+      ],
+      "copy": {
+        "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources/llvm-project-abacb164cdfb155c778c9fd197682353415bce5b.tar.gz",
+        "size": 239642420,
+        "sha256": "335372b6095399b1861fe9d853641589197322a9e4a3739ab9479aacff0a57e0",
+        "path": "llvm-project-abacb164cdfb155c778c9fd197682353415bce5b",
+        "tree": "e77eee427d21ca23f32d69b226f1161007bc73bb",
+        "gitlinks": {}
+      }
     },
     {
       "name": "haskell-wasm/wasi-libc",
       "url": "https://gitlab.haskell.org/haskell-wasm/wasi-libc.git",
       "tag": "20251219",
       "commit": "951e93b336cb0ffac3ab2874640b70ed854fdf27",
-      "dir": "wasi-libc"
+      "dir": "wasi-libc",
+      "copy": {
+        "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources/wasi-libc-951e93b336cb0ffac3ab2874640b70ed854fdf27.tar.gz",
+        "size": 1502868,
+        "sha256": "bd183fc8462eb355f8387a439c40eb48d557da4fa3a55b8bb24938fdcaf0023d",
+        "path": "wasi-libc-951e93b336cb0ffac3ab2874640b70ed854fdf27",
+        "tree": "f7d1deb0cc30272fedbcc9e1f56eece2ceef0836",
+        "gitlinks": {
+          "tools/wasi-headers/WASI": "59cbe140561db52fc505555e859de884e0ee7f00"
+        }
+      }
     },
     {
       "name": "haskell-wasm/wasi-sdk (its build scripts, with GNU config's config.guess and config.sub)",
@@ -490,6 +508,21 @@
           "tree": "41093876ef6ea2a9640abf7344954181478bd5ae",
           "mirror": "https://github.com/autotools-mirror/config.git"
         }
+      },
+      "copy": {
+        "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources/wasi-sdk-881f679eed49fad24fe56609c1fea54f97580b37.tar.gz",
+        "size": 124829,
+        "sha256": "d9467538fa86bb44774d7dee4e9444835bda0b9bcad412bf02369bd30ff92c18",
+        "path": "wasi-sdk-881f679eed49fad24fe56609c1fea54f97580b37",
+        "tree": "dbcc04eed0ebe10e27e83627f822f41abedf0faa",
+        "gitlinks": {
+          "src/config": "a2287c3041a3f2a204eb942e09c015eab00dc7dd",
+          "src/llvm-project": "abacb164cdfb155c778c9fd197682353415bce5b",
+          "src/wasi-libc": "951e93b336cb0ffac3ab2874640b70ed854fdf27"
+        },
+        "submodules": {
+          "src/config": "41093876ef6ea2a9640abf7344954181478bd5ae"
+        }
       }
     },
     {
@@ -497,7 +530,15 @@
       "url": "https://gitlab.haskell.org/haskell-wasm/ghc-wasm-meta.git",
       "tag": null,
       "commit": "ded427a58615ce21597f945af25c778f9107e5f7",
-      "dir": "ghc-wasm-meta"
+      "dir": "ghc-wasm-meta",
+      "copy": {
+        "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources/ghc-wasm-meta-ded427a58615ce21597f945af25c778f9107e5f7.tar.gz",
+        "size": 38128,
+        "sha256": "f2fd2041ba9544deb3c1198e44fa6d8b048f14b4a3f6cdbb25082c5eb55bc66f",
+        "path": "ghc-wasm-meta-ded427a58615ce21597f945af25c778f9107e5f7",
+        "tree": "35fb5fd68b7faf49a2d601a42c7e8b8a090e3d34",
+        "gitlinks": {}
+      }
     },
     {
       "name": "haskell-wasm/libffi-wasm (libffi for wasm32-wasi, as installed beside the C library)",
