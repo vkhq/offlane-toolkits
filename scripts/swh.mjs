@@ -94,6 +94,11 @@ export async function unpackChecked(tarball, { directory, gitlinks = {} }, dir) 
     run('tar', ['-xzf', tarball, '-C', unpacked]);
     const top = path.join(unpacked, directory);
     if (!existsSync(top)) throw new Error(`${path.basename(tarball)} holds no folder ${directory}.`);
+    // A real folder, not a link to one elsewhere, which the git commands
+    // below would then write into.
+    if (!(await fs.lstat(top)).isDirectory()) {
+      throw new Error(`${path.basename(tarball)}'s ${directory} isn't a folder.`);
+    }
     await fs.rename(top, dir);
   } finally {
     await fs.rm(unpacked, { recursive: true, force: true });

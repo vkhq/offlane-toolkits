@@ -4,7 +4,7 @@
 //   node --test scripts/*.test.mjs
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, beforeEach, test } from 'node:test';
@@ -195,6 +195,19 @@ test('nothing gets through that is not the pinned tree', async () => {
     assert.ok(!existsSync(ran), `git ran the command a bundle's ${where}/config names`);
     assert.ok(!existsSync(path.join(dir, 'dot-git')));
   }
+  // A bundle whose folder is a link to a folder elsewhere, which git would
+  // otherwise write into.
+  const elsewhere = path.join(dir, 'elsewhere');
+  mkdirSync(elsewhere, { recursive: true });
+  const linked = mkdtempSync(path.join(dir, 'linked-'));
+  symlinkSync(elsewhere, path.join(linked, source.swh.directory));
+  const linkedTar = path.join(linked, 'bundle.tar.gz');
+  assert.equal(spawnSync('tar', ['-czf', linkedTar, '-C', linked, source.swh.directory]).status, 0);
+  serve('copy', readFileSync(linkedTar));
+  serve('swh', null);
+  await assert.rejects(fetchInto('linked'), /answered 403/);
+  assert.ok(!existsSync(path.join(elsewhere, '.git')), 'git wrote into the folder a link in the bundle names');
+  assert.ok(!existsSync(path.join(dir, 'linked')));
   // No copy, and the archive refuses.
   serve('copy', null);
   await assert.rejects(fetchInto('refused'), /answered 403 .*no SWH_TOKEN/);
