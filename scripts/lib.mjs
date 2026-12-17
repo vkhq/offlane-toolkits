@@ -93,9 +93,23 @@ export function refuse(message) {
 
 export const sha256 = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 
+/**
+ * curl's arguments to download `url` into `file`. Hackage now and then
+ * resets an HTTP/2 stream mid-file, which --retry alone doesn't retry:
+ * from hackage.haskell.org, HTTP/1.1, and every error tried again, after
+ * a short wait. What comes is checked against its pins all the same.
+ */
+export function curlArgs(url, file) {
+  const args = ['-fsSL', '--retry', '3'];
+  if (new URL(url).hostname === 'hackage.haskell.org') {
+    args.push('--http1.1', '--retry-all-errors', '--retry-delay', '2');
+  }
+  return [...args, '-o', file, url];
+}
+
 /** Downloads a file and checks it against its pinned SHA-256 (and size). */
 export function fetchPinned(url, file, pin) {
-  run('curl', ['-fsSL', '--retry', '3', '-o', file, url]);
+  run('curl', curlArgs(url, file));
   const size = statSync(file).size;
   if (pin.size !== undefined && size !== pin.size) {
     throw refuse(`${url} is ${size} bytes, not the pinned ${pin.size}.`);
