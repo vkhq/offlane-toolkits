@@ -12,7 +12,9 @@
 //   licenses/<file>                      the toolkits whose toolkit.json
 //                                        names it;
 //   scripts/**, the workflow             every toolkit, as every build
-//                                        runs through them;
+//                                        runs through them (but for the
+//                                        model scripts and
+//                                        copy-to-release.mjs);
 //   anything else (README, …)            nothing.
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -34,8 +36,9 @@ export function affected(files) {
   const ids = new Set();
   for (const file of files) {
     const [top, second] = file.split('/');
-    // The model scripts build no toolkit.
-    if (/^scripts\/(models|pin-models)\.mjs$/.test(file)) continue;
+    // The model scripts, and the one that copies sources into a release,
+    // build no toolkit.
+    if (/^scripts\/(models|pin-models|copy-to-release(\.test)?)\.mjs$/.test(file)) continue;
     if (top === 'scripts' || file === '.github/workflows/toolkit.yml') {
       return all;
     }

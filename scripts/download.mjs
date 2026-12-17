@@ -11,6 +11,10 @@
 // must pass the same checks as the original; one that doesn't is refused,
 // and nothing is taken in its place. Only when the copy can't be
 // downloaded at all (most often: it isn't there) is the original fetched.
+// Releases are immutable, so copies made later are in later releases
+// (sources-2, sources-3, ...): a download whose copy isn't in its host's
+// release names the one it is in ("copy": "sources-<n>").
+// scripts/copy-to-release.mjs makes such a release.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -24,11 +28,18 @@ export const COPIES = {
   'repo1.maven.org': 'sources-1',
 };
 
-/** Where this repository's copy of a download is, if its host has copies. */
+/** A release that holds copies: sources-<n>. */
+export const COPY_RELEASE = /^sources-[1-9][0-9]*$/;
+
+/** Where this repository's copy of a download is, if its host has copies:
+ *  in the release the download names ("copy"), or else its host's. */
 export function copyOf(item) {
   const release = COPIES[new URL(item.url).hostname];
   if (!release || !/^[0-9a-f]{64}$/.test(item.sha256 ?? '')) return undefined;
-  return `${RELEASES}${release}/sha256-${item.sha256}`;
+  if (item.copy !== undefined && !COPY_RELEASE.test(item.copy)) {
+    throw new Error(`${item.file}'s copy is in “${item.copy}”, which isn't a release of copies (sources-<n>).`);
+  }
+  return `${RELEASES}${item.copy ?? release}/sha256-${item.sha256}`;
 }
 
 /**
@@ -56,10 +67,11 @@ export function curlGet(to, url, { copy = false } = {}) {
  * its URL. Its signature, if it has one, comes from where the file came
  * from (the copy's beside it, or, if the copy has none, the original's),
  * and is kept as <file>.sig. `get` downloads (curlGet; a stand-in in
- * tests). Returns where the file came from, and logs it.
+ * tests). With `copies: false`, only the original is fetched, as when a
+ * copy is made of it. Returns where the file came from, and logs it.
  */
-export async function fetchDownload(item, file, get = curlGet) {
-  const copy = copyOf(item);
+export async function fetchDownload(item, file, get = curlGet, { copies = true } = {}) {
+  const copy = copies ? copyOf(item) : undefined;
   let from = item.url;
   if (copy) {
     try {
