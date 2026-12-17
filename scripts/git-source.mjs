@@ -123,7 +123,9 @@ export async function fetchGitSource(source, dir, { releases = RELEASES } = {}) 
     for (const [where, url] of Object.entries(urls)) {
       git('config', `submodule.${declared(dir, where).name}.url`, url);
     }
-    git('submodule', 'update', '--recursive', '--depth', '1', '--', ...direct);
+    // --init again for the submodules inside these, which keeps the URLs
+    // set above.
+    git('submodule', 'update', '--init', '--recursive', '--depth', '1', '--', ...direct);
     for (const where of direct) console.log(`  ${where} at ${recorded(dir, where)}, from ${urls[where] ?? declared(dir, where).url}`);
   }
   for (const [where, pin] of Object.entries(copies)) await submoduleCopy(dir, where, pin);

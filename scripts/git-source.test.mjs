@@ -63,8 +63,14 @@ before(() => {
   Object.assign(process.env, { GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'protocol.file.allow', GIT_CONFIG_VALUE_0: 'always' });
   gone = path.join(dir, 'gone');
 
-  lib = repo('lib', { 'lib.c': 'int lib;\n' });
-  const libCommit = commitAll(lib, 'lib');
+  // A submodule with a submodule of its own.
+  const inner = repo('inner', { 'inner.c': 'int inner;\n' });
+  const innerCommit = commitAll(inner, 'inner');
+  lib = repo('lib', { 'lib.c': 'int lib;\n', '.gitmodules': `[submodule "inner"]\n\tpath = inner\n\turl = ${inner}\n` });
+  sh('git', ['add', '-A'], lib);
+  sh('git', ['update-index', '--add', '--cacheinfo', `160000,${innerCommit},inner`], lib);
+  sh('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'lib'], lib);
+  const libCommit = sh('git', ['rev-parse', 'HEAD'], lib);
   moved = repo('moved', { 'moved.c': 'int moved;\n' });
   const movedCommit = commitAll(moved, 'moved');
   const copiedRepo = repo('copied', { 'src/copied.c': 'int copied;\n', 'run.sh': '#! /bin/sh\n' });
@@ -117,6 +123,7 @@ const read = (file) => readFileSync(path.join(out, file), 'utf8');
 test('a copy that passes its checks is put in place, with the other submodules from their hosts', async () => {
   await fetch(source());
   assert.equal(read('lib/lib.c'), 'int lib;\n');
+  assert.equal(read('lib/inner/inner.c'), 'int inner;\n');
   assert.equal(read('moved/moved.c'), 'int moved;\n');
   assert.equal(read('copied/src/copied.c'), 'int copied;\n');
   assert.ok(!existsSync(path.join(out, 'copied', '.git')));
