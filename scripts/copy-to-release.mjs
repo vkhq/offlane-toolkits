@@ -17,7 +17,7 @@
 // - a submodule's path in a source's "submoduleCopies" (a commit whose Git
 //   tree is pinned): the source must record that commit for that path; the
 //   commit is fetched from the URL the source's .gitmodules gives (or from
-//   --from), its files are packed without .git, and the tarball is checked
+//   --from, the source still checked), its files are packed without .git, and the tarball is checked
 //   as fetch-sources.mjs checks a copy (unpacked, no .git anywhere, and the
 //   tree recomputed from the files is the pinned one). It is copied as
 //   tree-<tree>.tar.gz.
@@ -163,14 +163,20 @@ async function copyFile({ item, name }, work, get) {
 async function copyTree({ source, where, pin, name }, work, from) {
   const dir = path.join(work, name);
   await fs.mkdir(dir);
-  const url = from ?? origin(source, where, pin, path.join(dir, 'source'));
+  // The source must record the pinned commit, wherever it is fetched from.
+  const declared = origin(source, where, pin, path.join(dir, 'source'));
+  const url = from ?? declared;
   const repo = path.join(dir, 'repo');
   fetchCommit(repo, url, pin.commit);
   const tree = gitRead(repo, 'rev-parse', '--verify', `${pin.commit}^{tree}`);
   if (tree !== pin.tree) throw refuse(`${url} gives commit ${pin.commit} tree ${tree}, not the pinned ${pin.tree}.`);
   // Every file of the commit as committed: no .gitattributes may leave one
-  // out (export-ignore) or change it (export-subst).
-  await fs.writeFile(path.join(repo, '.git', 'info', 'attributes'), '* -export-ignore -export-subst\n');
+  // out (export-ignore) or change it (export-subst, line endings, ident,
+  // filters, encodings).
+  await fs.writeFile(
+    path.join(repo, '.git', 'info', 'attributes'),
+    '* -export-ignore -export-subst -text -eol -ident -filter -working-tree-encoding\n',
+  );
   const tar = path.join(dir, 'files.tar');
   git(repo, 'archive', '--format=tar', '-o', tar, pin.commit);
   const tarball = path.join(dir, name);

@@ -13,7 +13,7 @@
 // downloaded at all (most often: it isn't there) is the original fetched.
 // Releases are immutable, so copies made later are in later releases
 // (sources-2, sources-3, ...): a download whose copy isn't in its host's
-// first release names the one it is in ("copy": "sources-<n>").
+// release names the one it is in ("copy": "sources-<n>").
 // scripts/copy-to-release.mjs makes such a release.
 import fs from 'node:fs/promises';
 import path from 'node:path';

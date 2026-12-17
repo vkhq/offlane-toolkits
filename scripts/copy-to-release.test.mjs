@@ -70,7 +70,9 @@ before(() => {
   writeFileSync(path.join(lib, 'crlf.txt'), 'a\r\nb\r\n');
   writeFileSync(path.join(lib, 'secret-test'), 'kept\n');
   writeFileSync(path.join(lib, 'version'), '$Format:%H$\n');
-  writeFileSync(path.join(lib, '.gitattributes'), 'secret-test export-ignore\nversion export-subst\n');
+  writeFileSync(path.join(lib, 'lf.txt'), 'a\nb\n');
+  writeFileSync(path.join(lib, 'ident.txt'), '$Id$\n');
+  writeFileSync(path.join(lib, '.gitattributes'), 'secret-test export-ignore\nversion export-subst\nlf.txt eol=crlf\nident.txt ident\n');
   mkdirSync(path.join(lib, 'sub'));
   writeFileSync(path.join(lib, 'sub', 'a.c'), 'int a;\n');
   symlinkSync('sub/a.c', path.join(lib, 'link'));
@@ -257,6 +259,8 @@ test('a dry run of a tree: fetched from the URL its source gives, packed, and ch
   await quiet(fetchGitSource(source, into, { releases: `file://${tarballs}` }));
   assert.equal(readFileSync(path.join(into, 'deps/lib/version'), 'utf8'), '$Format:%H$\n');
   assert.equal(readFileSync(path.join(into, 'deps/lib/crlf.txt'), 'utf8'), 'a\r\nb\r\n');
+  assert.equal(readFileSync(path.join(into, 'deps/lib/lf.txt'), 'utf8'), 'a\nb\n');
+  assert.equal(readFileSync(path.join(into, 'deps/lib/ident.txt'), 'utf8'), '$Id$\n');
 });
 
 test('a copy is made: a draft, filled, published, and downloaded again', async () => {
@@ -319,6 +323,10 @@ test('--from is used in place of the URL the source gives, and is checked the sa
   const { files } = await quiet(run(toolkit(), ['deps/lib'], w, { dryRun: true, from: `file://${lib}` }));
   assert.equal(files[0].name, `tree-${libTree}.tar.gz`);
   await assert.rejects(quiet(run(toolkit(), ['deps/lib', 'lib-1.0-sources.jar'], w, { from: `file://${lib}` })), /only for a single submodule copy/);
+  // The source must still record the pinned commit.
+  const later = sh('git', ['rev-parse', 'HEAD'], lib);
+  const tree = sh('git', ['rev-parse', 'HEAD^{tree}'], lib);
+  await assert.rejects(quiet(run(toolkit({ copy: { commit: later, tree } }), ['deps/lib'], w, { from: `file://${lib}` })), /not at its copy's pinned commit/);
 });
 
 test('a release that fails while filled is left as a draft, and says so', async () => {
