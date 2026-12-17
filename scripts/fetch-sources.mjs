@@ -37,6 +37,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
+import { curlGet, fetchDownload, withKey } from './download.mjs';
 import { fetchGitSource } from './git-source.mjs';
 import { ROOT, dirs, fetchPinned, readToolkit, run } from './lib.mjs';
 import { checkSignature, listedSha256 } from './signed.mjs';
@@ -164,41 +165,15 @@ for (const source of toolkit.sources) {
  * One with a "signature" is also checked against its makers' key, fetched
  * from "key" and accepted only if it is the pinned fingerprint; one with
  * "checksums", against its makers' signed list of checksums, the same way.
+ * A file from a host with copies in this repository's releases is taken
+ * from its copy first (scripts/download.mjs).
  * "unzip" takes files out of a zip, beside it, into <file>.d/.
  */
 async function download(item) {
   const into = path.join(sources, 'downloads');
   await fs.mkdir(into, { recursive: true });
   const file = path.join(into, item.file);
-  // Package hosts refuse a burst of requests for a while (429), and their
-  // caches now and then answer 404 for a file they hold: curl tries again,
-  // waiting longer each time, before it gives up. What it gets is checked
-  // against the pins all the same.
-  const fetchTo = (to, url) => run('curl', ['-fsSL', '--retry', '8', '--retry-all-errors', '-o', to, url]);
-  fetchTo(file, item.url);
-  const bytes = readFileSync(file);
-  const sum = createHash('sha256').update(bytes).digest('hex');
-  if (bytes.length !== item.size || sum !== item.sha256) {
-    throw new Error(`${item.file} is ${bytes.length} bytes with SHA-256 ${sum}, not the pinned ${item.size} and ${item.sha256}.`);
-  }
-  // Fetches a key as published, into a folder of its own.
-  const withKey = async (key, use) => {
-    const dir = await fs.mkdtemp(path.join(into, '.key-'));
-    try {
-      const keyFile = path.join(dir, 'key.asc');
-      fetchTo(keyFile, key);
-      return await use(keyFile);
-    } finally {
-      await fs.rm(dir, { recursive: true, force: true });
-    }
-  };
-  if (item.signature) {
-    const { url, key, fingerprint } = item.signature;
-    fetchTo(`${file}.sig`, url);
-    await withKey(key, (keyFile) =>
-      checkSignature({ file, signature: `${file}.sig`, keyFile, fingerprint, what: item.file }));
-    console.log(`  signature by ${fingerprint}: good`);
-  }
+  await fetchDownload(item, file);
   // A file its makers list in a signed list of checksums ("checksums":
   // SHA256SUMS, SHASUMS256.txt): the list's signature must be good and by
   // the pinned key, and the list must give the file, by its name there,
@@ -207,9 +182,9 @@ async function download(item) {
   if (item.checksums) {
     const { url, name, signature } = item.checksums;
     const list = `${file}.sums`;
-    fetchTo(list, url);
-    fetchTo(`${list}.sig`, signature.url);
-    await withKey(signature.key, (keyFile) =>
+    curlGet(list, url);
+    curlGet(`${list}.sig`, signature.url);
+    await withKey(into, signature.key, curlGet, (keyFile) =>
       checkSignature({ file: list, signature: `${list}.sig`, keyFile, fingerprint: signature.fingerprint, what: url }));
     const listed = listedSha256(readFileSync(list, 'utf8'), name);
     if (listed !== item.sha256) {
@@ -222,7 +197,7 @@ async function download(item) {
     await fs.mkdir(to, { recursive: true });
     run('unzip', ['-q', '-o', file, member, '-d', to]);
   }
-  console.log(`${item.file}: ${item.size} bytes, SHA-256 ${sum}`);
+  console.log(`${item.file}: ${item.size} bytes, SHA-256 ${item.sha256}`);
 }
 
 for (const item of toolkit.downloads ?? []) await download(item);
