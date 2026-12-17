@@ -16,6 +16,13 @@
 // a source can name the dependency downloads its build would make
 // ("deps"): they are fetched and checked against the SHA-1s its own list
 // pins, so the build makes none and the source archive holds them all.
+// A submodule whose host is often out of reach can name a mirror of the
+// same repository ("mirrors"), used only when its host fails, and only
+// for the pinned commit with the pinned tree. A Git source can also take
+// its submodules from other hosts than its .gitmodules names
+// ("submoduleUrls") or from this repository's checked copies of them
+// ("submoduleCopies"), and can be fetched from another copy of its
+// repository than its own ("upstream"): see scripts/git-source.mjs.
 //
 // A Haskell program's sources can also be Hackage packages ("hackage",
 // each checked against its SHA-256, with the revision of its .cabal file
@@ -26,11 +33,12 @@
 // that source's folder).
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { ROOT, dirs, read, readToolkit, run } from './lib.mjs';
+import { fetchGitSource } from './git-source.mjs';
+import { ROOT, dirs, fetchPinned, readToolkit, run } from './lib.mjs';
 import { checkSignature, listedSha256 } from './signed.mjs';
 import { checkTree, fromCopy } from './tree.mjs';
 
@@ -120,18 +128,6 @@ async function dependencies(source, dir) {
   if (wanted.size > 0) throw new Error(`${list} doesn't list ${[...wanted].join(', ')}.`);
 }
 
-const sha256 = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
-
-/** Downloads a file and checks it against its pinned SHA-256 (and size). */
-function fetchPinned(url, file, pin) {
-  run('curl', ['-fsSL', '--retry', '3', '-o', file, url]);
-  const size = statSync(file).size;
-  if (pin.size !== undefined && size !== pin.size) {
-    throw new Error(`${url} is ${size} bytes, not the pinned ${pin.size}.`);
-  }
-  if (sha256(file) !== pin.sha256) throw new Error(`${url} isn't the file that was pinned.`);
-}
-
 for (const source of toolkit.sources) {
   const dir = path.join(sources, source.dir);
   if (source.hackage) {
@@ -158,34 +154,7 @@ for (const source of toolkit.sources) {
     if (source.deps) await dependencies(source, dir);
     continue;
   }
-  const git = (...args) => run('git', ['-C', dir, ...args]);
-  await fs.mkdir(dir);
-  git('init', '--quiet');
-  git('remote', 'add', 'origin', source.url);
-  // A project with no release tag for what is built is pinned by commit.
-  const ref = source.tag ? `refs/tags/${source.tag}` : source.commit;
-  git('fetch', '--quiet', '--depth', '1', 'origin', ref);
-  const tagged = read('git', ['-C', dir, 'rev-parse', 'FETCH_HEAD^{commit}'])
-    .trim();
-  if (tagged !== source.commit) {
-    throw new Error(
-      `${source.name} ${source.tag} is now ${tagged}, not the pinned ${source.commit}.`,
-    );
-  }
-  git('-c', 'advice.detachedHead=false', 'checkout', '--quiet', tagged);
-  if (source.submodules?.length) {
-    git(
-      'submodule',
-      'update',
-      '--init',
-      '--recursive',
-      '--depth',
-      '1',
-      '--',
-      ...source.submodules,
-    );
-  }
-  console.log(`${source.name} ${source.tag ?? ''} at ${tagged}`);
+  await fetchGitSource(source, dir);
   if (source.deps) await dependencies(source, dir);
 }
 
