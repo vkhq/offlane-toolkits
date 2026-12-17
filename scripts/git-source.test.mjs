@@ -189,11 +189,25 @@ test('a copy that is not the commit\'s tree is refused, even with its own SHA-25
     sh('ln', ['-s', path.join(dir, 'elsewhere'), path.join(into, 'lib', 'sub')]);
   });
   await assert.rejects(fetch(source({ url: gone, copy: { ...linked, ...pins } })), /holds no folder lib\/sub|project is tree/);
+  // Files in the folder of a submodule it doesn't fetch, which no tree covers.
+  const unfetched = tarball('unfetched', `project-${commit}`, (into) => {
+    tree(into);
+    mkdirSync(path.join(into, 'lib', 'other'), { recursive: true });
+    writeFileSync(path.join(into, 'lib', 'other', 'extra.c'), '');
+  });
+  await assert.rejects(fetch(source({ url: gone, copy: { ...unfetched, ...pins } })), /lib\/other holds files/);
   // A link to another commit than the project records.
   const links = { ...pins.gitlinks, 'lib/other': '1'.repeat(40) };
   await assert.rejects(fetch(source({ url: gone, copy: { ...good, ...pins, gitlinks: links } })), /project is tree .*not the pinned/);
   // Nothing is left that a build could take for the source.
   assert.ok(!existsSync(path.join(out, 'src')));
+});
+
+test('a copy that was never uploaded stops the fetch, saying so, and nothing is left', async () => {
+  const gone = path.join(dir, 'gone');
+  const missing = { ...good, ...pins, url: `file://${path.join(dir, 'never-uploaded.tar.gz')}` };
+  await assert.rejects(fetch(source({ url: gone, copy: missing })), /copy can't be downloaded .*"sources" release/);
+  assert.ok(!existsSync(out));
 });
 
 test('another commit from its own host is refused, not replaced by the copy', async () => {

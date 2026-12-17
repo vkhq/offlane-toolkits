@@ -61,7 +61,16 @@ export async function fromSourceCopy(source, dir) {
   await fs.rm(dir, { recursive: true, force: true });
   const tarball = `${dir}.copy.tar.gz`;
   try {
-    fetchPinned(copy.url, tarball, copy);
+    try {
+      fetchPinned(copy.url, tarball, copy);
+    } catch (error) {
+      if (error.pinned) throw error;
+      // Most likely a copy pinned here that was never uploaded.
+      throw refuse(
+        `${source.name}'s copy can't be downloaded from ${copy.url}: is it on the "sources" release? ` +
+          `Nothing else is taken in its place. (${error.message.split('\n')[0]})`,
+      );
+    }
     await fromCopy(tarball, copy.path, dir);
   } finally {
     await fs.rm(tarball, { force: true });
@@ -76,6 +85,13 @@ export async function fromSourceCopy(source, dir) {
   };
   try {
     await check('.', copy.tree, copy.gitlinks);
+    // A submodule it doesn't fetch is only a link in the tree: its folder,
+    // which no tree is checked against, must hold nothing.
+    for (const where of Object.keys(copy.gitlinks ?? {})) {
+      if (copy.submodules?.[where]) continue;
+      const held = await fs.readdir(path.join(dir, where)).catch(() => []);
+      if (held.length) throw refuse(`${copy.url}'s ${where} holds files, though ${source.name} doesn't fetch that submodule.`);
+    }
     for (const [where, tree] of Object.entries(copy.submodules ?? {})) {
       // The submodules inside this one, relative to it.
       const inner = Object.fromEntries(
