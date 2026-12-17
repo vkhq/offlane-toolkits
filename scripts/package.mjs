@@ -125,7 +125,13 @@ const lines = [
   '| --- | --- | --- | --- |',
   ...toolkit.sources
     .filter((s) => !s.hackage)
-    .map((s) => `| ${s.name} | ${s.tag ?? '(no tag)'} | ${s.commit} | ${s.url.replace(/\.git$/, '')} |`),
+    // A project fetched from another copy of its repository names its own
+    // ("upstream") first.
+    .map((s) => {
+      const bare = (url) => url.replace(/\.git$/, '');
+      const from = s.upstream ? `${bare(s.upstream)} (fetched from ${bare(s.url)})` : bare(s.url);
+      return `| ${s.name} | ${s.tag ?? '(no tag)'} | ${s.commit} | ${from} |`;
+    }),
   '',
   ...(hackage.length === 0
     ? []

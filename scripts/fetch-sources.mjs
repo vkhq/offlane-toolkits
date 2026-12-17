@@ -18,9 +18,11 @@
 // pins, so the build makes none and the source archive holds them all.
 // A submodule whose host is often out of reach can name a mirror of the
 // same repository ("mirrors"), used only when its host fails, and only
-// for the pinned commit with the pinned tree. And a Git source can name
-// this repository's own copy of its commit ("copy", on the "sources"
-// release), used the same way (scripts/git-source.mjs).
+// for the pinned commit with the pinned tree. A Git source can also take
+// its submodules from other hosts than its .gitmodules names
+// ("submoduleUrls") or from this repository's checked copies of them
+// ("submoduleCopies"), and can be fetched from another copy of its
+// repository than its own ("upstream"): see scripts/git-source.mjs.
 //
 // A Haskell program's sources can also be Hackage packages ("hackage",
 // each checked against its SHA-256, with the revision of its .cabal file

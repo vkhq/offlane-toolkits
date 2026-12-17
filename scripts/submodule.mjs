@@ -9,7 +9,7 @@ import path from 'node:path';
 import { read, refuse, run, runFor } from './lib.mjs';
 
 /** The commit `dir`'s checked-out tree records for the submodule at `where`. */
-function recorded(dir, where) {
+export function recorded(dir, where) {
   const line = read('git', ['-C', dir, 'ls-tree', 'HEAD', '--', where]).trim();
   const [, mode, , commit, at] = line.match(/^(\d+) (\w+) ([0-9a-f]+)\t(.*)$/) ?? [];
   if (mode !== '160000' || at !== where) throw new Error(`${where} is not a submodule of ${dir}.`);
@@ -17,7 +17,7 @@ function recorded(dir, where) {
 }
 
 /** The submodule's name and URL in `dir`'s .gitmodules. */
-function declared(dir, where) {
+export function declared(dir, where) {
   const lines = read('git', ['-C', dir, 'config', '-f', '.gitmodules', '--get-regexp', '^submodule\\..*\\.path$']);
   for (const line of lines.trim().split('\n')) {
     const [, name, at] = line.match(/^submodule\.(.*)\.path (.*)$/) ?? [];

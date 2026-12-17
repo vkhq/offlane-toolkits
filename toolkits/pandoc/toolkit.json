@@ -387,7 +387,8 @@
     },
     {
       "name": "haskell-wasm/ghc (GHC for WebAssembly, with its libraries and GMP)",
-      "url": "https://gitlab.haskell.org/haskell-wasm/ghc.git",
+      "url": "https://github.com/haskell-wasm/ghc.git",
+      "upstream": "https://gitlab.haskell.org/haskell-wasm/ghc.git",
       "tag": null,
       "commit": "e8c751198a5123e81eabbc3aaea1272bac43271c",
       "dir": "ghc",
@@ -445,11 +446,86 @@
         "libraries/xhtml",
         "utils/hpc",
         "utils/hsc2hs"
-      ]
+      ],
+      "submoduleUrls": {
+        "libraries/Cabal": "https://github.com/haskell/Cabal.git",
+        "libraries/array": "https://github.com/haskell/array.git",
+        "libraries/binary": "https://github.com/haskell/binary.git",
+        "libraries/bytestring": "https://github.com/haskell/bytestring.git",
+        "libraries/containers": "https://github.com/haskell/containers.git",
+        "libraries/deepseq": "https://github.com/haskell/deepseq.git",
+        "libraries/directory": "https://github.com/haskell/directory.git",
+        "libraries/file-io": "https://github.com/haskell/file-io.git",
+        "libraries/filepath": "https://github.com/haskell/filepath.git",
+        "libraries/haskeline": "https://github.com/haskell/haskeline.git",
+        "libraries/mtl": "https://github.com/haskell/mtl.git",
+        "libraries/os-string": "https://github.com/haskell/os-string.git",
+        "libraries/parsec": "https://github.com/haskell/parsec.git",
+        "libraries/pretty": "https://github.com/ghc/packages-pretty.git",
+        "libraries/process": "https://github.com/haskell/process.git",
+        "libraries/stm": "https://github.com/ghc/packages-stm.git",
+        "libraries/terminfo": "https://github.com/haskell/terminfo.git",
+        "libraries/text": "https://github.com/haskell/text.git",
+        "libraries/time": "https://github.com/haskell/time.git",
+        "libraries/unix": "https://github.com/haskell/unix.git",
+        "libraries/xhtml": "https://github.com/haskell/xhtml.git",
+        "utils/hsc2hs": "https://github.com/haskell/hsc2hs.git"
+      },
+      "submoduleCopies": {
+        "libraries/exceptions": {
+          "commit": "a3da039855479e3c8542e8b45986599d0414ff68",
+          "tree": "5fcdfab21d2952e3b2c7f9e9d63e204954741a2a",
+          "sha256": "44a27051af8aaf50409994bcec34a3beb09fad7677f4567329175c6d881dd918",
+          "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources-2/tree-5fcdfab21d2952e3b2c7f9e9d63e204954741a2a.tar.gz"
+        },
+        "libraries/ghc-internal/gmp/gmp-tarballs": {
+          "commit": "01149ce3471128e9fe0feca607579981f4b64395",
+          "tree": "444f0a763641d9979b22c644f3c897acd55113a8",
+          "sha256": "b4d96168de1a657279434bf018b889c87a1eb5fbee2a048d82717c7ac4dc03b9",
+          "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources-2/tree-444f0a763641d9979b22c644f3c897acd55113a8.tar.gz"
+        },
+        "libraries/hpc": {
+          "commit": "12675279dc5cbea4ade8b5157b080390d598f03f",
+          "tree": "16af50d3886a35678ea099b0f97ffd9613210cca",
+          "sha256": "f475bef39590d29e154054e7ddde25165e31f3d91970db987684e454d349d3f2",
+          "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources-2/tree-16af50d3886a35678ea099b0f97ffd9613210cca.tar.gz"
+        },
+        "libraries/semaphore-compat": {
+          "commit": "ebcb68506e67de9c8190c0394e10c913593d85da",
+          "tree": "7c0c704420344fc188b48fa942959e829fa5f354",
+          "sha256": "511be4117ec94726f1d95a5bcd7eff81b048427340e3ed33a53345ccaa33d9d2",
+          "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources-2/tree-7c0c704420344fc188b48fa942959e829fa5f354.tar.gz"
+        },
+        "libraries/template-haskell-lift": {
+          "commit": "06c18dfc2d689baabf0e923e3fb9483ac89b8d01",
+          "tree": "ada73777c64fc46c4820522c80ba8e798171ba3b",
+          "sha256": "598a633ad43bda44a34542b550e990c83d9d4bf44ffc20808c87186b1495ce79",
+          "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources-2/tree-ada73777c64fc46c4820522c80ba8e798171ba3b.tar.gz"
+        },
+        "libraries/template-haskell-quasiquoter": {
+          "commit": "65246071e82819aa27922c1172861ba346612230",
+          "tree": "3f43fcd666430a745ca7a4cf7742ca95a382dafd",
+          "sha256": "1e2e55038afa0b3c779841659814d7664e929e04ee37f34085fa571427862bf6",
+          "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources-2/tree-3f43fcd666430a745ca7a4cf7742ca95a382dafd.tar.gz"
+        },
+        "libraries/transformers": {
+          "commit": "0d615bc2457d5d2c695dcfdb902d88c1225beff3",
+          "tree": "916abe263c0d91427d566530c4105c107d008be2",
+          "sha256": "16d914d4a639956d3632b9b818ff1f755d1e2318b18a7de7a7f0987df6cdbe4f",
+          "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources-2/tree-916abe263c0d91427d566530c4105c107d008be2.tar.gz"
+        },
+        "utils/hpc": {
+          "commit": "5923da3fe77993b7afc15b5163cffcaa7da6ecf5",
+          "tree": "ef2e53b3987f34186e201b2a39fc9b580d703817",
+          "sha256": "d75d2eac4898eaa054e54670b74cfe355cd99bd8860dee81a4c70afb79238fc8",
+          "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources-2/tree-ef2e53b3987f34186e201b2a39fc9b580d703817.tar.gz"
+        }
+      }
     },
     {
       "name": "haskell-wasm/llvm-project (LLVM, clang and lld, which compiled the C code, and libc++, libc++abi and compiler-rt)",
-      "url": "https://gitlab.haskell.org/haskell-wasm/llvm-project.git",
+      "url": "https://github.com/haskell-wasm/llvm-project.git",
+      "upstream": "https://gitlab.haskell.org/haskell-wasm/llvm-project.git",
       "tag": null,
       "commit": "abacb164cdfb155c778c9fd197682353415bce5b",
       "dir": "llvm-project",
@@ -466,36 +542,20 @@
         "runtimes",
         "cmake",
         "third-party"
-      ],
-      "copy": {
-        "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources/llvm-project-abacb164cdfb155c778c9fd197682353415bce5b.tar.gz",
-        "size": 239642420,
-        "sha256": "335372b6095399b1861fe9d853641589197322a9e4a3739ab9479aacff0a57e0",
-        "path": "llvm-project-abacb164cdfb155c778c9fd197682353415bce5b",
-        "tree": "e77eee427d21ca23f32d69b226f1161007bc73bb",
-        "gitlinks": {}
-      }
+      ]
     },
     {
       "name": "haskell-wasm/wasi-libc",
-      "url": "https://gitlab.haskell.org/haskell-wasm/wasi-libc.git",
+      "url": "https://github.com/haskell-wasm/wasi-libc.git",
+      "upstream": "https://gitlab.haskell.org/haskell-wasm/wasi-libc.git",
       "tag": "20251219",
       "commit": "951e93b336cb0ffac3ab2874640b70ed854fdf27",
-      "dir": "wasi-libc",
-      "copy": {
-        "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources/wasi-libc-951e93b336cb0ffac3ab2874640b70ed854fdf27.tar.gz",
-        "size": 1502868,
-        "sha256": "bd183fc8462eb355f8387a439c40eb48d557da4fa3a55b8bb24938fdcaf0023d",
-        "path": "wasi-libc-951e93b336cb0ffac3ab2874640b70ed854fdf27",
-        "tree": "f7d1deb0cc30272fedbcc9e1f56eece2ceef0836",
-        "gitlinks": {
-          "tools/wasi-headers/WASI": "59cbe140561db52fc505555e859de884e0ee7f00"
-        }
-      }
+      "dir": "wasi-libc"
     },
     {
       "name": "haskell-wasm/wasi-sdk (its build scripts, with GNU config's config.guess and config.sub)",
-      "url": "https://gitlab.haskell.org/haskell-wasm/wasi-sdk.git",
+      "url": "https://github.com/haskell-wasm/wasi-sdk.git",
+      "upstream": "https://gitlab.haskell.org/haskell-wasm/wasi-sdk.git",
       "tag": null,
       "commit": "881f679eed49fad24fe56609c1fea54f97580b37",
       "dir": "wasi-sdk",
@@ -508,37 +568,15 @@
           "tree": "41093876ef6ea2a9640abf7344954181478bd5ae",
           "mirror": "https://github.com/autotools-mirror/config.git"
         }
-      },
-      "copy": {
-        "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources/wasi-sdk-881f679eed49fad24fe56609c1fea54f97580b37.tar.gz",
-        "size": 124829,
-        "sha256": "d9467538fa86bb44774d7dee4e9444835bda0b9bcad412bf02369bd30ff92c18",
-        "path": "wasi-sdk-881f679eed49fad24fe56609c1fea54f97580b37",
-        "tree": "dbcc04eed0ebe10e27e83627f822f41abedf0faa",
-        "gitlinks": {
-          "src/config": "a2287c3041a3f2a204eb942e09c015eab00dc7dd",
-          "src/llvm-project": "abacb164cdfb155c778c9fd197682353415bce5b",
-          "src/wasi-libc": "951e93b336cb0ffac3ab2874640b70ed854fdf27"
-        },
-        "submodules": {
-          "src/config": "41093876ef6ea2a9640abf7344954181478bd5ae"
-        }
       }
     },
     {
       "name": "haskell-wasm/ghc-wasm-meta (which toolchain was used)",
-      "url": "https://gitlab.haskell.org/haskell-wasm/ghc-wasm-meta.git",
+      "url": "https://github.com/haskell-wasm/ghc-wasm-meta.git",
+      "upstream": "https://gitlab.haskell.org/haskell-wasm/ghc-wasm-meta.git",
       "tag": null,
       "commit": "ded427a58615ce21597f945af25c778f9107e5f7",
-      "dir": "ghc-wasm-meta",
-      "copy": {
-        "url": "https://github.com/vkhq/offlane-toolkits/releases/download/sources/ghc-wasm-meta-ded427a58615ce21597f945af25c778f9107e5f7.tar.gz",
-        "size": 38128,
-        "sha256": "f2fd2041ba9544deb3c1198e44fa6d8b048f14b4a3f6cdbb25082c5eb55bc66f",
-        "path": "ghc-wasm-meta-ded427a58615ce21597f945af25c778f9107e5f7",
-        "tree": "35fb5fd68b7faf49a2d601a42c7e8b8a090e3d34",
-        "gitlinks": {}
-      }
+      "dir": "ghc-wasm-meta"
     },
     {
       "name": "haskell-wasm/libffi-wasm (libffi for wasm32-wasi, as installed beside the C library)",
