@@ -83,6 +83,10 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
+      # GitHub runs at most five macOS jobs at once across the whole
+      # organization; a push that changes every toolkit would take them all
+      # and leave the app's builds queued. Three leaves two for the app.
+      max-parallel: 3
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.builds) }}
     env:
