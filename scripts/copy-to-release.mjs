@@ -321,7 +321,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const rest = [];
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--dry-run') dryRun = true;
-    else if (args[i] === '--from') from = args[++i];
+    else if (args[i] === '--from') from = args[++i] ?? '';
     else rest.push(args[i]);
   }
   const [id, ...names] = rest;
