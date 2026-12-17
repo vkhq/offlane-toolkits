@@ -177,3 +177,29 @@ test('an original with other bytes is refused, as before', async () => {
   const { get } = host({ [MAVEN]: wrong });
   await assert.rejects(quietly(() => fetchDownload(item(), path.join(into(), 'f'), get)), /lib-1\.0-sources\.jar is \d+ bytes with SHA-256 [0-9a-f]{64}, not the pinned/);
 });
+
+test('a download whose copy is in a later release names it, and only a release of copies', () => {
+  assert.equal(copyOf({ ...item(), copy: 'sources-3' }), `${RELEASES}sources-3/sha256-${sha256}`);
+  for (const copy of ['sources', 'sources-0', 'sources-03', 'pandoc-3.14-r1', '../sources-3', 'sources-3/x']) {
+    assert.throws(() => copyOf({ ...item(), copy }), /isn't a release of copies/);
+  }
+  // A host without copies has none, whatever the download says.
+  assert.equal(copyOf({ ...item('https://example.org/lib.jar'), copy: 'sources-3' }), undefined);
+});
+
+test('the copy a download names is taken, checked as any other', async () => {
+  const pinned = { ...item(), copy: 'sources-3' };
+  const copy = copyOf(pinned);
+  const { get, asked } = host({ [copy]: jar, [`${copy}.asc`]: signature, [MAVEN]: wrong });
+  assert.equal(await quietly(() => fetchDownload(pinned, path.join(into(), 'f'), get)), copy);
+  assert.deepEqual(asked, [copy, `${copy}.asc`, KEY]);
+  const { get: getWrong } = host({ [copy]: wrong, [MAVEN]: jar });
+  await assert.rejects(quietly(() => fetchDownload(pinned, path.join(into(), 'f'), getWrong)), /nothing is taken in its place/);
+});
+
+test('when a copy is being made, only the original is fetched', async () => {
+  const copy = copyOf(item());
+  const { get, asked } = host({ [copy]: jar, [`${copy}.asc`]: signature, [MAVEN]: jar, [`${MAVEN}.asc`]: signature });
+  assert.equal(await quietly(() => fetchDownload(item(), path.join(into(), 'f'), get, { copies: false })), MAVEN);
+  assert.deepEqual(asked, [MAVEN, `${MAVEN}.asc`, KEY]);
+});

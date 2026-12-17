@@ -14,7 +14,7 @@ Build scripts, pinned sources and CI for the toolkits that [Offlane](https://git
 | `translation` | Mozilla's translation engine (Bergamot 0.6.0, with Marian), as WebAssembly | Translate | builds |
 | `onnxruntime` | ONNX Runtime 1.31.1 (library, CPU only) and `ort-run` | Remove Background | builds; its source comes from Software Heritage's archive, as Microsoft's repository is gone, or, when the archive refuses it, from this toolkit's first published source archive, checked against the same Git tree |
 | `raw` | `offlane-raw`, made with LibRaw 0.22.3 and libjpeg-turbo 3.2.1 | camera RAW files, in the Media toolkit | builds |
-| `documents` | Stirling Office Convert 0.5.0, a Java 25 runtime made from Eclipse Temurin 25.0.5.1, the Carlito and Caladea fonts, and `office-convert` | Office files to PDF and back, and PDF/A copies | builds; the source jars it pins on repo1.maven.org, which often refuses GitHub's runners, come from this repository's copies (the `sources-1` release) first, with their signatures, checked against the same size, SHA-256 and key; a copy that isn't there is taken from repo1.maven.org, and one that doesn't match is refused (`scripts/download.mjs`) |
+| `documents` | Stirling Office Convert 0.5.0, a Java 25 runtime made from Eclipse Temurin 25.0.5.1, the Carlito and Caladea fonts, and `office-convert` | Office files to PDF and back, and PDF/A copies | builds; the source jars it pins on repo1.maven.org, which often refuses GitHub's runners, come from this repository's copies (the `sources-1` release, or the later one a jar names) first, with their signatures, checked against the same size, SHA-256 and key; a copy that isn't there is taken from repo1.maven.org, and one that doesn't match is refused (`scripts/download.mjs`) |
 | `pandoc` | pandoc 3.14, as WebAssembly, without 12 syntax definitions whose licences Offlane can't pass on | converting documents (Word, OpenDocument, RTF, HTML, Markdown, EPUB and more) | builds; the toolchain's sources are fetched from haskell-wasm's repositories on GitHub (gitlab.haskell.org refuses GitHub's runners), GHC's submodules from their GitHub repositories, and the eight of those found only on gitlab.haskell.org from this repository's copies (the `sources-2` release), each checked against its commit's Git tree and its SHA-256; GNU config, a submodule of wasi-sdk's build scripts, comes from Savannah or, when Savannah fails, from a GitHub mirror, checked against the same commit and Git tree |
 | `media` | FFmpeg and FFprobe | media tools | planned |
 
@@ -39,7 +39,7 @@ toolkits/<id>/      toolkit.json (sources, downloads, licences, checks), build.s
 models/             <family>.json: every model file, pinned, with its licence
 patches/<id>/       any change made to upstream code, each saying why at its top
 licenses/           licence texts for parts whose project isn't fetched whole
-scripts/            fetch sources, build, check licences, check, sign, pack, notarize, publish
+scripts/            fetch sources, build, check licences, check, sign, pack, notarize, publish; copy sources into a release of copies
 .github/workflows/  toolkit.yml: a branch push builds only the toolkits it changes; publishes by hand from main
 ```
 

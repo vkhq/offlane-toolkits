@@ -52,6 +52,26 @@ function checkSubmodules(source, releases) {
 }
 
 /**
+ * Unpacks a copy of a commit's files (`tarball`) into the new folder
+ * `unpacked` and stops unless its files are the pinned tree, with no .git
+ * anywhere. `what` names the copy in what it says.
+ */
+export async function unpackCopy(tarball, unpacked, pin, what) {
+  // A fresh folder, the archive's files, and the tree they make.
+  await fs.mkdir(unpacked);
+  run('tar', ['--no-same-owner', '-xzf', tarball, '-C', unpacked]);
+  // Git skips a .git folder, and one could carry settings of its own:
+  // a copy holds none, anywhere.
+  const named = (await fs.readdir(unpacked, { recursive: true })).find((entry) => path.basename(entry) === '.git');
+  if (named) throw refuse(`${what} holds ${named}, which a copy of a commit's files never does.`);
+  const tree = await treeWithLinks(unpacked);
+  if (tree !== pin.tree) {
+    throw refuse(`${what} unpacks to tree ${tree}, not the pinned ${pin.tree} of commit ${pin.commit}.`);
+  }
+  return tree;
+}
+
+/**
  * Puts this repository's copy of the submodule at `where` into the Git
  * checkout `dir`, checked as the header says.
  */
@@ -75,17 +95,7 @@ export async function submoduleCopy(dir, where, pin) {
     }
     const got = sha256(tarball);
     if (got !== pin.sha256) throw refuse(`${where}: ${pin.url} has SHA-256 ${got}, not the pinned ${pin.sha256}.`);
-    // A fresh folder, the archive's files, and the tree they make.
-    await fs.mkdir(unpacked);
-    run('tar', ['--no-same-owner', '-xzf', tarball, '-C', unpacked]);
-    // Git skips a .git folder, and one could carry settings of its own:
-    // a copy holds none, anywhere.
-    const named = (await fs.readdir(unpacked, { recursive: true })).find((entry) => path.basename(entry) === '.git');
-    if (named) throw refuse(`${where}: ${pin.url} holds ${named}, which a copy of a commit's files never does.`);
-    const tree = await treeWithLinks(unpacked);
-    if (tree !== pin.tree) {
-      throw refuse(`${where}: ${pin.url} unpacks to tree ${tree}, not the pinned ${pin.tree} of commit ${pin.commit}.`);
-    }
+    await unpackCopy(tarball, unpacked, pin, `${where}: ${pin.url}`);
     await fs.rm(sub, { recursive: true, force: true });
     await fs.rename(unpacked, sub);
   } finally {
