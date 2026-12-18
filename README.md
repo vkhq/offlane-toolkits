@@ -41,6 +41,7 @@ patches/<id>/       any change made to upstream code, each saying why at its top
 licenses/           licence texts for parts whose project isn't fetched whole
 scripts/            fetch sources, build, check licences, check, sign, pack, notarize, publish; copy sources into a release of copies
 .github/workflows/  toolkit.yml: a branch push builds only the toolkits it changes; publishes by hand from main
+                    secrets.yml: checks every commit of a pull request for secrets
 ```
 
 ## Building one
@@ -90,8 +91,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Working on this repository
 
-Turn on the secret check before your first commit (needs [gitleaks](https://github.com/gitleaks/gitleaks#installing)):
+Turn on the secret check before your first commit:
 
 ```sh
 git config core.hooksPath .githooks
 ```
+
+The hook runs [gitleaks](https://github.com/gitleaks/gitleaks) on what is staged: the one on `PATH`, or, if there is none, gitleaks 8.30.1, which it fetches once into `~/.cache/gitleaks/8.30.1/` and checks against the SHA-256 pinned in the hook (for Linux on Intel or Arm, and Apple silicon Macs). If it can't, the commit stops. For a false alarm, mark the line with `gitleaks:allow` or add its fingerprint to `.gitleaksignore`. The **Secrets** workflow checks every commit of a pull request the same way.
